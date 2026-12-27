@@ -1,0 +1,235 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ProvenanceBadge } from "@/components/ProvenanceBadge";
+import { SiteHeader } from "@/components/SiteHeader";
+import { ExternalLink } from "@/components/SourcesBlock";
+import { DEMO_LINK } from "@/lib/batterypass/demo";
+import { EMISSION_FACTORS, type AssumedMode } from "@/lib/co2/factors";
+import { PALETTES, paletteStyle } from "@/lib/journey/palette";
+import { SCORE_CRITERIA } from "@/lib/score";
+import qrCode from "@/public/batterypass-demo-qr.png";
+
+export const metadata: Metadata = {
+  title: "Methode und Quellen | OpenTrace",
+  description: "Wie OpenTrace Stationen findet, CO₂ schätzt und den Transparenz-Score berechnet.",
+};
+
+const FACTOR_TEXT: Record<AssumedMode, { name: string; detail: string; reference: string }> = {
+  truck: {
+    name: "Lkw",
+    detail: "Sattelzug 34 bis 40 t, gemischte Ladung, Diesel. Enthält 5 % Zuschlag auf die Strecke.",
+    reference: "Tabelle 8, S. 102",
+  },
+  ship: {
+    name: "Containerschiff",
+    detail:
+      "Trockencontainer, Durchschnitt, 10 t je Container. Enthält 15 % Zuschlag auf die Strecke.",
+    reference: "Tabelle 18, S. 113, Umrechnung S. 182",
+  },
+};
+
+const REASONS: Record<string, string> = {
+  origins_tags: "Kern der Lieferkette",
+  manufacturing_places_tags: "Zweite Station der Kette",
+  emb_codes_tags: "Amtlich prüfbarer Standort",
+  brands: "Zeigt, wer verantwortlich ist",
+  packaging_tags: "Material und Entsorgung",
+  labels_tags: "Externe Prüfung, zum Beispiel Bio oder Fairtrade",
+  ingredients_text: "Grundangabe, meist Pflicht",
+  product_quantity: "Nötig für die CO₂-Schätzung",
+};
+
+export default function MethodPage() {
+  return (
+    <div className="bg-ground" style={paletteStyle(PALETTES.Europe)}>
+      <SiteHeader />
+      <main>
+        <div className="wrap pt-8 pb-16 sm:pt-12">
+          <h1 className="title-xl max-w-[9em]">So rechnet OpenTrace</h1>
+          <p className="max-w-[34em] pt-6 text-xl">
+            OpenTrace zeigt nur, was in den Daten steht. Was angenommen oder geschätzt ist, trägt
+            ein Etikett. Was fehlt, bleibt als Lücke sichtbar.
+          </p>
+        </div>
+
+        <div className="wrap flex flex-col gap-16 pb-[clamp(4rem,11vh,8rem)]">
+          <Section title="Was die Etiketten bedeuten">
+            <dl className="grid gap-x-5 gap-y-3 sm:grid-cols-[auto_1fr]">
+              <dt><ProvenanceBadge kind="data" /></dt>
+              <dd>Der Wert stammt aus der Datenquelle.</dd>
+              <dt><ProvenanceBadge kind="assumption" /></dt>
+              <dd>Von OpenTrace angenommen, zum Beispiel das Transportmittel.</dd>
+              <dt><ProvenanceBadge kind="estimate" /></dt>
+              <dd>Nach der Methode auf dieser Seite berechnet.</dd>
+              <dt><ProvenanceBadge kind="example" /></dt>
+              <dd>Erfundene Werte im Beispiel-Batteriepass.</dd>
+            </dl>
+          </Section>
+
+          <Section title="Vom Strichcode zur Kette">
+            <p>
+              Die Nummer unter dem Strichcode führt zum Eintrag bei Open Food Facts, einer offenen
+              Datenbank. Jedes erkannte Herkunftsland der Zutaten wird eine Station, dann folgt der
+              Produktionsort. Fehlt er, zählt das Land aus einem gültigen Betriebscode. Letzte
+              Station ist der Verkauf.
+            </p>
+            <p>
+              Platzhalter wie „unknown“ zählen als fehlend. Ländergruppen wie „EU“ sind kein
+              Herkunftsland. Texte, die OpenTrace keinem Ort zuordnen kann, stehen im Original auf
+              der Ergebnisseite.
+            </p>
+            <p>
+              Ist nur das Land bekannt, liegt der Punkt in der Landesmitte. Fehlt der
+              Produktionsort, zeichnet OpenTrace keine Linie.
+            </p>
+            <p>
+              Die Farbe einer Ergebnisseite steht für den Kontinent der ersten bekannten Station.
+              Grau heißt: Es gibt keine Angabe.
+            </p>
+          </Section>
+        </div>
+
+        <section id="co2" className="bg-accent">
+          <div className="wrap flex flex-col gap-6 py-[clamp(4rem,11vh,8rem)]">
+            <h2 className="title-lg max-w-[12em]">CO₂ des Transports</h2>
+            <p className="max-w-[40em] rounded-2xl bg-ink px-5 py-4 text-xl font-semibold text-white">
+              Luftlinie in km × Emissionsfaktor × Gewicht in Tonnen
+            </p>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {(Object.keys(FACTOR_TEXT) as AssumedMode[]).map((mode) => (
+                <li key={mode} className="rounded-2xl bg-white p-5">
+                  <h3 className="title-md">{FACTOR_TEXT[mode].name}</h3>
+                  <p className="pt-2 text-xl font-semibold">
+                    {EMISSION_FACTORS[mode].gPerTkm.toLocaleString("de-DE")} g CO₂e je Tonne und
+                    Kilometer
+                  </p>
+                  <p className="pt-2">{FACTOR_TEXT[mode].detail}</p>
+                  <p className="pt-2 text-base">
+                    GLEC Framework v{EMISSION_FACTORS[mode].version}, {FACTOR_TEXT[mode].reference}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div className="flex max-w-[40em] flex-col gap-4">
+              <p>
+                Die Daten nennen nie ein Transportmittel. OpenTrace nimmt deshalb an: innerhalb
+                eines Kontinents ein Lkw, zwischen Kontinenten ein Containerschiff.
+              </p>
+              <p>
+                Bei mehreren Herkunftsländern fehlen die Anteile. Statt einer Summe steht dort eine
+                Spanne vom kürzesten bis zum längsten Weg. Jedes Ende rechnet so, als käme die
+                ganze Ware aus einem Land.
+              </p>
+              <p>
+                Einen Gesamtwert gibt es nur, wenn das Gewicht, alle Herkunftsländer und der
+                Produktionsort bekannt sind. Sonst nennt die App den Grund.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div className="wrap flex flex-col gap-16 py-[clamp(4rem,11vh,8rem)]">
+          <Section title="Was die Schätzung nicht kann">
+            <ul className="flex list-disc flex-col gap-2 pl-5">
+              <li>Sie gilt nur für den Transport, nicht für Herstellung, Kühlung oder Verpackung.</li>
+              <li>
+                Der echte Seeweg ist länger als die Luftlinie. Werte mit Schiff sind deshalb eine
+                Untergrenze.
+              </li>
+              <li>Auch Straßen sind länger als die Luftlinie. Der Zuschlag gleicht das wohl nicht ganz aus.</li>
+              <li>Der Weg zum Hafen und vom Hafen weg ist nicht eigens berechnet.</li>
+              <li>Länder sind auf ihren Mittelpunkt reduziert.</li>
+            </ul>
+          </Section>
+
+          <Section title="Transparenz-Score">
+            <p>
+              Für jede ausgefüllte und auswertbare Angabe gibt es Punkte, zusammen 100. Der Score
+              misst, was in der Datenbank offengelegt ist, nicht die Qualität der Lieferkette.
+            </p>
+            <ul className="divide-y-2 divide-ink/15 rounded-2xl bg-white px-4">
+              {SCORE_CRITERIA.map(({ field, label, weight }) => (
+                <li key={field} className="grid grid-cols-[1fr_auto] gap-x-4 py-3">
+                  <span className="font-semibold">{label}</span>
+                  <span className="font-semibold tabular-nums">{weight}</span>
+                  <span className="text-base">{REASONS[field]}</span>
+                </li>
+              ))}
+            </ul>
+            <p>Der Beispiel-Batteriepass hat eine eigene Liste aus öffentlichen Pflichtangaben.</p>
+          </Section>
+
+          <Section title="Dein Standort">
+            <p>
+              OpenTrace fragt nur, wenn du es möchtest. Der Standort wird im Browser auf etwa 10 km
+              gerundet, nicht gespeichert und an niemanden gesendet. Auch die Karte kommt ohne
+              fremden Kartendienst aus. Es gibt keine Cookies und keine Analyse-Tools.
+            </p>
+          </Section>
+
+          {DEMO_LINK && (
+            <Section title="Batteriepass zum Scannen">
+              <p>
+                Öffne OpenTrace auf dem Handy und scanne diesen Code von einem zweiten Bildschirm.
+                Er führt zum{" "}
+                <Link
+                  href={`/01/${DEMO_LINK.gtin}/21/${DEMO_LINK.serial}`}
+                  className="underline underline-offset-4"
+                >
+                  Beispiel-Batteriepass
+                </Link>
+                .
+              </p>
+              <Image
+                src={qrCode}
+                alt="QR-Code zum Beispiel-Batteriepass"
+                className="w-60 rounded-2xl"
+                unoptimized
+              />
+            </Section>
+          )}
+
+          <Section title="Quellen">
+            <ul className="flex flex-col gap-2">
+              <li>
+                <ExternalLink href="https://world.openfoodfacts.org/">Open Food Facts</ExternalLink>
+                , Datenbank unter ODbL, Inhalte unter DbCL
+              </li>
+              <li>
+                <ExternalLink href="https://smartfreightcentre.org/page/glec">
+                  GLEC Framework v3.3
+                </ExternalLink>
+                , Smart Freight Centre
+              </li>
+              <li>
+                <ExternalLink href="https://www.naturalearthdata.com/">Natural Earth</ExternalLink>,
+                Karte und Ländermittelpunkte, gemeinfrei
+              </li>
+              <li>
+                <ExternalLink href="https://www.geonames.org/">GeoNames</ExternalLink>, Koordinaten
+                einzelner Orte, CC BY 4.0
+              </li>
+              <li>
+                <ExternalLink href="https://git.gefeg.com/bp/BatteryPassDataModel">
+                  Battery-Pass-Datenmodell 3.0.0
+                </ExternalLink>
+                , BatteryPass-Ready Consortium, CC BY 4.0
+              </li>
+            </ul>
+          </Section>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex max-w-[44em] flex-col gap-4">
+      <h2 className="title-md">{title}</h2>
+      {children}
+    </section>
+  );
+}

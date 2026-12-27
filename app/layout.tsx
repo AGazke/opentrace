@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Familjen_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// next/font downloads the font at build time, so the browser never contacts Google.
+const familjen = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "OpenTrace",
@@ -18,13 +11,12 @@ export const metadata: Metadata = {
     "Produkt scannen und die Lieferkette sehen: Karte, CO₂-Schätzung des Transports und Transparenz-Score.",
 };
 
+export const viewport: Viewport = { viewportFit: "cover" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="de"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="de" className={`${familjen.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

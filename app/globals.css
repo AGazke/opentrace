@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+/* Colours come from lib/journey/palette.ts. Pages set these variables, see paletteStyle(). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --ground: #ffd8ae;
+  --deep: #451c10;
+  --land: #6d3321;
+  --accent: #ff7a2e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--ground);
+  --color-deep: var(--deep);
+  --color-land: var(--land);
+  --color-accent: var(--accent);
+  --color-ink: #1c1210;
+  --color-example: #ffe14d;
+  --font-sans: var(--font-familjen), "Helvetica Neue", Arial, sans-serif;
+  --ease-settle: cubic-bezier(0.3, 1.25, 0.5, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--color-ink);
+    font: 500 1.125rem/1.5 var(--font-familjen), "Helvetica Neue", Arial, sans-serif;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #1457d9;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility wrap {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, 4vw);
+}
+
+@utility title-xl {
+  font-size: clamp(2.875rem, min(8.4vw, 11.5svh), 7rem);
+  line-height: 0.94;
+}
+
+@utility title-lg {
+  font-size: clamp(2.375rem, 6vw, 5rem);
+  line-height: 0.98;
+}
+
+@utility title-md {
+  font-size: clamp(1.625rem, 3.4vw, 2.5rem);
+  line-height: 1.08;
+}
+
+/* A shipping container: ribs over the dark colour. */
+@utility container-ribs {
+  color: #fff;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgb(0 0 0 / 0.17) 10px 13px),
+    var(--deep);
+}
+
+@keyframes word-in {
+  from {
+    transform: translateY(60px) rotate(4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes scene-in {
+  from {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+
+@keyframes beam {
+  from,
+  to {
+    left: 0;
+  }
+  50% {
+    left: calc(100% - 4px);
+  }
+}
+
+@utility animate-word {
+  animation: word-in 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
+}
+
+@utility animate-scene {
+  animation: scene-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+
+@utility animate-beam {
+  animation: beam 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
