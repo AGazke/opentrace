@@ -277,10 +277,11 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es n
 | Teil | Beschriftung in der App | Inhalt |
 |---|---|---|
 | `mandatory` | Pflicht ab 18.02.2027 | alle Pflichtfelder aus `EV_3.0.0.json`, automatisch gegen dieses JSON-Schema geprüft. Die Seite zeigt davon eine verständliche Auswahl, der Rest ist aufklappbar. |
-| `later` | Kommt später | CO₂-Fußabdruck, Recyclinganteil, Sorgfaltspflichten. Nicht in 3.0.0 enthalten. Nur für die Sorgfaltspflichten nennt die App ein Datum (18.08.2027). |
+| `later` | Kommt später | CO₂-Fußabdruck, Recyclinganteil, Sorgfaltspflichten. Nicht in 3.0.0 enthalten. Nur für die Sorgfaltspflichten nennt die App Termine, siehe unten. |
 | `voluntary` | Freiwillige Beispielangabe | Herkunftsländer der Rohstoffe (Lithium, Kobalt, Nickel, Graphit) für die Karte. Das Schema 3.0.0 hat dafür kein eigenes Feld. |
 
 - **Warum diese Teilung?** Sie zeigt ehrlich, was der Pass zum Start verlangt und was erst folgt.
+- **Sorgfaltspflichten, zwei Termine:** Für Unternehmen gelten sie ab dem 18.08.2027. Ab wann der Bericht dazu im Pass stehen muss, beantwortet die EU-Kommission unterschiedlich: Ihre [Liste der Datenpunkte](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital+Batteries+Passport+-+data+point+by+category.pdf) (Version 4 vom 19.11.2026, Nr. 19) nennt den 18.08.2028, ihre [FAQ](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en) den August 2027. Die Seite nennt beide Angaben mit Link (Stand 27.12.2026).
 - **Schema:** 3.0.0 ist noch in Arbeit. Paket C legt `EV_3.0.0.json` mit Quelle, Commit und Abrufdatum im Repo ab, geprüfter Stand ist Commit `7eca232b`. So bleiben die Prüfungen stabil und laufen ohne Netz.
 - **Kennzeichnung:** alle Werte `source: "example"`, Banner "Beispieldaten" auf der ganzen Seite. Werte plausibel, aber erkennbar fiktiv (fiktiver Hersteller). Kein echtes Unternehmen.
 - **GTIN und Seriennummer:** GTIN `09506000134352` (GS1-Beispiel-GTIN aus der Digital-Link-Dokumentation), Seriennummer `DEMO0001`. URL: `/01/09506000134352/21/DEMO0001`.
@@ -365,5 +366,5 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 ## 16. Offene Punkte
 
 - Die beiden GLEC-Faktoren aus Abschnitt 7 im PDF von v3.3 bestätigen (Adrian, M3).
-- Termine für Batteriepass und ESPR kurz vor der Veröffentlichung erneut prüfen (M5).
+- Termine für Batteriepass und ESPR kurz vor der Veröffentlichung erneut prüfen (M5). Dabei auch klären, ab wann der Bericht zu den Sorgfaltspflichten im Pass stehen muss (Abschnitt 9).
 - Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).
