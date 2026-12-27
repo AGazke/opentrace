@@ -34,6 +34,8 @@ export const metadata: Metadata = {
 };
 
 const REGULATION_URL = "https://eur-lex.europa.eu/eli/reg/2023/1542/oj";
+/** Omnibus IV, text adopted by Parliament on 24.11.2026 (Article 5 changes Article 52(3)). */
+const AMENDMENT_URL = "https://data.europarl.europa.eu/distribution/doc/TA-10-2026-0382_en.pdf";
 const DATA_POINTS_URL =
   "https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital+Batteries+Passport+-+data+point+by+category.pdf";
 const FAQ_URL =
@@ -140,7 +142,6 @@ export default async function BatteryPassPage({
             <LegList chain={chain} />
           </Section>
           <Section title="Pflicht ab 18.02.2027">
-            {/* TODO(M5): re-check date before launch */}
             <p>
               Ab dem 18.02.2027 brauchen Batterien für Elektrofahrzeuge und leichte
               Verkehrsmittel sowie Industriebatterien über 2 kWh einen digitalen
@@ -196,14 +197,19 @@ export default async function BatteryPassPage({
                 ],
               ]}
             />
-            {/* TODO(M5): re-check both dates before launch, the Commission's sources disagree */}
             <p>
               Die Sorgfaltspflichten gelten für Unternehmen ab dem{" "}
-              {formatDate(later.dueDiligence.companiesFrom)}. Ab wann der Bericht dazu im Pass
-              stehen muss, beantwortet die EU-Kommission unterschiedlich: Ihre{" "}
-              <ExternalLink href={DATA_POINTS_URL}>Liste der Datenpunkte</ExternalLink> nennt
-              den 18.08.2028, ihre <ExternalLink href={FAQ_URL}>FAQ</ExternalLink> den August
-              2027.
+              {formatDate(later.dueDiligence.companiesFrom)}. Der erste Bericht dazu ist
+              spätestens am 18.08.2028 fällig. So steht es in einer{" "}
+              <ExternalLink href={AMENDMENT_URL}>Änderung der Verordnung</ExternalLink>, die
+              Parlament und Rat im November und Dezember 2026 beschlossen haben. In Kraft tritt
+              sie erst nach der Veröffentlichung im EU-Amtsblatt (Stand 27.12.2026).
+            </p>
+            <p className="text-base">
+              Die <ExternalLink href={DATA_POINTS_URL}>Liste der Datenpunkte</ExternalLink> der
+              EU-Kommission nennt für den Pass ebenfalls den 18.08.2028. Ihre ältere{" "}
+              <ExternalLink href={FAQ_URL}>FAQ</ExternalLink> vom September 2026 nennt noch den
+              August 2027.
             </p>
             <p className="text-base">
               Der CO₂-Fußabdruck gilt für die Batterie selbst und ist keine
