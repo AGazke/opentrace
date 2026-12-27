@@ -310,15 +310,15 @@ Texte: sachlich, keine Gedankenstriche, keine Werbefloskeln.
 - Schutz der fremden Dienste: CDN-Cache vor der Proxy-Route, Eingaben validieren (EAN nur Ziffern, 8 bis 14 Stellen).
 - Sicherheits-Header über `next.config` (Content-Security-Policy auf eigene Domain, OpenFreeMap und Open Food Facts beschränkt). Die WASM-Datei des Scanners liegt in `public/`, weil `barcode-detector` sie sonst von jsDelivr lädt. Die Regel muss WASM und den Worker der Karte ausdrücklich zulassen.
 
-## 12. Arbeitspakete für Herdr
+## 12. Arbeitspakete für Threads
 
-Vorher auf `main`: M0 (Projektgerüst, `lib/types.ts`, leere Seite auf Vercel). Danach arbeitet jeder Agent in einem eigenen Worktree und Branch. A und C laufen parallel, zuerst wird A gemergt, dann C. B startet erst danach und baut direkt auf den echten Funktionen auf.
+Vorher auf `main`: M0 (Projektgerüst, `lib/types.ts`, leere Seite auf Vercel). Danach bearbeitet je ein Thread ein Paket auf einem eigenen Branch und liefert einen Pull Request. A und C laufen parallel, zuerst wird A gemergt, dann C. B startet erst danach und baut direkt auf den echten Funktionen auf.
 
-| Paket | Branch | Umfang | Liefert |
-|---|---|---|---|
-| A Datenschicht | `feat/data` | `lib/off`, `lib/geo` (Länder- und Ortstabelle), `lib/chain`, `lib/co2`, `lib/score`, `/api/product`, Vitest-Tests | `buildSupplyChain(product, saleLocation): SupplyChain` |
-| B Oberfläche | `feat/ui` | Startseite, Scanner, `/p/[ean]`, Karte, Abschnittsliste, Score-Baustein, Badges, `/methode`, Manifest | Seiten, die eine `SupplyChain` darstellen |
-| C Demo-Pass | `feat/batterypass` | `data/batterypass-demo.json`, Mapping auf `SupplyChain`, Route `/01/[gtin]/21/[serial]`, Parser für Digital Link, QR-Code | `parseDigitalLink(url)`, `batteryPassToSupplyChain()` |
+| Paket | Umfang | Liefert |
+|---|---|---|
+| A Datenschicht | `lib/off`, `lib/geo` (Länder- und Ortstabelle), `lib/chain`, `lib/co2`, `lib/score`, `/api/product`, Vitest-Tests | `buildSupplyChain(product, saleLocation): SupplyChain` |
+| B Oberfläche | Startseite, Scanner, `/p/[ean]`, Karte, Abschnittsliste, Score-Baustein, Badges, `/methode`, Manifest | Seiten, die eine `SupplyChain` darstellen |
+| C Demo-Pass | `data/batterypass-demo.json`, Mapping auf `SupplyChain`, Route `/01/[gtin]/21/[serial]`, Parser für Digital Link, QR-Code | `parseDigitalLink(url)`, `batteryPassToSupplyChain()` |
 
 Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche gehen über `main`.
 

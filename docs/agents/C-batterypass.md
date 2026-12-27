@@ -1,4 +1,4 @@
-# Paket C: Demo-Batteriepass (`feat/batterypass`)
+# Paket C: Demo-Batteriepass
 
 ## Ziel
 
@@ -32,4 +32,4 @@ Ein Beispiel-Batteriepass nach dem Battery-Pass-Datenmodell 3.0.0 für eine E-Au
 
 - `/01/09506000134352/21/DEMO0001` zeigt den Pass mit Banner "Beispieldaten" und beiden Bereichen in der Vorschau.
 - QR-Code mit dem Handy gescannt (Kamera-App) öffnet diese Seite.
-- Alle Checks grün, Branch gepusht.
+- Alle Checks grün, Pull Request geöffnet.

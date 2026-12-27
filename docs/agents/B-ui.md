@@ -1,4 +1,4 @@
-# Paket B: Oberfläche (`feat/ui`)
+# Paket B: Oberfläche
 
 ## Ziel
 
@@ -35,4 +35,4 @@ Alle Seiten und Bausteine, die eine `SupplyChain` (siehe `lib/types.ts`) darstel
 
 - Vorschau-URL zeigt Startseite, Ergebnisse der vier Beispielprodukte mit Karte, Spanne, Score und Lücken, Methodenseite und Batteriepass mit den gemeinsamen Bausteinen.
 - Scan einer EAN mit dem Handy führt auf `/p/[ean]`.
-- Alle Checks grün, Branch gepusht.
+- Alle Checks grün, Pull Request geöffnet.
