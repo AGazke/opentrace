@@ -26,7 +26,7 @@ Die EU führt den digitalen Produktpass schrittweise ein, Batterien zuerst (ab 1
 
 1. **Grundlage (gebaut):** Scan, Produktdaten von Open Food Facts, Karte, CO₂-Schätzung des Transports, Transparenz-Score, Demo-Batteriepass.
 2. **Herkunfts-Check:** Regeln je Produktart, zuerst für wenige Gruppen mit klarer Pflicht.
-3. **Lücken schließen:** Angaben von der Packung bei Open Food Facts ergänzen, vorbereitete Anfrage an den Hersteller.
+3. **Lücken schließen:** Angaben von der Packung bei Open Food Facts ergänzen, vorbereitete Anfrage an den Hersteller. Motivation über den eigenen Fortschritt, siehe SPEC Abschnitt 18.
 4. **Produktpässe:** echte Pässe lesen, sobald sie öffentlich abrufbar sind, zuerst Akkus von E-Bikes und Elektroautos.
 
 Einzelheiten in [SPEC.md](SPEC.md) Abschnitt 17.
@@ -42,6 +42,15 @@ Einzelheiten in [SPEC.md](SPEC.md) Abschnitt 17.
 - Nutzerkonten und eigene Datenbank für Nutzerdaten
 - Native App im App Store
 - Angebot für Hersteller. Der Hosting-Plan erlaubt nur nicht kommerzielle Nutzung, und Software für Produktpässe gibt es schon viel.
+
+## Geld und Unabhängigkeit
+
+Ziel ist ein vollständiges, nützliches Produkt. Einnahmen sind möglich, aber nicht das Hauptziel (Adrian, 27.12.2026).
+
+- **Scan und Herkunfts-Check bleiben kostenlos.**
+- **Kein Geld von Herstellern oder Händlern, deren Produkte die App einordnet.** Sonst ist die Einordnung nicht glaubwürdig.
+- **Keine Werbung und kein Verkauf von Nutzerdaten.**
+- Mögliche Wege stehen in [SPEC.md](SPEC.md) Abschnitt 18.
 
 ## Woran wir Erfolg messen
 

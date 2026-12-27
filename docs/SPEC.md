@@ -438,8 +438,42 @@ Bis Paket D gebaut ist, gilt Abschnitt 8 unverändert. Vorschlag für danach: De
 |---|---|---|
 | D Regeln | `lib/rules`, Erkennung der Produktgruppe, Status je Produkt, Tests mit echten Einträgen, neue Felder in `lib/types.ts` (vorher in einem eigenen Pull Request) | 20 echte Packungen je Gruppe stimmen, jede Regel hat eine Quelle im Wortlaut |
 | E Oberfläche | Status oben auf der Ergebnisseite, Erklärung der Pflicht mit Quelle, neue Beispielprodukte, Texte der Startseite | verständlich in 10 Sekunden für jemanden ohne Vorwissen |
-| F Lücken schließen | Link zum Ergänzen bei Open Food Facts, vorbereitete Anfrage an den Hersteller zum Kopieren | keine Konten, keine gespeicherten Daten |
+| F Lücken schließen | Link zum Ergänzen bei Open Food Facts, vorbereitete Anfrage an den Hersteller zum Kopieren, Herkunfts-Sammlung (Abschnitt 18) | keine Konten, Daten der Sammlung nur auf dem Gerät |
 
 D zuerst, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
 
 **Bekannte Grenze:** Auf Packungsfotos von 31 Produkten ohne Herkunftseintrag war nur einmal das Herkunftsland einer Zutat zu sehen. Die Fotos zeigen meist nur Ausschnitte. Automatisches Auslesen von Fotos lohnt sich deshalb vorerst nicht.
+
+## 18. Motivation und Geschäftsmodell
+
+Entwurf vom 27.12.2026, noch nicht gebaut. Beides soll den Herkunfts-Check stützen und nicht ersetzen.
+
+### Motivation (Gamification)
+
+**Grundsatz:** Belohnt wird Wissen, das dazukommt, nicht das Kaufen oder häufige Scannen.
+
+| Idee | Nutzen | Einordnung |
+|---|---|---|
+| Herkunfts-Sammlung: eigene Weltkarte, die sich mit jedem gescannten Herkunftsland füllt | nutzt die vorhandene Karte, zeigt den eigenen Einkauf im Überblick | zuerst, in Paket F, gespeichert nur auf dem Gerät |
+| Lücke geschlossen: Die App zeigt beim nächsten Scan, dass eine früher fehlende Angabe jetzt vorhanden ist | macht den eigenen Beitrag sichtbar | zuerst, in Paket F |
+| Gemeinsames Ziel, zum Beispiel "Herkunft für 100 Olivenöle vervollständigen" | lenkt Beiträge dorthin, wo die Angabe Pflicht ist und auf der Packung stehen muss | danach |
+| Punkte und Rangliste | braucht Konten und verleitet zu schnellen, falschen Einträgen | nicht geplant |
+
+Einträge laufen über Open Food Facts mit einem Konto dort. Nur Angaben von der Packung sind erlaubt ([Nutzungsbedingungen](https://world.openfoodfacts.org/terms-of-use)).
+
+### Geschäftsmodell
+
+| Weg | Bewertung |
+|---|---|
+| Freiwillige Mitgliedschaft mit Zusatzfunktionen, etwa Offline-Modus oder Auswertung der eigenen Sammlung | passt am besten, weil Nutzer zahlen und nicht Hersteller. Vorbild ist [Yuka](https://help.yuka.io/l/en/article/zrgtb8f2ka-yuka-financing). Lohnt sich erst mit vielen Nutzern. |
+| Förderung, etwa [Prototype Fund](https://www.prototypefund.de/en/application) | passt zu einem Projekt mit öffentlichem Nutzen. Voraussetzungen vor einer Bewerbung prüfen, darunter eine Open-Source-Lizenz. Das Repo hat bisher keine. |
+| Regeltabelle als Schnittstelle für Verbraucherorganisationen oder Medien | möglich, wenn die Regeln geprüft sind und jemand danach fragt |
+| Werbung und Kauflinks | nicht geplant. [CodeCheck](https://codecheck-app.com/business-model/) finanziert sich so, für eine neutrale Einordnung ist das ein Interessenkonflikt. |
+| Bezahlte Einträge oder Siegel für Hersteller | ausgeschlossen |
+
+**Vor der ersten Einnahme klären:**
+
+- Hosting: Der Hobby-Plan von Vercel erlaubt nur nicht kommerzielle Nutzung.
+- Daten: Open Food Facts erlaubt kommerzielle Nutzung mit Quellenangabe. Abgeleitete Datenbanken müssen unter derselben Lizenz (ODbL) geteilt werden. Eigene Zusatzdaten deshalb getrennt halten und die Lizenz vorher genau prüfen.
+- GLEC Framework: Die Nutzung ist mit Quellenangabe für nicht kommerzielle Zwecke erlaubt. Für die CO₂-Schätzung wäre dann eine Freigabe oder eine andere Quelle nötig.
+- Recht: Impressum, Datenschutzerklärung und Steuer.
