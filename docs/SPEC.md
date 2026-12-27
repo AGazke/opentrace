@@ -245,7 +245,7 @@ Gesamt [g]         = kleinster bis größter Weg × Menge [kg]
 | Lkw, Sattelzug 34 bis 40 t, gemischte Ladung, Diesel | 101 g CO₂e/tkm, enthält 5 % Zuschlag | Tabelle 8, S. 102 |
 | Containerschiff, trocken, Durchschnitt | 73,4 g CO₂e/TEU-km, enthält 15 % Zuschlag; bei 10 t je Container 7,3 g CO₂e/tkm | Tabelle 18, S. 113, Umrechnung S. 182 |
 
-- **Prüfstatus der Faktoren:** Adrian bestätigt beide Werte im PDF (M3). Bis dahin gelten sie nicht als geprüft. Sie liegen in `lib/co2/factors.ts`, je Eintrag mit Wert, Einheit, Quelle, Version und Seitenzahl.
+- **Prüfstatus der Faktoren:** Lkw (101 g CO₂e/tkm) und Containerschiff (73,4 g CO₂e/TEU-km) sind am 27.12.2026 anhand von Adrians Screenshots aus dem PDF bestätigt. Offen ist die Umrechnung mit 10 t je Container (S. 182), der Wert 7,3 g CO₂e/tkm gilt bis dahin nicht als geprüft. Die Werte liegen in `lib/co2/factors.ts`, je Eintrag mit Wert, Einheit, Quelle, Version und Seitenzahl.
 - **Untergrenze bei Schiffen:** Die Luftlinie zwischen Asien und Europa ist deutlich kürzer als der Seeweg. Schiffsabschnitte tragen `lowerBound: true`, ebenso jede Spanne, die einen solchen Abschnitt enthält.
 - **Grenzen:** nur Transport, keine Herstellung, Kühlung, Lagerung oder Verpackung. Vor- und Nachlauf zum Hafen sind nicht modelliert. Länder werden auf ihren Mittelpunkt reduziert. Auch Straßen sind länger als die Luftlinie, der Zuschlag von 5 % gleicht das voraussichtlich nicht ganz aus. Das steht auf `/methode`.
 - **Darstellung:** Jeder Wert trägt das Label "Schätzung" und einen Link auf `/methode`. Gerundet auf zwei signifikante Stellen. Spanne als "3 bis 7 g CO₂e", bei gleichen gerundeten Werten nur eine Zahl. Bei `lowerBound` steht "Untergrenze" dabei.
@@ -384,7 +384,8 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 
 ## 16. Offene Punkte
 
-- Die beiden GLEC-Faktoren aus Abschnitt 7 im PDF von v3.3 bestätigen (Adrian, M3).
+- Umrechnung mit 10 t je Container im PDF von GLEC v3.3 bestätigen (S. 182, Adrian, M3).
+- Entscheiden, ob Schiffsabschnitte den Wert ihrer Handelsroute bekommen. GLEC sieht den Durchschnitt von 73,4 nur für unbekannte Routen vor, Tabelle 18 nennt Werte je Route (zum Beispiel Europa und Südamerika 97,7, Europa und Afrika 124,4 g CO₂e/TEU-km). Die Schätzung würde genauer, für die Beispielprodukte mit Seeweg etwa 30 % höher. Nordamerika braucht eine Regel für Ost- und Westküste. Die Entscheidung liegt bei Adrian.
 - Prüfen, ob die Änderung zu den Sorgfaltspflichten (Omnibus IV) im Amtsblatt steht, und dann Abschnitt 9 und die Batteriepass-Seite anpassen. Die übrigen Termine sind am 27.12.2026 geprüft.
 - Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).
 
