@@ -10,6 +10,7 @@ import { Co2Split } from "./Co2Split";
 import { Co2Total } from "./Co2Total";
 import { LegList } from "./LegList";
 import { SaleLocationControl } from "./SaleLocationControl";
+import { OriginAnswer } from "./OriginAnswer";
 import { ScoreCard } from "./ScoreCard";
 import { SiteHeader } from "./SiteHeader";
 import { ExternalLink, SourcesBlock } from "./SourcesBlock";
@@ -123,7 +124,7 @@ function Result({ product }: { product: OffProduct }) {
   const sale = useSaleLocation();
   const chain = useMemo(() => buildSupplyChain(product, sale), [product, sale]);
   const reasons = co2TotalBlockers(product).map((blocker) => BLOCKERS[blocker]);
-  const { score } = chain;
+  const { score, originCheck } = chain;
   const details = [product.brands, product.quantity, `EAN ${product.ean}`].filter(Boolean);
 
   return (
@@ -131,15 +132,16 @@ function Result({ product }: { product: OffProduct }) {
       <main>
         <div className="wrap flex flex-col gap-10 pt-8 pb-16 sm:pt-12">
           <div>
-            <h1 className="title-lg max-w-[14em] hyphens-auto">
+            <h1 className="title-md max-w-[20em] hyphens-auto">
               {product.name ?? "Produkt ohne Namen"}
             </h1>
-            <p className="pt-4">{details.join(", ")}</p>
+            <p className="pt-2 text-base">{details.join(", ")}</p>
           </div>
-          <div className="grid gap-x-12 gap-y-9 md:grid-cols-2">
+          {originCheck && <OriginAnswer chain={chain} check={originCheck} />}
+          <div className="grid gap-x-12 gap-y-9 border-t-[3px] border-ink pt-6 md:grid-cols-2">
             <div className="flex flex-col items-start gap-2">
               <p>
-                <span className="block text-[clamp(3.25rem,9vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+                <span className="block title-lg font-bold tracking-[-0.045em]">
                   {score.value} von 100
                 </span>
                 <span className="block pt-1">Punkten im Transparenz-Score</span>
@@ -151,12 +153,14 @@ function Result({ product }: { product: OffProduct }) {
                 {score.gaps.length === 1 ? "Eine Angabe fehlt" : `${score.gaps.length} Angaben fehlen`}
               </a>
             </div>
-            <Co2Total chain={chain} reasons={reasons} />
+            <Co2Total chain={chain} reasons={reasons} compact />
           </div>
           <SaleLocationControl />
         </div>
 
-        <SupplyChainMap chain={chain} />
+        <div id="reise">
+          <SupplyChainMap chain={chain} />
+        </div>
         <section id="stationen" className="bg-ground">
           <div className="wrap flex flex-col gap-10 py-[clamp(4rem,11vh,8rem)]">
             <h2 className="title-lg">Alle Stationen</h2>

@@ -36,14 +36,15 @@ Befunde aus den Testabrufen:
 2. **Scan:** Bei EAN-8 oder EAN-13 Weiterleitung auf `/p/[ean]`. Bei einem QR-Code mit GS1 Digital Link wird der Pfad ausgewertet: eigene Demo-GTIN führt auf `/01/[gtin]/21/[serial]`, andere GTINs werden als EAN behandelt.
 3. **Ergebnisseite `/p/[ean]`:**
    - Produktkopf: Name, Marke, Menge, Link zur Produktseite bei Open Food Facts
-   - ganz oben die beiden Ergebnisse: Transparenz-Score und CO₂-Gesamtwert als Spanne (Abschnitt 7)
+   - ganz oben der Herkunfts-Check: Status, was angegeben ist, ob es Pflicht ist (mit Rechtsquelle), was fehlt (Abschnitt 17)
+   - darunter Transparenz-Score und CO₂-Gesamtwert als Spanne (Abschnitt 7)
    - bewegte Karte mit Stationen und Verbindungslinien (Abschnitt 10, Gestaltung)
    - Liste der Stationen und Abschnitte: von, nach, Distanz, Transportmittel (mit Hinweis "Annahme"), CO₂-Schätzung
    - Angaben, die nicht ausgewertet werden konnten, im Originaltext
    - Transparenz-Score mit erfüllten Feldern und einzeln aufgeführten Lücken
    - Quellen- und Lizenzblock
 4. **Standort:** Auf der Ergebnisseite kann man den eigenen Standort per Knopf verwenden. Die Abfrage des Browsers erscheint erst nach dem Klick. Ohne Freigabe gilt der Standardort (Abschnitt 6) mit sichtbarem Hinweis.
-5. **Methodenseite `/methode`:** Kettenbildung, CO₂-Methode mit Faktortabelle, Score-Berechnung, Grenzen, Quellen.
+5. **Methodenseite `/methode`:** Regeln zur Herkunft, Kettenbildung, CO₂-Methode mit Faktortabelle, Score-Berechnung, Grenzen, Quellen.
 
 ## 4. Architektur und Datenfluss
 
@@ -368,10 +369,11 @@ Texte: sachlich, keine Gedankenstriche, keine Werbefloskeln.
 Vorlage ist der bewegte Entwurf, den Adrian am 27.12.2026 gewählt hat (Vorbild: wisprflow.ai).
 
 - **Idee:** Man fährt den Weg der Ware mit. Beim Scrollen bleibt die Karte stehen, die Kamera folgt der Linie, Kilometer und CO₂ zählen mit.
-- **Reihenfolge:** Zuerst das Ergebnis (Score und CO₂), dann die Reise, dann alle Details als Text. Alles, was die Karte zeigt, steht auch in der Liste darunter.
-- **Farbe:** Große Flächen in vier Tönen (Grund, Dunkel, Land, Akzent). Die Farbe steht für den Kontinent der ersten bekannten Station. Grau heißt: keine Angabe zu Herkunft und Produktion. Tabelle in `lib/journey/palette.ts`.
+- **Reihenfolge:** Zuerst der Herkunfts-Check, dann Score und CO₂, dann die Reise, dann alle Details als Text. Alles, was die Karte zeigt, steht auch in der Liste darunter.
+- **Farbe:** Große Flächen in vier Tönen (Grund, Dunkel, Land, Akzent). Die Farbe steht für den Kontinent der ersten bekannten Station. Steht nur "EU" da, gilt Europa. Grau heißt: Es ist kein Land bekannt. Tabelle in `lib/journey/palette.ts`.
 - **Schrift:** Familjen Grotesk, sehr große Überschriften, beim Bauen eingebunden (kein Abruf bei Google).
 - **Score:** Stapel aus Containern. Die Breite ist die Punktzahl, Lücken bleiben als gestrichelte leere Plätze sichtbar.
+- **Herkunfts-Check:** Gleiche Bildsprache wie der Score. Jedes Land ist ein Container, eine Lücke ein gestrichelter leerer Platz. Ohne Animation, damit die Antwort sofort dasteht.
 - **Fahrzeug:** Lkw oder Schiff. Führt die Luftlinie eines Schiffsabschnitts überwiegend über Land, zeigt die Karte nur einen Container.
 - **Mehrere Herkunftsländer:** Alle Linien laufen gleichzeitig zum Werk, die Zähler zeigen eine Spanne.
 - **Tempo auf dem Handy:** Die Kamerafahrt ist vorher bekannt. Deshalb zeichnet die App die Umrisse einmal in wenige Bilder (`lib/journey/layers.ts`). Beim Scrollen werden diese Bilder nur verschoben und skaliert, neu gezeichnet werden nur Linien, Punkte und Fahrzeug.
@@ -415,7 +417,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 ## 14. Definition of Done (MVP)
 
 - Öffentliche URL `opentrace-scan.vercel.app`, auf iOS Safari und Android Chrome nutzbar (Scan und Eingabe)
-- Drei echte Beispielprodukte und ein Gegenbeispiel funktionieren (`EXAMPLE_PRODUCTS` in `lib/config.ts`):
+- Drei echte Beispielprodukte und ein Gegenbeispiel funktionieren (Stand MVP, die heutigen Kacheln stehen in Abschnitt 17):
 
   | Produkt | EAN | Herkunft | Produktion | Score | Zeigt |
   |---|---|---|---|---|---|
@@ -449,7 +451,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 
 ## 17. Nächste Stufe: Herkunfts-Check
 
-Paket D (Regeln und Status) ist gebaut, in der Oberfläche noch nicht sichtbar. Das folgt mit Paket E.
+Die Pakete D (Regeln und Status), E (Oberfläche) und G (CO₂ je Handelsroute) sind gebaut. Es folgt Paket F.
 
 **Warum?** Der Score aus Abschnitt 8 behandelt jede fehlende Herkunft gleich. Eine Stichprobe bei Open Food Facts vom 27.12.2026 zeigt, dass das zu grob ist (je 100 meistgescannte Produkte mit Deutschlandbezug, irgendein Eintrag zur Herkunft vorhanden):
 
@@ -497,18 +499,31 @@ Offen ist die Regel zur Hauptzutat (Art. 26 Abs. 3 VO (EU) 1169/2011 mit VO (EU)
 
 ### Folgen für den Score
 
-Bis Paket D gebaut ist, gilt Abschnitt 8 unverändert. Vorschlag für danach: Der Status steht oben, die Punktzahl bleibt als Detail darunter. So muss niemand eine Zahl deuten, um die Antwort zu bekommen.
+Abschnitt 8 gilt unverändert. Der Status steht oben, die Punktzahl bleibt als Detail darunter. So muss niemand eine Zahl deuten, um die Antwort zu bekommen. Eine Ländergruppe wie "EU" gibt weiter keine Punkte, steht bei der Lücke aber als "Nur grob angegeben".
+
+### Texte und Beispielprodukte
+
+Die Texte zu jedem Status stehen in `lib/rules/explain.ts`, getrennt von der Darstellung und mit Tests. Die Startseite zeigt je Fall ein Produkt (`EXAMPLE_PRODUCTS` in `lib/config.ts`, Einträge am 27.12.2026 abgerufen):
+
+| Produkt | EAN | Status |
+|---|---|---|
+| J. D. Gross Zartbitter | 20095291 | Angegeben, keine Regel |
+| De Cecco Olivenöl | 8001250220011 | Nur grob angegeben ("EU"), das ist hier zulässig |
+| Langnese Wildblütenhonig | 4023300900906 | Pflicht, nicht in der Datenbank |
+| Nutella | 3017620422003 | Nicht eingeordnet |
+
+Trägt jemand bei Open Food Facts eine Herkunft nach, ändert sich der Status. Der Text der Honig-Kachel ist deshalb eine Frage.
 
 ### Arbeitspakete
 
 | Paket | Umfang | Prüfung |
 |---|---|---|
-| D Regeln | `lib/rules`, Erkennung der Produktgruppe, Status je Produkt, Tests mit echten Einträgen, neue Felder in `lib/types.ts` (vorher in einem eigenen Pull Request) | 20 echte Packungen je Gruppe stimmen, jede Regel hat eine Quelle im Wortlaut |
-| E Oberfläche | Status oben auf der Ergebnisseite, Erklärung der Pflicht mit Quelle, neue Beispielprodukte, Texte der Startseite | verständlich in 10 Sekunden für jemanden ohne Vorwissen |
+| D Regeln (gebaut) | `lib/rules`, Erkennung der Produktgruppe, Status je Produkt, Tests mit echten Einträgen, neue Felder in `lib/types.ts` (vorher in einem eigenen Pull Request) | 20 echte Packungen je Gruppe stimmen, jede Regel hat eine Quelle im Wortlaut |
+| E Oberfläche (gebaut) | Status oben auf der Ergebnisseite, Erklärung der Pflicht mit Quelle, neue Beispielprodukte, Texte der Startseite | verständlich in 10 Sekunden für jemanden ohne Vorwissen |
 | F Lücken schließen | Link zum Ergänzen bei Open Food Facts, vorbereitete Anfrage an den Hersteller zum Kopieren, Herkunfts-Sammlung (Abschnitt 18) | keine Konten, Daten der Sammlung nur auf dem Gerät |
 | G CO₂ je Handelsroute (gebaut, Abschnitt 7) | `lib/co2`, Faktortabelle, `/methode`, README | jeder Wert mit Fundstelle, Beispielprodukte von Hand nachgerechnet |
 
-G ist gebaut. Danach D, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
+D, E und G sind gebaut, F ist als Nächstes dran. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
 
 **Bekannte Grenze:** Auf Packungsfotos von 31 Produkten ohne Herkunftseintrag war nur einmal das Herkunftsland einer Zutat zu sehen. Die Fotos zeigen meist nur Ausschnitte. Automatisches Auslesen von Fotos lohnt sich deshalb vorerst nicht.
 

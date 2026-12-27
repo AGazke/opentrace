@@ -1,6 +1,7 @@
 "use client";
 
 import { CHECKLIST } from "@/lib/batterypass/score";
+import { groupLabels } from "@/lib/rules/explain";
 import { SCORE_CRITERIA } from "@/lib/score";
 import type { SupplyChain } from "@/lib/types";
 import { useReveal } from "./useReveal";
@@ -72,6 +73,10 @@ export function ScoreCard({ chain }: { chain: SupplyChain }) {
   const items = packRows(example ? CHECKLIST : SCORE_CRITERIA);
   const rejected = (field: string) =>
     unparsed.filter((entry) => entry.field === field).map(({ value }) => value);
+  // "EU" is readable, it is just not a country. It must not say "nicht auswertbar" here.
+  const groups =
+    chain.originCheck?.status === "group-only" ? groupLabels(chain.originCheck.groups) : [];
+  const isGroupOnly = (field: string) => field === "origins_tags" && groups.length > 0;
   const gapFields = new Set(score.gaps.map(({ field }) => field));
   const others = unparsed.filter(({ field }) => !gapFields.has(field));
 
@@ -105,7 +110,9 @@ export function ScoreCard({ chain }: { chain: SupplyChain }) {
                   <span className="line-clamp-2 text-[0.8125rem] sm:text-base">
                     {filled
                       ? disclosedValue(chain, field)
-                      : rejected(field).length > 0
+                      : isGroupOnly(field)
+                        ? `Nur ${groups.join(" und ")}`
+                        : rejected(field).length > 0
                         ? "Nicht auswertbar"
                         : "Keine Angabe"}
                   </span>
@@ -130,7 +137,12 @@ export function ScoreCard({ chain }: { chain: SupplyChain }) {
               >
                 <span className="font-semibold">{label}</span>
                 <span>{weight} Punkte fehlen</span>
-                {rejected(field).length > 0 && (
+                {isGroupOnly(field) && (
+                  <span className="basis-full">
+                    Nur grob angegeben: {groups.join(" und ")}. Punkte gibt es erst für ein Land.
+                  </span>
+                )}
+                {!isGroupOnly(field) && rejected(field).length > 0 && (
                   <span className="basis-full break-words">
                     Angabe vorhanden, aber nicht auswertbar: „{rejected(field).join("“, „")}“
                   </span>

@@ -25,7 +25,7 @@ Die EU führt den digitalen Produktpass schrittweise ein, Batterien zuerst (ab 1
 ## Ausbaustufen
 
 1. **Grundlage (gebaut):** Scan, Produktdaten von Open Food Facts, Karte, CO₂-Schätzung des Transports, Transparenz-Score, Demo-Batteriepass.
-2. **Herkunfts-Check:** Regeln je Produktart, zuerst für wenige Gruppen mit klarer Pflicht.
+2. **Herkunfts-Check (gebaut für natives Olivenöl und Honig):** Regeln je Produktart, zuerst für wenige Gruppen mit klarer Pflicht. Weitere Gruppen folgen.
 3. **Lücken schließen:** Angaben von der Packung bei Open Food Facts ergänzen, vorbereitete Anfrage an den Hersteller. Motivation über den eigenen Fortschritt, siehe SPEC Abschnitt 18.
 4. **Produktpässe:** echte Pässe lesen, sobald sie öffentlich abrufbar sind, zuerst Akkus von E-Bikes und Elektroautos.
 

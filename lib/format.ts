@@ -8,3 +8,6 @@ export function formatRange(min: number, max: number): string {
   const [from, to] = [formatRounded(min), formatRounded(max)];
   return from === to ? from : `${from} bis ${to}`;
 }
+
+/** "2026-12-27" becomes "27.12.2026". */
+export const formatIsoDate = (iso: string): string => iso.split("-").reverse().join(".");

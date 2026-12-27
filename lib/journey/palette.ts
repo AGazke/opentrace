@@ -12,7 +12,7 @@ export interface Palette {
 
 /**
  * The colour of a result page is the continent of the first known station.
- * No known station means grey: without information there is no colour.
+ * If only "EU" is stated, it is Europe. Otherwise grey: without information there is no colour.
  */
 export const PALETTES: Record<Continent | "unknown", Palette> = {
   "South America": { ground: "#ffd8ae", deep: "#451c10", land: "#6d3321", accent: "#ff7a2e" },
@@ -24,10 +24,14 @@ export const PALETTES: Record<Continent | "unknown", Palette> = {
   unknown: { ground: "#e9e9ec", deep: "#4c4c54", land: "#696972", accent: "#ffffff" },
 };
 
-export function paletteFor({ stations }: Pick<SupplyChain, "stations">): Palette {
+export function paletteFor({
+  stations,
+  originCheck,
+}: Pick<SupplyChain, "stations" | "originCheck">): Palette {
   const known = stations.find(({ role, country }) => role !== "sale" && country);
   const continent = known?.country ? COUNTRIES[known.country]?.continent : undefined;
-  return PALETTES[continent ?? "unknown"];
+  const onlyEu = originCheck?.groups.join() === "eu";
+  return PALETTES[continent ?? (onlyEu ? "Europe" : "unknown")];
 }
 
 /** Sets the CSS variables that app/globals.css maps to Tailwind colours. */
