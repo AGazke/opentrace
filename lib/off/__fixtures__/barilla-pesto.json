@@ -1,0 +1,46 @@
+{
+  "retrievedAt": "2026-12-27",
+  "url": "https://world.openfoodfacts.org/product/8076809513746",
+  "license": "Open Food Facts, ODbL 1.0 (database), DbCL 1.0 (contents)",
+  "response": {
+    "code": "8076809513746",
+    "errors": [],
+    "product": {
+      "brands": "Barilla",
+      "code": "8076809513746",
+      "emb_codes_tags": [],
+      "ingredients_text": "Huiles végétales (olive, tournesol), basilic frais 30%, NOIX DE CAJOU, fromage Parmigiano Reggiano AOP 5% (LAIT), fibre de maïs, lactosérum en poudre (LAIT), sel, protéines de LAIT, huile d'olive vierge extra, sucre, extrait de basilic, arômes naturels (LAIT), correcteur d'acidité : acide lactique, ail. Peut contenir des traces d'autres FRUITS À COQUE.",
+      "labels_tags": [
+        "en:no-gluten",
+        "en:green-dot",
+        "en:made-in-italy"
+      ],
+      "manufacturing_places_tags": [
+        "parma"
+      ],
+      "origins_tags": [
+        "en:italy"
+      ],
+      "packaging_tags": [
+        "en:metal",
+        "en:glass",
+        "en:clear-glass",
+        "en:jar",
+        "en:steel",
+        "de:glas-gläser",
+        "de:produkt"
+      ],
+      "product_name": "Pesto alla Genovese",
+      "product_quantity": 190,
+      "product_quantity_unit": "g",
+      "quantity": "190 g"
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}

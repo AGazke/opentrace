@@ -1,0 +1,58 @@
+{
+  "retrievedAt": "2026-12-27",
+  "url": "https://world.openfoodfacts.org/product/20095291",
+  "license": "Open Food Facts, ODbL 1.0 (database), DbCL 1.0 (contents)",
+  "response": {
+    "code": "20095291",
+    "errors": [],
+    "product": {
+      "brands": "J. D. Gross (Lidl)",
+      "code": "20095291",
+      "emb_codes_tags": [
+        "fsc-c021442"
+      ],
+      "ingredients_text": "Massa di cacao, zucchero, burro di cacao, emulsionante: lecitine (soia); estratto di vaniglia",
+      "labels_tags": [
+        "en:fair-trade",
+        "en:vegetarian",
+        "en:european-vegetarian-union",
+        "en:fsc",
+        "en:nutriscore",
+        "en:vegan",
+        "en:european-vegetarian-union-vegan",
+        "en:fairtrade-cocoa",
+        "en:fsc-mix",
+        "en:green-dot",
+        "en:pure-cocoa-butter"
+      ],
+      "manufacturing_places_tags": [
+        "Deutschland",
+        "Niedersachsen",
+        "Peine (Landkreis)",
+        "Rausch Schokoladen GmbH"
+      ],
+      "origins_tags": [
+        "en:ecuador"
+      ],
+      "packaging_tags": [
+        "en:paper",
+        "en:cardboard",
+        "en:paperboard",
+        "en:card-box",
+        "en:stuck",
+        "nl:fsc-mixte-carton"
+      ],
+      "product_name": "Cioccolato fondente",
+      "product_quantity": 125,
+      "product_quantity_unit": "g",
+      "quantity": "125.0 g"
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}

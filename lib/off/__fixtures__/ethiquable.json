@@ -1,0 +1,52 @@
+{
+  "retrievedAt": "2026-12-27",
+  "url": "https://world.openfoodfacts.org/product/3760091722508",
+  "license": "Open Food Facts, ODbL 1.0 (database), DbCL 1.0 (contents)",
+  "response": {
+    "code": "3760091722508",
+    "errors": [],
+    "product": {
+      "brands": "Ethiquable",
+      "code": "3760091722508",
+      "emb_codes_tags": [],
+      "ingredients_text": "Pâte de cacao* de Madagascar 78%, sucre de canne*, beurre de cacao* 10%\r\n*Issus de l'agriculture biologique, issus du commerce équitable (100% du poids total)",
+      "labels_tags": [
+        "en:fair-trade",
+        "en:organic",
+        "en:certified-by-ecocert",
+        "en:eu-organic",
+        "en:non-eu-agriculture",
+        "en:fr-bio-01",
+        "en:it-bio-014",
+        "en:small-producers-symbol",
+        "fr:ab-agriculture-biologique",
+        "fr:equitable-ecocert",
+        "fr:triman"
+      ],
+      "manufacturing_places_tags": [
+        "gers"
+      ],
+      "origins_tags": [
+        "en:madagascar",
+        "fr:Vallée du Sambirano"
+      ],
+      "packaging_tags": [
+        "en:cardboard",
+        "en:sleeve",
+        "fr:feuille-aluminium",
+        "fr:impression-encre-vegetale"
+      ],
+      "product_name": "Chocolat noir 85% Madagascar",
+      "product_quantity": 100,
+      "product_quantity_unit": "g",
+      "quantity": "100 g"
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}
