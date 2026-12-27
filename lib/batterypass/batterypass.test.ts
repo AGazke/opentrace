@@ -2,7 +2,8 @@ import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import schema from "@/data/schema/batterypass-3.0.0/EV_3.0.0.json";
 import { DEMO_LINK, DEMO_PASS, findBatteryPass } from "./demo";
-import { energyKwh, FIELD_LABELS, formatRounded, formatValue, isPublicField } from "./display";
+import { formatRounded } from "@/lib/format";
+import { energyKwh, FIELD_LABELS, formatValue, isPublicField } from "./display";
 import { CHECKLIST, scoreBatteryPass } from "./score";
 import { batteryPassToSupplyChain } from "./toSupplyChain";
 

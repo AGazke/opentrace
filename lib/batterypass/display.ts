@@ -108,11 +108,6 @@ export function formatDate(iso: string): string {
   return iso.slice(0, 10).split("-").reverse().join(".");
 }
 
-const rounded = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 2 });
-
-/** Two significant digits, so an estimate does not look more exact than it is. */
-export const formatRounded = (value: number): string => rounded.format(value);
-
 const fragment = (uri: string) => uri.slice(uri.indexOf("#") + 1);
 const unitSymbol = (uri: unknown) =>
   typeof uri === "string" ? (UNITS[fragment(uri)] ?? fragment(uri)) : "";
