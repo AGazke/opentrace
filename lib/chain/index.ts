@@ -10,6 +10,7 @@ import { scoreProduct } from "@/lib/score";
 export interface SaleLocation {
   coords: [number, number]; // [lon, lat]
   precision: "user" | "default";
+  place?: string; // nearest town, only for "user"
 }
 
 /** Point of sale if the user does not share a location. */
@@ -92,7 +93,7 @@ export function saleStation(sale: SaleLocation): PlacedStation {
   return {
     id: "sale",
     role: "sale",
-    label: "Dein Standort",
+    label: sale.place ? `Dein Standort nahe ${sale.place}` : "Dein Standort",
     // Rounded to 0.1 degrees (about 10 km) so the exact position is never used.
     coords: [roundToTenth(sale.coords[0]), roundToTenth(sale.coords[1])],
     precision: "user",
