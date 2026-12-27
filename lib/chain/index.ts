@@ -5,6 +5,7 @@ import { COUNTRIES } from "@/lib/geo/countries";
 import { continentAt } from "@/lib/geo/distance";
 import { evaluateProduct, type EvaluatedProduct } from "@/lib/off/evaluate";
 import type { OffProduct } from "@/lib/off/product";
+import { checkOrigin } from "@/lib/rules";
 import { scoreProduct } from "@/lib/score";
 
 export interface SaleLocation {
@@ -137,6 +138,7 @@ export function buildSupplyChain(product: OffProduct, sale: SaleLocation): Suppl
     co2eTotal,
     unparsed: evaluated.unparsed,
     score: scoreProduct(product, evaluated),
+    originCheck: checkOrigin(product, evaluated),
     dataset: "openfoodfacts",
   };
 }

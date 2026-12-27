@@ -18,6 +18,7 @@ export function fixtureProduct(name: keyof typeof RESPONSES): OffProduct {
 export function syntheticProduct(fields: Partial<OffProduct>): OffProduct {
   return {
     ean: "00000000",
+    categoriesTags: [],
     originsTags: [],
     manufacturingPlacesTags: [],
     embCodesTags: [],

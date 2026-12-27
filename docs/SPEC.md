@@ -63,7 +63,8 @@ Open Food Facts API ──► normalisiertes Produkt (OffProduct)
 lib/chain (reines TypeScript, läuft im Browser)
   ├─ lib/geo     Länder-Mittelpunkte und wenige bekannte Orte (statisch)
   ├─ lib/co2     Distanz × GLEC-Faktor, Gesamtwert als Spanne
-  └─ lib/score   gewichtete Checkliste
+  ├─ lib/score   gewichtete Checkliste
+  └─ lib/rules   Regeltabelle, Status zur Herkunft
   ▼
 SupplyChain ──► eigene Karte (Canvas, Natural Earth), Abschnitte, Score
 ```
@@ -430,7 +431,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 
 ## 17. Nächste Stufe: Herkunfts-Check
 
-Entwurf vom 27.12.2026, noch nicht gebaut.
+Paket D (Regeln und Status) ist gebaut, in der Oberfläche noch nicht sichtbar. Das folgt mit Paket E.
 
 **Warum?** Der Score aus Abschnitt 8 behandelt jede fehlende Herkunft gleich. Eine Stichprobe bei Open Food Facts vom 27.12.2026 zeigt, dass das zu grob ist (je 100 meistgescannte Produkte mit Deutschlandbezug, irgendein Eintrag zur Herkunft vorhanden):
 
@@ -460,14 +461,19 @@ Die App schreibt nie, ein Hersteller verstoße gegen eine Pflicht. Sie kennt nur
 
 - Eine Datei `lib/rules/`, je Regel: Produktgruppe (Kategorien von Open Food Facts), verlangte Angabe, zulässige Form, gültig ab, Rechtsquelle, Prüfdatum.
 - Die Produktgruppe kommt aus `categories_tags`. Passt keine Regel, gilt "Nicht eingeordnet". Es wird nicht geraten.
+- Widersprechen Name, Zutaten oder andere Kategorien der Produktgruppe, gilt ebenfalls keine Regel. Beispiel: Bratöl ist bei Open Food Facts oft als natives Olivenöl eingetragen, enthält aber oft raffiniertes Öl.
 - Gemischte und verarbeitete Produkte fallen nicht unter die Regel ihrer Zutat. Honig im Müsli ist kein Honig.
 - **Warum eine Tabelle und keine KI?** Jede Aussage zur Pflicht muss nachprüfbar sein und immer gleich ausfallen.
 
 | Startgruppe | Regel | Prüfstand |
 |---|---|---|
-| Natives Olivenöl und natives Olivenöl extra | Ursprung ist Pflicht. Bei Mischungen aus mehreren Ländern reicht "EU", "Nicht-EU" oder beides. | im Wortlaut geprüft: [Art. 8 VO (EU) 2022/2104](https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj/eng) |
-| Honig | Ursprungsland ist Pflicht. Bei Mischungen alle Länder absteigend mit Anteil in Prozent, seit 14.06.2026. Ältere Bestände dürfen noch mit der alten Angabe verkauft werden. | Pflicht geprüft in [§ 3 HonigV](https://www.gesetze-im-internet.de/honigv_2004/__3.html), Stichtag und Übergang sekundär: [IT-Recht Kanzlei](https://www.it-recht-kanzlei.de/honig-kennzeichnung-mischhonig-online-haendler-2026.html) |
+| Natives Olivenöl und natives Olivenöl extra | Ursprung ist Pflicht. Ein Verweis auf die EU reicht, bei Mischungen auch "Nicht-EU" oder beides. Raffiniertes Olivenöl darf keinen Ursprung nennen (Art. 8 Abs. 2) und fällt nicht unter die Regel. | gebaut, am 27.12.2026 im Wortlaut geprüft: [Art. 8 VO (EU) 2022/2104](https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj/eng) |
+| Honig | Ursprungsland ist Pflicht. Bei Mischungen alle Länder absteigend mit Anteil in Prozent, seit 14.06.2026. Was vorher nach den alten Regeln hergestellt und gekennzeichnet wurde, darf bis zum Ende der Bestände verkauft werden, auch mit "EU" oder "Nicht-EU". | gebaut, am 27.12.2026 geprüft: [Art. 1 und 6 Richtlinie (EU) 2024/1438](https://eur-lex.europa.eu/eli/dir/2024/1438/oj) im Wortlaut, [§ 3 und § 6 HonigV](https://www.gesetze-im-internet.de/honigv_2004/BJNR009200004.html) in den maßgeblichen Stellen |
 | Eier, frisches Obst und Gemüse, unverarbeitetes Fleisch | Herkunft ist Pflicht, Einzelheiten je Gruppe | sekundär: [Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/lebensmittel/kennzeichnung-und-inhaltsstoffe/herkunft-von-lebensmitteln-woher-kommen-fleisch-eier-obst-5431), vor dem Bau im Wortlaut prüfen |
+
+**Stichprobe:** `lib/rules/__fixtures__/sample.json` enthält 56 echte Produkte von Open Food Facts, der erwartete Status ist von Hand bestimmt. Die Produktgruppe ließ sich bei 20 von 23 Olivenölen und 22 von 25 Honigen auf Packungsfotos ablesen und stimmte immer. Ob der Eintrag zur Herkunft mit der Packung übereinstimmt, ist damit nicht geprüft. Dafür braucht es 20 echte Packungen je Gruppe.
+
+**Grenze bei Honig:** Open Food Facts speichert Herkunftsländer ohne feste Reihenfolge und meist ohne Anteile. Ob eine Mischung die Anteile nennt, kann die App deshalb nicht sagen.
 
 Offen ist die Regel zur Hauptzutat (Art. 26 Abs. 3 VO (EU) 1169/2011 mit VO (EU) 2018/775): Wirbt eine Packung mit einer Herkunft, kann ein Hinweis zur Hauptzutat nötig sein. Das lässt sich aus den Daten allein nicht erkennen und bleibt vorerst außen vor.
 
