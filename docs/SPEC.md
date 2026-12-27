@@ -1,12 +1,12 @@
-# SPEC: OpenTrace (Lieferketten-Scanner)
+# SPEC: OpenTrace
 
-Stand: 27.12.2026 (erste Fassung 18.11.2026). Grundlage: [MISSION.md](MISSION.md), das SPEC-Interview und die Vorschläge zur Auffrischung der Planung vom 26.12.2026. Dieses Dokument ist verbindlich für alle Agenten. Änderungen an Schnittstellen (Abschnitt 5) nur auf `main` und mit Commit.
+Stand: 27.12.2026 (erste Fassung 18.11.2026). Grundlage: [MISSION.md](MISSION.md), das SPEC-Interview und die Vorschläge zur Auffrischung der Planung vom 26.12.2026. Die Abschnitte 1 bis 14 beschreiben den gebauten Stand (Grundlage), Abschnitt 17 die nächste Stufe. Dieses Dokument ist verbindlich für alle Agenten. Änderungen an Schnittstellen (Abschnitt 5) nur auf `main` und mit Commit.
 
 ## 1. Ziel und Zielgruppe
 
-OpenTrace zeigt nach einem Barcode-Scan die Lieferkette eines Produkts auf einer Karte, schätzt das CO₂ des Transports und bewertet mit einem Transparenz-Score, was der Hersteller offenlegt. Ein Demo-Batteriepass zeigt im Vergleich, wie es mit digitalem Produktpass aussieht.
+OpenTrace ist ein Herkunfts-Check für Verbraucher (Richtung von Adrian am 27.12.2026 gewählt). Die Grundlage zeigt nach einem Barcode-Scan die Lieferkette eines Produkts auf einer Karte, schätzt das CO₂ des Transports und bewertet mit einem Transparenz-Score, was der Hersteller offenlegt. Ein Demo-Batteriepass zeigt im Vergleich, wie es mit digitalem Produktpass aussieht.
 
-- **Zielgruppe:** Recruiter (SCM, Nachhaltigkeit, KI) und interessierte Verbraucher.
+- **Zielgruppe:** Verbraucher, die wissen wollen, woher ein Produkt kommt. Dazu Fachleute aus Lieferkette und Nachhaltigkeit.
 - **Sprache:** Oberfläche Deutsch. README und Code Englisch.
 - **Name und URL:** OpenTrace, `https://opentrace-scan.vercel.app` (opentrace.vercel.app ist belegt).
 
@@ -22,7 +22,7 @@ Recherchestand 26.12.2026. Vermerk "sekundär" heißt: vor Übernahme in die REA
 | GS1 Digital Link | URI-Syntax Version 1.7.0. | [GS1](https://ref.gs1.org/standards/digital-link/uri-syntax/) |
 | Open Food Facts API | API v3, aktuell v3.6: `GET /api/v3.6/product/{ean}.json?fields=...`. v2 gilt als veraltet. v3.6 liefert Produktionsort und Betriebscode nur als Listen (`manufacturing_places_tags`, `emb_codes_tags`), geprüft am 27.12.2026. Eigener User-Agent Pflicht (`App/Version (Kontakt)`). Limit 15 Produktabfragen pro Minute und IP, Suche 10 pro Minute. | [OFF API-Doku](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
 | Lizenz Open Food Facts | Datenbank ODbL, Inhalte DbCL, Bilder CC BY-SA. Pflicht: Lizenz nennen, Open Food Facts als Quelle nennen, bei Einzelprodukten auf die Produktseite verlinken. Daten ohne Gewähr. | [OFF Terms of use](https://world.openfoodfacts.org/terms-of-use) |
-| Vercel Hobby-Plan | Nur für private oder nicht kommerzielle Nutzung. Passt für ein Portfolio-Projekt ohne Einnahmen (eigene Einschätzung). | [Vercel Terms](https://vercel.com/legal/terms) |
+| Vercel Hobby-Plan | Nur für private oder nicht kommerzielle Nutzung. Passt, solange OpenTrace keine Einnahmen hat (eigene Einschätzung). Mit Einnahmen ist ein bezahlter Plan nötig. | [Vercel Terms](https://vercel.com/legal/terms) |
 | GLEC Framework | Version 3.3 vom Oktober 2026 ersetzt v3.1. Methode für Transportemissionen (Grundlage für ISO 14083). Nutzung mit Quellenangabe für nicht kommerzielle Zwecke erlaubt. Die verwendeten Werte stehen in Abschnitt 7. | [GLEC Framework, Smart Freight Centre](https://smartfreightcentre.org/page/glec) |
 
 Befunde aus den Testabrufen:
@@ -387,3 +387,59 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 - Die beiden GLEC-Faktoren aus Abschnitt 7 im PDF von v3.3 bestätigen (Adrian, M3).
 - Prüfen, ob die Änderung zu den Sorgfaltspflichten (Omnibus IV) im Amtsblatt steht, und dann Abschnitt 9 und die Batteriepass-Seite anpassen. Die übrigen Termine sind am 27.12.2026 geprüft.
 - Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).
+
+## 17. Nächste Stufe: Herkunfts-Check
+
+Entwurf vom 27.12.2026, noch nicht gebaut.
+
+**Warum?** Der Score aus Abschnitt 8 behandelt jede fehlende Herkunft gleich. Eine Stichprobe bei Open Food Facts vom 27.12.2026 zeigt, dass das zu grob ist (je 100 meistgescannte Produkte mit Deutschlandbezug, irgendein Eintrag zur Herkunft vorhanden):
+
+| Gruppe | Herkunft eingetragen | Ist die Angabe Pflicht? |
+|---|---|---|
+| Olivenöl nativ extra | 50 | ja |
+| Honig | 64, viele davon nur "EU" oder "Nicht-EU" | ja |
+| Schokolade | 36 | in der Regel nein |
+| Kaffee | 13 | in der Regel nein |
+
+### Ergebnis je Produkt
+
+| Status | Bedeutung | Was die App vorschlägt |
+|---|---|---|
+| Angegeben | mindestens ein Land bekannt | Karte ansehen |
+| Nur grob angegeben | nur eine Ländergruppe wie "EU" | erklären, ob das für diese Produktart reicht |
+| Pflicht, nicht in der Datenbank | die Regel verlangt die Angabe, der Eintrag fehlt | auf der Packung nachsehen |
+| Freiwillig, nicht in der Datenbank | keine Regel verlangt die Angabe | auf der Packung nachsehen, sonst Hersteller fragen |
+| Nicht eingeordnet | Produktart unbekannt oder keine geprüfte Regel | Lücke ohne Bewertung zeigen |
+
+Die App schreibt nie, ein Hersteller verstoße gegen eine Pflicht. Sie kennt nur den Eintrag in der Datenbank.
+
+### Regeltabelle
+
+- Eine Datei `lib/rules/`, je Regel: Produktgruppe (Kategorien von Open Food Facts), verlangte Angabe, zulässige Form, gültig ab, Rechtsquelle, Prüfdatum.
+- Die Produktgruppe kommt aus `categories_tags`. Passt keine Regel, gilt "Nicht eingeordnet". Es wird nicht geraten.
+- Gemischte und verarbeitete Produkte fallen nicht unter die Regel ihrer Zutat. Honig im Müsli ist kein Honig.
+- **Warum eine Tabelle und keine KI?** Jede Aussage zur Pflicht muss nachprüfbar sein und immer gleich ausfallen.
+
+| Startgruppe | Regel | Prüfstand |
+|---|---|---|
+| Natives Olivenöl und natives Olivenöl extra | Ursprung ist Pflicht. Bei Mischungen aus mehreren Ländern reicht "EU", "Nicht-EU" oder beides. | im Wortlaut geprüft: [Art. 8 VO (EU) 2022/2104](https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj/eng) |
+| Honig | Ursprungsland ist Pflicht. Bei Mischungen alle Länder absteigend mit Anteil in Prozent, seit 14.06.2026. Ältere Bestände dürfen noch mit der alten Angabe verkauft werden. | Pflicht geprüft in [§ 3 HonigV](https://www.gesetze-im-internet.de/honigv_2004/__3.html), Stichtag und Übergang sekundär: [IT-Recht Kanzlei](https://www.it-recht-kanzlei.de/honig-kennzeichnung-mischhonig-online-haendler-2026.html) |
+| Eier, frisches Obst und Gemüse, unverarbeitetes Fleisch | Herkunft ist Pflicht, Einzelheiten je Gruppe | sekundär: [Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/lebensmittel/kennzeichnung-und-inhaltsstoffe/herkunft-von-lebensmitteln-woher-kommen-fleisch-eier-obst-5431), vor dem Bau im Wortlaut prüfen |
+
+Offen ist die Regel zur Hauptzutat (Art. 26 Abs. 3 VO (EU) 1169/2011 mit VO (EU) 2018/775): Wirbt eine Packung mit einer Herkunft, kann ein Hinweis zur Hauptzutat nötig sein. Das lässt sich aus den Daten allein nicht erkennen und bleibt vorerst außen vor.
+
+### Folgen für den Score
+
+Bis Paket D gebaut ist, gilt Abschnitt 8 unverändert. Vorschlag für danach: Der Status steht oben, die Punktzahl bleibt als Detail darunter. So muss niemand eine Zahl deuten, um die Antwort zu bekommen.
+
+### Arbeitspakete
+
+| Paket | Umfang | Prüfung |
+|---|---|---|
+| D Regeln | `lib/rules`, Erkennung der Produktgruppe, Status je Produkt, Tests mit echten Einträgen, neue Felder in `lib/types.ts` (vorher in einem eigenen Pull Request) | 20 echte Packungen je Gruppe stimmen, jede Regel hat eine Quelle im Wortlaut |
+| E Oberfläche | Status oben auf der Ergebnisseite, Erklärung der Pflicht mit Quelle, neue Beispielprodukte, Texte der Startseite | verständlich in 10 Sekunden für jemanden ohne Vorwissen |
+| F Lücken schließen | Link zum Ergänzen bei Open Food Facts, vorbereitete Anfrage an den Hersteller zum Kopieren | keine Konten, keine gespeicherten Daten |
+
+D zuerst, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
+
+**Bekannte Grenze:** Auf Packungsfotos von 31 Produkten ohne Herkunftseintrag war nur einmal das Herkunftsland einer Zutat zu sehen. Die Fotos zeigen meist nur Ausschnitte. Automatisches Auslesen von Fotos lohnt sich deshalb vorerst nicht.

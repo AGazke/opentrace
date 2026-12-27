@@ -1,40 +1,50 @@
 # Mission
 
-## Warum
+## Welches Problem OpenTrace löst
 
-Die EU führt mit der Ökodesign-Verordnung (ESPR) schrittweise den digitalen Produktpass ein, Batterien zuerst (Batteriepass). Heute legen die meisten Produkte ihre Lieferkette kaum offen. Das Projekt macht sichtbar, was ein Produkt über seine Herkunft verrät und was nicht, und zeigt am Beispiel des Batteriepasses, wie es mit Produktpass aussieht.
+Wer wissen will, woher ein Lebensmittel kommt, findet auf der Packung oft wenig und kann nicht einschätzen, ob etwas fehlt oder gar nicht dastehen muss. In einer [Befragung für den vzbv](https://www.vzbv.de/pressemitteilungen/aktuelle-studie-unklare-herkunftskennzeichnung-bei-lebensmitteln) (März 2026) fiel es nur 15 % leicht, die Herkunft der Zutaten zu erkennen.
 
-Nebenziel: ein vorzeigbares, öffentlich gehostetes Projekt für Adrians Bewerbungen (SCM, Nachhaltigkeit, KI).
+**OpenTrace ist ein Herkunfts-Check für Verbraucher.** Nach dem Scan zeigt die App drei Dinge: was zur Herkunft angegeben ist, was für diese Produktart angegeben sein muss, und was fehlt.
 
-## MVP-Umfang
+## Für wen
 
-1. **Scannen:** Barcode (EAN) per Handykamera im Browser, alternativ Eingabe per Hand. QR-Codes mit GS1 Digital Link werden erkannt und für Produktpässe vorbereitet.
-2. **Echte Produktdaten:** Lookup über Open Food Facts (Herkunft der Zutaten, Produktionsort, Hersteller, Verpackung).
-3. **Lieferkette als Karte:** Stationen (Herkunft, Verarbeitung, Verkauf am Standort des Nutzers) mit Verbindungslinien.
-4. **CO₂-Schätzung des Transports:** aus Distanz und angenommenem Transportmittel, Faktoren nach GLEC-Framework, klar als Schätzung markiert.
-5. **Transparenz-Score:** Wie viele der relevanten Angaben sind vorhanden? Fehlende Felder werden einzeln als Lücke gezeigt.
-6. **Demo-Batteriepass:** ein Beispielpass nach dem Battery-Pass-Datenmodell 3.0.0, geteilt in "Pflicht ab 18.02.2027" und "Kommt später" (CO₂-Fußabdruck, Recyclinganteil, Sorgfaltspflichten), sichtbar als Beispieldaten markiert, um den Unterschied zu zeigen.
+- **Zuerst:** Menschen, die beim Einkauf oder zu Hause wissen wollen, woher ein Produkt kommt.
+- **Außerdem:** Fachleute und Interessierte aus Lieferkette und Nachhaltigkeit, die den Aufbau nachvollziehen wollen. OpenTrace bleibt öffentlich und gut erklärt.
 
-## Nicht im MVP
+## Was OpenTrace anders macht
 
-- Nutzerkonten, Datenbank für Nutzerdaten
-- Eigene Erfassung von Produktdaten durch Nutzer
+- **Eine Lücke bekommt einen Grund.** Die App unterscheidet "Pflicht, aber nicht in der Datenbank" von "freiwillig und nicht in der Datenbank".
+- **Kein Vorwurf ohne Beleg.** Fehlt eine Angabe in der Datenbank, kann sie trotzdem auf der Packung stehen. Die App bittet dann, dort nachzusehen.
+- **Regeln mit Quelle.** Jede Pflicht nennt Rechtsgrundlage und Prüfdatum.
+- **Nichts wird erfunden.** Es gilt die Datenregel aus `CLAUDE.md`.
+
+## Warum das in die Zukunft passt
+
+Die EU führt den digitalen Produktpass schrittweise ein, Batterien zuerst (ab 18.02.2027). Auch dort legen Regeln je Produktart und Datum fest, was angegeben sein muss. Dieselbe Logik kann deshalb später Produktpässe prüfen. Der Demo-Batteriepass zeigt das schon heute mit Beispieldaten.
+
+## Ausbaustufen
+
+1. **Grundlage (gebaut):** Scan, Produktdaten von Open Food Facts, Karte, CO₂-Schätzung des Transports, Transparenz-Score, Demo-Batteriepass.
+2. **Herkunfts-Check:** Regeln je Produktart, zuerst für wenige Gruppen mit klarer Pflicht.
+3. **Lücken schließen:** Angaben von der Packung bei Open Food Facts ergänzen, vorbereitete Anfrage an den Hersteller.
+4. **Produktpässe:** echte Pässe lesen, sobald sie öffentlich abrufbar sind, zuerst Akkus von E-Bikes und Elektroautos.
+
+Einzelheiten in [SPEC.md](SPEC.md) Abschnitt 17.
+
+## Grenzen
+
+- Die App sieht nur, was in der Datenbank steht. Sie stellt keinen Rechtsverstoß fest und ist keine Rechtsberatung.
+- Viele Lücken bei verarbeiteten Lebensmitteln lassen sich nicht schließen, weil die Angabe auch auf der Packung fehlt.
+- CO₂ nur für den Transport, keine vollständige Lebenszyklusanalyse.
+
+## Vorerst nicht geplant
+
+- Nutzerkonten und eigene Datenbank für Nutzerdaten
 - Native App im App Store
-- Vollständige Lebenszyklusanalyse (nur Transport, nicht Herstellung)
+- Angebot für Hersteller. Der Hosting-Plan erlaubt nur nicht kommerzielle Nutzung, und Software für Produktpässe gibt es schon viel.
 
-## Offene Fragen für das SPEC-Interview
+## Woran wir Erfolg messen
 
-Beantwortet am 18.11.2026, Ergebnisse in [SPEC.md](SPEC.md).
-
-- Zielgruppe der Seite: Recruiter, Interessierte, beides? Sprache DE, EN oder beides?
-- Welche Annahmen zum Transportmittel, wenn die Daten keine nennen?
-- Wie genau wird der Transparenz-Score berechnet (Felder, Gewichtung)?
-- Zuerst prüfen: aktueller Stand der ESPR- und Batteriepass-Termine, Lizenz und Nutzungsbedingungen der Open-Food-Facts-API (User-Agent, Rate Limits), aktueller Stand des Battery-Pass-Datenmodells.
-- Name und Domain des Projekts.
-
-## Definition of Done (MVP)
-
-- Öffentliche URL auf Vercel, auf dem Handy nutzbar
-- Drei echte Beispielprodukte, die gut funktionieren, und ein Produkt mit vielen Lücken als Gegenbeispiel
-- README mit Architektur, Datenquellen, Methode der CO₂-Schätzung und Grenzen
-- Adrian kann Datenfluss und Architektur in zwei Minuten erklären
+- Für jede unterstützte Produktgruppe stimmt die Einordnung bei einer Stichprobe von 20 echten Packungen.
+- Jemand ohne Vorwissen versteht nach dem Scan in 10 Sekunden, was angegeben ist und was fehlt.
+- Adrian kann Datenfluss und Regeln in zwei Minuten erklären.
