@@ -1,4 +1,4 @@
-# Paket A: Datenschicht (`feat/data`)
+# Paket A: Datenschicht
 
 ## Ziel
 
@@ -41,4 +41,4 @@ Aus einer EAN eine `SupplyChain` (siehe `lib/types.ts`) bauen: Produktdaten von 
 
 - `curl localhost:3000/api/product/3017620422003` liefert normalisierte Daten.
 - `buildSupplyChain` für die Fixtures liefert Stationen, Abschnitte, Spanne und Score passend zu SPEC.
-- Alle Checks grün, Branch gepusht.
+- Alle Checks grün, Pull Request geöffnet.

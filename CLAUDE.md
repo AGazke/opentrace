@@ -29,10 +29,11 @@ Verbindlich festgelegt in [docs/SPEC.md](docs/SPEC.md) (Projektname OpenTrace, U
 - Claude API (KI-Einordnung) erst nach dem MVP, siehe SPEC.md Backlog. Ergebnis immer als "KI-Einordnung" markieren.
 - Keine API-Schlüssel ins Repo. Schlüssel nur in `.env.local`, die in `.gitignore` steht.
 
-## Arbeiten mit Herdr
+## Arbeiten mit Threads
 
-- Parallele Agenten arbeiten jeweils in eigenen Git-Worktrees und eigenen Branches, nie zwei Agenten im selben Ordner.
-- Jeder Agent bekommt einen klar abgegrenzten Teil (Datenschicht, Oberfläche, Demo-Pass) und eine Schnittstelle aus SPEC.md, gegen die er baut.
+- Ein Thread im Claude Project bearbeitet genau ein Arbeitspaket auf einem eigenen Branch und liefert einen Pull Request. Nie zwei Threads auf demselben Branch.
+- Jedes Paket ist klar abgegrenzt (Datenschicht, Oberfläche, Demo-Pass) und baut gegen die Schnittstelle aus SPEC.md. Ablauf und Regeln: [docs/agents/README.md](docs/agents/README.md).
+- GitHub Actions prüft jeden Pull Request mit typecheck, lint, test und build. Gemergt wird nur mit grünen Prüfungen, und nur von Adrian.
 
 ## Stil
 
