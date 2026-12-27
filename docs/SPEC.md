@@ -16,8 +16,8 @@ Recherchestand 26.12.2026. Vermerk "sekundär" heißt: vor Übernahme in die REA
 
 | Thema | Stand | Quelle |
 |---|---|---|
-| Batteriepass | Pflicht ab 18.02.2027 nach Art. 77 VO (EU) 2023/1542 für Batterien von Elektrofahrzeugen, leichten Verkehrsmitteln (LMT) und Industriebatterien über 2 kWh. Sorgfaltspflichten in der Lieferkette per VO (EU) 2025/1561 auf 18.08.2027 verschoben. EU-Register für Produktpässe seit 20.07.2026 in Betrieb. Eine Verschiebung des Batteriepasses ist nicht beschlossen, eine Änderung der Verordnung (COM(2025) 981) wird noch verhandelt. Termin kurz vor der Veröffentlichung erneut prüfen. | [VO (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), [VO (EU) 2025/1561](https://eur-lex.europa.eu/eli/reg/2025/1561/oj), [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en) |
-| ESPR und digitaler Produktpass | Arbeitsplan 2025 bis 2030 (COM(2025) 187, April 2025). Erster produktspezifischer delegierter Rechtsakt (Eisen und Stahl) indikativ Q4 2026, Textilien 2027. Pflicht jeweils frühestens 18 Monate nach Inkrafttreten. Bis Mitte Dezember 2026 keine Verabschiedung gefunden. | sekundär, z. B. [digital-link.com](https://digital-link.com/guides/espr-working-plan-2025-2030/), [renoon](https://www.renoon.com/blog/delegated-acts-for-digital-product-passport-explainer-and-current-status) |
+| Batteriepass | Pflicht ab 18.02.2027 nach Art. 77 VO (EU) 2023/1542 für Batterien von Elektrofahrzeugen, leichten Verkehrsmitteln (LMT) und Industriebatterien über 2 kWh. Am 27.12.2026 im Wortlaut der Fassung vom 11.11.2026 geprüft. Sorgfaltspflichten in der Lieferkette per VO (EU) 2025/1561 auf 18.08.2027 verschoben. EU-Register für Produktpässe seit 20.07.2026 in Betrieb. | [VO (EU) 2023/1542, Fassung vom 11.11.2026](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02023R1542-20261111), [VO (EU) 2025/1561](https://eur-lex.europa.eu/eli/reg/2025/1561/oj), [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en) |
+| ESPR und digitaler Produktpass | Arbeitsplan 2025 bis 2030 (COM(2025) 187, April 2025). Erster produktspezifischer delegierter Rechtsakt (Eisen und Stahl) indikativ Q4 2026, Textilien 2027. Pflicht jeweils frühestens 18 Monate nach Inkrafttreten. Eisen und Stahl war laut einem Fachartikel vom 14.12.2026 noch nicht verabschiedet. | [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en), sekundär: [finboot](https://www.finboot.com/blog/steel-was-meant-to-be-the-eus-first-ecodesign-product-rule-of-2026-where-is-it), [digital-link.com](https://digital-link.com/guides/espr-working-plan-2025-2030/), [renoon](https://www.renoon.com/blog/delegated-acts-for-digital-product-passport-explainer-and-current-status) |
 | Battery-Pass-Datenmodell | Version 3.0.0, Lizenz CC BY 4.0, BatteryPass-Ready Consortium, liegt als JSON-Schema vor und folgt den Datenstrukturen des EU-Registers. Laut README noch in Arbeit. CO₂-Fußabdruck, Recyclinganteil und Sorgfaltspflichten sind nicht enthalten, weil sie ab Februar 2027 noch nicht verlangt werden. Vorgänger 1.2.0 wird nicht mehr gepflegt. | [git.gefeg.com/bp/BatteryPassDataModel](https://git.gefeg.com/bp/BatteryPassDataModel), [Änderungsprotokoll 3.0.0](https://git.gefeg.com/bp/BatteryPassDataModel/-/raw/main/AdditionalDocuments/Changelog/changelog_v3.0.0.md) |
 | GS1 Digital Link | URI-Syntax Version 1.7.0. | [GS1](https://ref.gs1.org/standards/digital-link/uri-syntax/) |
 | Open Food Facts API | API v3, aktuell v3.6: `GET /api/v3.6/product/{ean}.json?fields=...`. v2 gilt als veraltet. v3.6 liefert Produktionsort und Betriebscode nur als Listen (`manufacturing_places_tags`, `emb_codes_tags`), geprüft am 27.12.2026. Eigener User-Agent Pflicht (`App/Version (Kontakt)`). Limit 15 Produktabfragen pro Minute und IP, Suche 10 pro Minute. | [OFF API-Doku](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
@@ -282,13 +282,13 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es n
 | `voluntary` | Freiwillige Beispielangabe | Herkunftsländer der Rohstoffe (Lithium, Kobalt, Nickel, Graphit) für die Karte. Das Schema 3.0.0 hat dafür kein eigenes Feld. |
 
 - **Warum diese Teilung?** Sie zeigt ehrlich, was der Pass zum Start verlangt und was erst folgt.
-- **Sorgfaltspflichten, zwei Termine:** Für Unternehmen gelten sie ab dem 18.08.2027. Ab wann der Bericht dazu im Pass stehen muss, beantwortet die EU-Kommission unterschiedlich: Ihre [Liste der Datenpunkte](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital+Batteries+Passport+-+data+point+by+category.pdf) (Version 4 vom 19.11.2026, Nr. 19) nennt den 18.08.2028, ihre [FAQ](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en) den August 2027. Die Seite nennt beide Angaben mit Link (Stand 27.12.2026).
+- **Sorgfaltspflichten, zwei Termine:** Für Unternehmen gelten sie ab dem 18.08.2027 (Art. 48). Der erste Bericht dazu ist spätestens am 18.08.2028 fällig (Art. 52 Abs. 3). Das steht in einer Änderung (Omnibus IV), die das [Parlament am 24.11.2026](https://data.europarl.europa.eu/distribution/doc/TA-10-2026-0382_en.pdf) und der Rat am 11.12.2026 angenommen haben. Eine Veröffentlichung im Amtsblatt war am 27.12.2026 nicht zu finden, die Änderung ist also noch nicht in Kraft. Dieselbe Änderung hebt die Umsatzgrenze (Art. 47) von 40 auf 200 Mio. Euro an. Die [Liste der Datenpunkte](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital+Batteries+Passport+-+data+point+by+category.pdf) der Kommission (Version 4 vom 19.11.2026, Nr. 19) nennt ebenfalls den 18.08.2028. Ihre ältere [FAQ](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en) nennt noch den August 2027.
 - **Schema:** 3.0.0 ist noch in Arbeit. Paket C legt `EV_3.0.0.json` mit Quelle, Commit und Abrufdatum im Repo ab, geprüfter Stand ist Commit `7eca232b`. So bleiben die Prüfungen stabil und laufen ohne Netz.
 - **Kennzeichnung:** alle Werte `source: "example"`, Banner "Beispieldaten" auf der ganzen Seite. Werte plausibel, aber erkennbar fiktiv (fiktiver Hersteller). Kein echtes Unternehmen.
 - **GTIN und Seriennummer:** GTIN `09506000134352` (GS1-Beispiel-GTIN aus der Digital-Link-Dokumentation), Seriennummer `DEMO0001`. URL: `/01/09506000134352/21/DEMO0001`.
 - **QR-Code:** `public/batterypass-demo-qr.png`, erzeugt beim Bau, auch auf der Methodenseite zum Abscannen von einem zweiten Gerät.
 - **Ansicht:** die beiden Bereiche getrennt und beschriftet, dazu gleiche Karte, gleiche Abschnitte, gleicher Score-Baustein. Dazu ein Vergleichssatz: was der Pass offenlegt, was ein Lebensmittel bei Open Food Facts typischerweise offenlegt.
-- **Rechtlicher Kontext auf der Seite:** Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh, mit Link auf Art. 77 VO (EU) 2023/1542. Termin vor der Veröffentlichung erneut prüfen.
+- **Rechtlicher Kontext auf der Seite:** Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh, mit Link auf Art. 77 VO (EU) 2023/1542.
 
 ## 10. Datenregel in der Oberfläche
 
@@ -330,6 +330,8 @@ Vorlage ist der bewegte Entwurf, den Adrian am 27.12.2026 gewählt hat (Vorbild:
 
 ## 12. Arbeitspakete für Threads
 
+**Stand 27.12.2026:** M0 sowie die Pakete A, B und C sind gemergt. Der Abschnitt bleibt als Beschreibung der Aufteilung stehen.
+
 Vorher auf `main`: M0 (Projektgerüst, `lib/types.ts`, leere Seite auf Vercel). Danach bearbeitet je ein Thread ein Paket auf einem eigenen Branch und liefert einen Pull Request. A und C laufen parallel, zuerst wird A gemergt, dann C. B startet erst danach und baut direkt auf den echten Funktionen auf.
 
 | Paket | Umfang | Liefert |
@@ -363,7 +365,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
   | Barilla Pesto alla Genovese | 8076809513746 | Italien | Parma | 85 | kurzer Weg mit dem Lkw |
   | Nutella (Gegenbeispiel) | 3017620422003 | keine Angabe | keine Angabe | 40 | viele Lücken |
 
-  Angaben aus einem Abruf bei Open Food Facts am 26.12.2026, Score danach von Hand bestimmt und noch nicht mit Code berechnet. Am 27.12.2026 erneut abgerufen und bestätigt.
+  Angaben aus einem Abruf bei Open Food Facts am 26.12.2026, Score danach von Hand bestimmt. Am 27.12.2026 erneut abgerufen und bestätigt. `lib/score/score.test.ts` prüft, dass der Code dieselben Punktzahlen ergibt.
 - Jeder angezeigte Wert trägt die richtige Kennzeichnung (Abschnitt 10)
 - Vitest-Tests für `lib/*` grün
 - Quellen aus Abschnitt 2 gegen Primärquellen geprüft
@@ -383,5 +385,5 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 ## 16. Offene Punkte
 
 - Die beiden GLEC-Faktoren aus Abschnitt 7 im PDF von v3.3 bestätigen (Adrian, M3).
-- Termine für Batteriepass und ESPR kurz vor der Veröffentlichung erneut prüfen (M5). Dabei auch klären, ab wann der Bericht zu den Sorgfaltspflichten im Pass stehen muss (Abschnitt 9).
+- Prüfen, ob die Änderung zu den Sorgfaltspflichten (Omnibus IV) im Amtsblatt steht, und dann Abschnitt 9 und die Batteriepass-Seite anpassen. Die übrigen Termine sind am 27.12.2026 geprüft.
 - Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).

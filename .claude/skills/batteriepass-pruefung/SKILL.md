@@ -26,7 +26,7 @@ Maßstab im Repository: `docs/SPEC.md`, vor allem die Abschnitte 7 bis 10, und d
 3. Datenmodell: <https://git.gefeg.com/bp/BatteryPassDataModel>, README und Änderungsprotokoll zu 3.0.0
 4. Fachartikel und Blogs: nur als Hinweis, nie als alleiniger Beleg. Im Bericht "sekundär" dazuschreiben.
 
-EUR-Lex liefert bei automatischem Abruf oft eine leere Seite. Dann gilt der Wortlaut als "nicht prüfbar", auch wenn Quelle 2 den Termin bestätigt.
+EUR-Lex liefert bei automatischem Abruf manchmal eine leere Seite oder nur das Inhaltsverzeichnis des Amtsblatts. Dann zuerst die konsolidierte Fassung direkt laden (`curl -L "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02023R1542-20261111"`, das Datum am Ende ist der Stand). Klappt das nicht, gilt der Wortlaut als "nicht prüfbar", auch wenn Quelle 2 den Termin bestätigt.
 
 ## Ablauf
 
