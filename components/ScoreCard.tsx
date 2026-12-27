@@ -91,13 +91,13 @@ export function ScoreCard({ chain }: { chain: SupplyChain }) {
                 key={field}
                 className={`flex h-[clamp(5.25rem,13vh,7.5rem)] flex-col justify-between overflow-hidden rounded-[7px] px-2 py-2 text-sm leading-tight sm:px-3 sm:text-base ${
                   filled
-                    ? "container-ribs transition-transform duration-700 ease-settle"
+                    ? "container-ribs transition-transform duration-500 ease-settle"
                     : "border-[3px] border-dashed border-ink"
                 }`}
                 style={{
                   gridColumn: `span ${weight}`,
                   transform: filled && !shown ? "translateY(-35rem)" : undefined,
-                  transitionDelay: `${(items.length - 1 - index) * 90}ms`,
+                  transitionDelay: `${(items.length - 1 - index) * 45}ms`,
                 }}
               >
                 <b className="tracking-[-0.02em]">{SHORT_LABELS[field] ?? label}</b>

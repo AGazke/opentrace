@@ -90,7 +90,7 @@ function Bar({ title, parts, labels }: { title: string; parts: number[]; labels:
         {parts.map((part, i) => (
           <div
             key={labels[i]}
-            className={`basis-0 transition-[flex-grow] duration-1000 ease-out ${i === 0 ? "bg-ink" : "bg-white"}`}
+            className={`basis-0 transition-[flex-grow] duration-500 ease-out ${i === 0 ? "bg-ink" : "bg-white"}`}
             style={{ flexGrow: shown ? part : (parts[0] + parts[1]) / 2 }}
           />
         ))}
@@ -138,7 +138,7 @@ function SeveralRoutes({
             </p>
             <div
               aria-hidden="true"
-              className="h-9 origin-left rounded-[10px] bg-ink transition-transform duration-1000 ease-out"
+              className="h-9 origin-left rounded-[10px] bg-ink transition-transform duration-500 ease-out"
               style={{
                 width: `${Math.max(1, (grams / maxG) * 100)}%`,
                 transform: shown ? undefined : "scaleX(0)",

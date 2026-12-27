@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { formatRange } from "@/lib/format";
 import { along, WORLD_WIDTH, type Point } from "@/lib/journey/geometry";
 import {
@@ -12,7 +12,7 @@ import {
   type Frame,
   type Journey,
 } from "@/lib/journey/journey";
-import { covers, planLayers, viewOf, type View } from "@/lib/journey/layers";
+import { covers, planLayers, viewOf, type Stage, type View } from "@/lib/journey/layers";
 import { paletteFor, type Palette } from "@/lib/journey/palette";
 import type { Leg, SupplyChain, TransportMode } from "@/lib/types";
 import { useReducedMotion } from "./useMediaQuery";
@@ -23,6 +23,9 @@ interface World {
   borders: Path2D;
   detailBox: number[][];
 }
+
+/** Same condition as the variant "beside" in app/globals.css. */
+const SIDE_BY_SIDE = "(min-width: 1024px) or (min-aspect-ratio: 4/3)";
 
 const STILL_SCENES = ["missing-all", "missing-origin", "unknown-way"];
 
@@ -46,6 +49,8 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const ground = useRef<HTMLDivElement>(null);
+  const numbers = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLDivElement>(null);
   const distance = useRef<HTMLElement>(null);
   const co2 = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -59,9 +64,9 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
 
   useEffect(() => {
     const element = canvas.current;
-    const stage = ground.current;
+    const pictures = ground.current;
     const context = element?.getContext("2d");
-    if (!element || !stage || !context || !journey) return;
+    if (!element || !pictures || !context || !journey) return;
     const font = getComputedStyle(element).fontFamily;
     let world: World | undefined;
     let painter: Painter | undefined;
@@ -69,7 +74,8 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
     let request = 0;
     let preparing: ReturnType<typeof setTimeout> | undefined;
     let stopped = false;
-    let [width, height, ratio] = [0, 0, 1];
+    let stage: Stage | undefined;
+    let ratio = 1;
     let position: number | undefined; // where the camera is, follows the scroll position
     let lastTime = 0;
     let drawn: number | undefined;
@@ -79,12 +85,12 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
     const draw = (time: number) => {
       request = 0;
       const box = section.current?.getBoundingClientRect();
-      if (!box || !painter) return;
+      if (!box || !painter || !stage) return;
       if (box.bottom < 0 || box.top > window.innerHeight) {
         position = undefined; // off screen: no need to catch up later
         return;
       }
-      const travel = box.height - height;
+      const travel = box.height - stage.height;
       const target = travel > 0 ? Math.max(0, Math.min(1, -box.top / travel)) : 0;
       // Glide to the scroll position. Phones report scrolling in uneven steps.
       const elapsed = Math.min(50, time - lastTime);
@@ -92,7 +98,7 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
       const t: number =
         position === undefined || Math.abs(target - position) < 0.0004
           ? target
-          : position + (target - position) * (1 - Math.exp(-elapsed / 80));
+          : position + (target - position) * (1 - Math.exp(-elapsed / 35));
       position = t;
       if (t !== target) schedule();
 
@@ -127,11 +133,11 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
     const prepare = () => {
       clearTimeout(preparing);
       discard();
-      if (!world) return;
-      const loaded = world;
+      if (!world || !stage) return;
+      const [loaded, target] = [world, stage];
       const views = reduced
-        ? [viewOf(overview(journey), width, height)]
-        : planLayers((t) => frameAt(journey, t), width, height);
+        ? [viewOf(overview(journey), target)]
+        : planLayers((t) => frameAt(journey, t), target);
       const pixels = views.reduce(
         (sum, { scale, left, top, right, bottom }) =>
           sum + (right - left) * (bottom - top) * scale ** 2,
@@ -142,7 +148,7 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
         const view = views[layers.length];
         if (stopped || !view) return;
         const layer = renderLayer(view, sharpness, palette, loaded);
-        stage.append(layer.picture);
+        pictures.append(layer.picture);
         layers.push(layer);
         drawn = undefined;
         schedule();
@@ -152,21 +158,22 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
     };
     const resize = () => {
       const newRatio = Math.min(2, window.devicePixelRatio || 1);
-      if (element.clientWidth === width && element.clientHeight === height && newRatio === ratio) {
+      const next = measureStage(element, numbers.current, words.current);
+      if (JSON.stringify(next) === JSON.stringify(stage) && newRatio === ratio) {
         return; // Safari also reports a resize when its address bar moves
       }
-      [width, height, ratio] = [element.clientWidth, element.clientHeight, newRatio];
-      element.width = Math.round(width * ratio);
-      element.height = Math.round(height * ratio);
+      [stage, ratio] = [next, newRatio];
+      element.width = Math.round(next.width * ratio);
+      element.height = Math.round(next.height * ratio);
       if (!world) return;
-      painter = createPainter(context, { width, height, ratio, font, journey, palette, world });
+      painter = createPainter(context, { stage, ratio, font, journey, palette, world });
       prepare();
     };
 
     Promise.all([loadWorld(), document.fonts.ready]).then(([loaded]) => {
       if (stopped) return;
       world = loaded;
-      width = 0; // forces the first layout
+      stage = undefined; // forces the first layout
       resize();
     });
     window.addEventListener("scroll", schedule, { passive: true });
@@ -198,7 +205,7 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
       ref={section}
       aria-label="Weg der Ware auf der Karte"
       className="relative bg-deep text-white"
-      style={{ height: reduced ? "100svh" : hasWay && journey.origins.length ? "400svh" : "300svh" }}
+      style={{ height: reduced ? "100svh" : hasWay && journey.origins.length ? "280svh" : "230svh" }}
     >
       {/* Rounded corners as two small shapes. Clipping the moving map would cost time in every frame. */}
       <i
@@ -220,43 +227,52 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
           aria-label={`Karte mit ${places.map(({ station }) => station.label).join("; ")}. Alle Angaben stehen auch in der Liste darunter.`}
           className="absolute inset-0 size-full"
         />
+        {/* Dark area behind the text beside the map. On phones the blocks bring their own. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[52%] bg-linear-to-r from-deep from-70% to-transparent beside:block"
+        />
         {hasWay && (
           <div
+            ref={numbers}
             aria-hidden="true"
-            className={`absolute right-[max(1.25rem,5vw)] text-right tabular-nums ${
+            className={`absolute inset-x-0 top-0 px-[max(1.25rem,5vw)] pb-3 tabular-nums beside:right-auto beside:w-[48%] ${
               // The example data banner of the battery pass stays on top of the map.
-              chain.dataset === "batterypass-demo" ? "top-24" : "top-[max(1.75rem,4vh)]"
-            }`}
+              chain.dataset === "batterypass-demo" ? "pt-20" : "pt-[max(1.5rem,3svh)]"
+            } ${journey.origins.length > 1 ? "flex flex-col gap-1" : "flex justify-between gap-4"}`}
           >
-            <b
-              ref={distance}
-              className="block text-[clamp(2rem,4.6vw,3.75rem)] leading-none tracking-[-0.035em]"
+            {/* A layer of its own: the running numbers must not repaint it. */}
+            <i
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 -bottom-6 bg-linear-to-b from-deep from-[calc(100%-2.5rem)] to-transparent will-change-transform beside:hidden"
             />
-            <span className="block pt-1 pb-3 text-base">Luftlinie</span>
+            <Counter ref={distance} label="Luftlinie" inline={journey.origins.length > 1} />
             {total && (
-              <>
-                <b
-                  ref={co2}
-                  className="block text-[clamp(2rem,4.6vw,3.75rem)] leading-none tracking-[-0.035em]"
-                />
-                <span className="block pt-1 text-base">CO₂e, Schätzung</span>
-              </>
+              <Counter ref={co2} label="CO₂e, Schätzung" inline={journey.origins.length > 1} />
             )}
           </div>
         )}
-        {/* Keeps the text readable when a line runs behind it. */}
+        {/* All scenes share one cell, so the block keeps the height of the longest text. */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-linear-to-t from-deep from-30% to-transparent min-[801px]:inset-y-0 min-[801px]:right-1/2 min-[801px]:h-auto min-[801px]:bg-linear-to-r min-[801px]:from-0%"
-        />
-        <div
-          className="pointer-events-none absolute left-[max(1.25rem,5vw)] w-[min(35rem,calc(100%-2.5rem))]"
-          style={{ bottom: reduced ? "5rem" : "calc(100lvh - 100svh + 5rem)" }}
+          ref={words}
+          className="pointer-events-none absolute left-[max(1.25rem,5vw)] grid w-[calc(100%-2*max(1.25rem,5vw))] items-end beside:w-[min(35rem,40vw)]"
+          style={{ bottom: reduced ? "4.5rem" : "calc(100lvh - 100svh + 4.5rem)" }}
         >
-          <div key={scene.id} className="animate-scene">
-            <h2 className="text-[clamp(2.5rem,7vw,6rem)] leading-[0.94]">{scene.title}</h2>
-            <p className="max-w-[27em] pt-3 leading-[1.4]">{scene.text}</p>
-          </div>
+          <i
+            aria-hidden="true"
+            className="absolute -inset-x-[100vw] -top-10 -bottom-[50vh] bg-linear-to-b from-transparent to-deep to-[2.5rem] will-change-transform beside:hidden"
+          />
+          {(reduced ? [scene] : scenes).map(({ id, title, text }) => (
+            <div
+              key={id}
+              className={`relative [grid-area:1/1] ${id === scene.id ? "animate-scene" : "invisible"}`}
+            >
+              <h2 className="text-[clamp(2.25rem,min(9vw,13svh),3.25rem)] leading-[0.96] beside:text-[clamp(2rem,min(5.4vw,13svh),5.5rem)]">
+                {title}
+              </h2>
+              <p className="max-w-[27em] pt-2.5 leading-[1.4]">{text}</p>
+            </div>
+          ))}
         </div>
         <a
           href="#stationen"
@@ -270,6 +286,30 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
   );
 }
 
+function Counter({
+  ref,
+  label,
+  inline,
+}: {
+  ref: Ref<HTMLElement>;
+  label: string;
+  inline: boolean; // ranges are long, their label goes beside the number
+}) {
+  return (
+    <p className={`relative [contain:layout_paint] ${inline ? "flex flex-wrap items-baseline justify-between gap-x-3" : ""}`}>
+      <b
+        ref={ref}
+        className={`block leading-none tracking-[-0.035em] whitespace-nowrap ${
+          inline ? "text-[clamp(1.5rem,3vw,2.75rem)]" : "text-[clamp(1.625rem,min(8vw,12svh),2.25rem)]"
+        } beside:text-[clamp(1.5rem,3vw,2.75rem)]`}
+      >
+        {"\u00a0"}
+      </b>
+      <span className="block pt-1 text-base">{label}</span>
+    </p>
+  );
+}
+
 function co2At(journey: Journey, chain: SupplyChain, { toHub, toSale }: Frame): [number, number] {
   const kg = (chain.product.quantityG ?? 0) / 1000;
   const last = (journey.saleLeg?.co2eGPerKg ?? 0) * toSale;
@@ -277,6 +317,24 @@ function co2At(journey: Journey, chain: SupplyChain, { toHub, toSale }: Frame): 
     leg ? [(leg.co2eGPerKg * toHub + last) * kg] : [],
   );
   return values.length ? [Math.min(...values), Math.max(...values)] : [last * kg, last * kg];
+}
+
+/** The numbers and the text are laid out by the browser. The map gets the room that is left. */
+function measureStage(
+  canvas: HTMLCanvasElement,
+  numbers: HTMLElement | null,
+  words: HTMLElement | null,
+): Stage {
+  const [width, height] = [canvas.clientWidth, canvas.clientHeight];
+  const origin = canvas.getBoundingClientRect();
+  const wordsBox = words?.getBoundingClientRect();
+  if (window.matchMedia(SIDE_BY_SIDE).matches) {
+    const left = wordsBox ? wordsBox.right - origin.left + 16 : 0;
+    return { width, height, free: { left, top: 0, width: width - left, height } };
+  }
+  const top = numbers ? numbers.getBoundingClientRect().bottom - origin.top + 12 : 60;
+  const bottom = wordsBox ? wordsBox.top - origin.top - 24 : height;
+  return { width, height, free: { left: 0, top, width, height: Math.max(120, bottom - top) } };
 }
 
 /** Upper limit for all map pictures together, about 80 MB. Safari on phones allows little more. */
@@ -343,8 +401,7 @@ function drawLand(
 }
 
 interface Setup {
-  width: number;
-  height: number;
+  stage: Stage;
   ratio: number;
   font: string;
   journey: Journey;
@@ -365,7 +422,7 @@ interface Painter {
 
 /** Everything that does not change from frame to frame is worked out once in here. */
 function createPainter(context: CanvasRenderingContext2D, setup: Setup): Painter {
-  const { width, height, ratio, journey, palette, world } = setup;
+  const { stage, ratio, journey, palette, world } = setup;
   const single = journey.origins.length === 1 ? journey.origins[0] : undefined;
   const vehicleFor = (leg?: Leg, route?: Point[]): Vehicle | undefined =>
     leg && route && leg.mode === "ship" && !isMostlySea(context, route, world)
@@ -374,10 +431,10 @@ function createPainter(context: CanvasRenderingContext2D, setup: Setup): Painter
   const toHubVehicle = vehicleFor(single?.leg, single?.route);
   const toSaleVehicle = vehicleFor(journey.saleLeg, journey.saleRoute);
   const drawLabel = createLabels(context, setup);
-  const size = width > 800 ? 1.7 : 1.35;
+  const size = Math.min(stage.free.width, stage.free.height) > 500 ? 1.7 : 1.25;
 
   const draw = (frame: Frame, layers: Layer[]) => {
-    const view = viewOf(frame, width, height);
+    const view = viewOf(frame, stage);
     const { scale, left, top } = view;
     // The sharpest picture that covers the view. Until it is ready, any that is.
     const layer =
@@ -395,7 +452,7 @@ function createPainter(context: CanvasRenderingContext2D, setup: Setup): Painter
       picture.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale / area.scale})`;
     }
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, stage.width, stage.height);
 
     const toScreen = ([x, y]: Point): Point => [(x - left) * scale, (y - top) * scale];
     const scene: Scene = { ...setup, frame, drawLabel };
@@ -484,7 +541,7 @@ function drawRoutes(
 
 function drawStops(
   context: CanvasRenderingContext2D,
-  { journey, frame, palette, width, font, drawLabel }: Scene,
+  { journey, frame, palette, stage: { width, free }, font, drawLabel }: Scene,
   toScreen: (point: Point) => Point,
   scale: number,
 ) {
@@ -505,9 +562,11 @@ function drawStops(
     context.fill();
     if (!label) return;
     const half = context.measureText(label).width / 2;
-    // Below the point, else above it, else no label: the list has every name.
+    // Below the point, else above it, never under the numbers or the text. The list has every name.
     const labelY = [y + 32, y - 18].find(
       (candidate) =>
+        candidate > free.top + 18 &&
+        candidate < free.top + free.height &&
         taken.every(
           (other) =>
             Math.abs(other.x - x) > other.half + half || Math.abs(other.y - candidate) > 22,
@@ -520,7 +579,7 @@ function drawStops(
         ),
     );
     if (labelY === undefined) return;
-    const labelX = half * 2 < width - 16 ? Math.max(half + 8, Math.min(width - half - 8, x)) : x;
+    const labelX = Math.max(free.left + half + 8, Math.min(width - half - 8, x));
     if (Math.abs(labelX - x) > half + 20) return; // the point is off screen
     taken.push({ x: labelX, y: labelY, half });
     drawLabel(label, labelX, labelY);
@@ -540,7 +599,10 @@ function drawStops(
 
   const near = frame.span < 260;
   const all = frame.scene === "overview";
-  const saleLabel = sale.station.precision === "user" ? "Dein Standort" : "Niederdorla";
+  const saleLabel =
+    sale.station.precision === "user"
+      ? sale.station.label.replace("Dein Standort nahe", "Nahe")
+      : "Niederdorla";
   if (hub && (origins.length !== 1 || frame.toHub > 0.3)) {
     const settled = all || (near && frame.toHub === 1) || (origins.length > 1 && frame.toHub < 1);
     stop(hub.point, settled ? shortLabel(hub.station.label) : undefined);

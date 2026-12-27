@@ -9,6 +9,13 @@
   --accent: #ff7a2e;
 }
 
+/* Map beside the text instead of below it: wide or flat screens. */
+@custom-variant beside {
+  @media (min-width: 1024px) or (min-aspect-ratio: 4/3) {
+    @slot;
+  }
+}
+
 @theme inline {
   --color-ground: var(--ground);
   --color-deep: var(--deep);
@@ -98,11 +105,11 @@
 }
 
 @utility animate-word {
-  animation: word-in 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
+  animation: word-in 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards;
 }
 
 @utility animate-scene {
-  animation: scene-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.1);
+  animation: scene-in 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.1);
 }
 
 @utility animate-beam {

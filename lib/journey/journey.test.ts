@@ -86,14 +86,42 @@ describe("journey", () => {
   });
 });
 
+const STAGES = [
+  { width: 393, height: 852, free: { left: 0, top: 110, width: 393, height: 380 } },
+  { width: 1280, height: 800, free: { left: 600, top: 0, width: 680, height: 800 } },
+];
+
+describe("free map area", () => {
+  // Sale points in every direction from the plant in Peine, near and far
+  const places: [number, number][] = [
+    [8.7, 50.1], [10.2, 52.3], [11.6, 48.1], [8.8, 53.1], [13.4, 52.5], [6.1, 50.8], [-3.7, 40.4], [24.9, 60.2],
+  ];
+  it.each(places)("holds both ends of the last leg for a sale at %d, %d", (...coords) => {
+    const journey = journeyOf(CASES["origin and place"], { coords, precision: "user" });
+    for (const stage of STAGES) {
+      for (const t of [0.6, 0.7, 0.8, 1]) {
+        const { scale, left, top } = viewOf(frameAt(journey, t), stage);
+        for (const [x, y] of [journey.hub!.point, journey.sale.point]) {
+          const [screenX, screenY] = [(x - left) * scale, (y - top) * scale];
+          const { free } = stage;
+          expect(screenX).toBeGreaterThan(free.left + 30);
+          expect(screenX).toBeLessThan(free.left + free.width - 30);
+          expect(screenY).toBeGreaterThan(free.top + 30);
+          expect(screenY).toBeLessThan(free.top + free.height - 40);
+        }
+      }
+    }
+  });
+});
+
 describe("planLayers", () => {
   it.each(Object.entries(CASES))("covers every view with a few pictures: %s", (_, product) => {
     const journey = journeyOf(product);
-    for (const [width, height] of [[393, 852], [1280, 800]]) {
-      const layers = planLayers((t) => frameAt(journey, t), width, height);
+    for (const stage of STAGES) {
+      const layers = planLayers((t) => frameAt(journey, t), stage);
       expect(layers.length).toBeLessThanOrEqual(20);
       for (let t = 0; t <= 1; t += 0.0013) {
-        const view = viewOf(frameAt(journey, t), width, height);
+        const view = viewOf(frameAt(journey, t), stage);
         expect(layers.some((layer) => covers(layer, view))).toBe(true);
       }
     }

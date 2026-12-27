@@ -316,12 +316,14 @@ Vorlage ist der bewegte Entwurf, den Adrian am 27.12.2026 gewählt hat (Vorbild:
 - **Fahrzeug:** Lkw oder Schiff. Führt die Luftlinie eines Schiffsabschnitts überwiegend über Land, zeigt die Karte nur einen Container.
 - **Mehrere Herkunftsländer:** Alle Linien laufen gleichzeitig zum Werk, die Zähler zeigen eine Spanne.
 - **Tempo auf dem Handy:** Die Kamerafahrt ist vorher bekannt. Deshalb zeichnet die App die Umrisse einmal in wenige Bilder (`lib/journey/layers.ts`). Beim Scrollen werden diese Bilder nur verschoben und skaliert, neu gezeichnet werden nur Linien, Punkte und Fahrzeug.
+- **Freie Fläche:** Zahlen und Text haben feste Plätze (Handy: oben und unten, breite Bildschirme: links). Die App misst den Rest und legt Stationen und Ortsnamen nur dorthin. Der letzte Abschnitt ist ein stehendes Bild mit beiden Enden.
+- **Tempo der Fahrt:** Der Scrollweg ist kurz (knapp zwei Bildschirmhöhen), die Kamera folgt fast ohne Nachlauf. So bleibt die Seite auch im Stromsparmodus des iPhones bedienbar.
 - **Weniger Bewegung:** Ist sie im Gerät abgeschaltet, zeigt die Karte den ganzen Weg als stehendes Bild, das Textband steht still.
 
 ## 11. Sicherheit, Datenschutz und Kosten
 
 - Keine API-Schlüssel im MVP. Alle genutzten Dienste sind ohne Schlüssel und kostenlos.
-- Der Standort wird im Browser gerundet und verarbeitet. OpenTrace speichert ihn nicht und sendet ihn an niemanden. Auch die Karte braucht keinen fremden Dienst. Die App sagt das neben dem Knopf für den Standort.
+- Der Standort wird im Browser gerundet und verarbeitet. OpenTrace speichert ihn nicht und sendet ihn an niemanden. Den Namen einer Stadt in der Nähe sucht sie in einer eigenen Liste (`lib/geo/cities.json`, rund 1.000 Orte ab 15.000 Einwohnern in Deutschland, Österreich und der Schweiz, Quelle GeoNames). Auch die Karte braucht keinen fremden Dienst. Die App sagt das neben dem Knopf für den Standort.
 - Keine Cookies, keine Analyse-Tools, keine Nutzerkonten.
 - Schutz der fremden Dienste: CDN-Cache vor der Proxy-Route, Eingaben validieren (EAN nur Ziffern, 8 bis 14 Stellen).
 - Sicherheits-Header über `next.config`. Die Content-Security-Policy erlaubt nur die eigene Domain und WASM für den Scanner. Skripte im HTML bleiben erlaubt (`'unsafe-inline'`), weil statische Seiten keinen Einmal-Code für die Skripte von Next.js tragen können. Die WASM-Datei des Scanners liegt in `public/`, weil `barcode-detector` sie sonst von jsDelivr lädt. Ein Test prüft, dass sie zur installierten Version passt.

@@ -93,7 +93,7 @@ function saleScene({ station }: Stop): Scene {
     title: "Im Regal",
     text:
       station.precision === "user"
-        ? "Dein Standort, auf etwa 10 km gerundet."
+        ? `${station.label}, auf etwa 10 km gerundet.`
         : "Niederdorla, die Mitte Deutschlands. Das ist eine Annahme, weil kein Standort freigegeben ist.",
   };
 }
@@ -211,7 +211,7 @@ export function buildScenes(journey: Journey): Scene[] {
 
 export interface Frame {
   center: Point;
-  /** Map units that fit into the shorter side of the screen. */
+  /** Map units that fit into the shorter side of the free map area, see layers.ts. */
   span: number;
   /** Progress on the routes to the hub and to the point of sale, 0 to 1. */
   toHub: number;
@@ -237,14 +237,14 @@ function length(route: Point[]): number {
 }
 
 /** Smallest frame around all points, with room for labels and the text on top. */
-export function fit(points: Point[]): { center: Point; span: number } {
+export function fit(points: Point[], smallest = CLOSE): { center: Point; span: number } {
   const xs = points.map(([x]) => x);
   const ys = points.map(([, y]) => y);
   const [left, right] = [Math.min(...xs), Math.max(...xs)];
   const [top, bottom] = [Math.min(...ys), Math.max(...ys)];
   return {
     center: [(left + right) / 2, (top + bottom) / 2],
-    span: Math.max(CLOSE, Math.max(right - left, bottom - top) * 1.35),
+    span: Math.max(smallest, Math.max(right - left, bottom - top) * 1.35),
   };
 }
 
@@ -307,21 +307,19 @@ export function frameAt(journey: Journey, t: number): Frame {
             ? "to-sale"
             : "sale";
 
-  const saleSpan = Math.max(75, saleRoute ? length(saleRoute) * 2.1 : 0);
-  if (toSale > 0 && saleRoute) {
-    return { center: along(saleRoute, toSale), span: saleSpan, toHub, toSale, scene };
-  }
-  if (!hasOrigin) return { center: hub.point, span: saleSpan, toHub, toSale, scene };
+  // The last leg is one fixed picture with both ends, only the line and the vehicle move.
+  const lastLeg = fit([hub.point, sale.point], 75);
+  if (!hasOrigin || toHub === 1) return { ...lastLeg, toHub, toSale, scene };
 
   const route = origins.length === 1 ? origins[0].route : undefined;
   if (route) {
     // Follow the vehicle: close at both ends, far enough out in between to see the way.
     const distance = length(route);
     const startSpan = Math.min(420, Math.max(distance * 1.5, 170));
-    const [a, b] = [Math.log(startSpan), Math.log(saleSpan)];
+    const [a, b] = [Math.log(startSpan), Math.log(lastLeg.span)];
     const lift = Math.max(0, Math.log(Math.max(1, distance * 0.95)) - (a + b) / 2);
     return {
-      center: along(route, toHub),
+      center: mixPoint(along(route, toHub), lastLeg.center, ease(part(toHub, 0.6, 1))),
       span: Math.exp(mix(a, b, toHub) + Math.sin(Math.PI * toHub) * lift),
       toHub,
       toSale,
@@ -332,8 +330,8 @@ export function frameAt(journey: Journey, t: number): Frame {
   const all = fit([...origins.map(({ point }) => point), hub.point]);
   const closeIn = ease(part(toHub, 0.6, 1));
   return {
-    center: mixPoint(all.center, hub.point, closeIn),
-    span: Math.exp(mix(Math.log(all.span), Math.log(saleSpan), closeIn)),
+    center: mixPoint(all.center, lastLeg.center, closeIn),
+    span: Math.exp(mix(Math.log(all.span), Math.log(lastLeg.span), closeIn)),
     toHub,
     toSale,
     scene,

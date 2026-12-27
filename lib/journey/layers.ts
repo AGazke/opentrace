@@ -9,11 +9,18 @@ export interface View {
   bottom: number;
 }
 
-export function viewOf(frame: Frame, width: number, height: number): View {
-  const wide = width > 800; // leaves room for the text on the left
-  const scale = Math.min(width, height) / frame.span;
-  const left = frame.center[0] - (width * (wide ? 0.68 : 0.5)) / scale;
-  const top = frame.center[1] - (height * (wide ? 0.54 : 0.42)) / scale;
+/** Size of the map and the part of it that is free of numbers and text, in px. */
+export interface Stage {
+  width: number;
+  height: number;
+  free: { left: number; top: number; width: number; height: number };
+}
+
+/** Everything a frame wants to show ends up inside the free area. */
+export function viewOf(frame: Frame, { width, height, free }: Stage): View {
+  const scale = Math.min(free.width, free.height) / frame.span;
+  const left = frame.center[0] - (free.left + free.width / 2) / scale;
+  const top = frame.center[1] - (free.top + free.height / 2) / scale;
   return { scale, left, top, right: left + width / scale, bottom: top + height / scale };
 }
 
@@ -28,14 +35,13 @@ const SAMPLES = 240;
  */
 export function planLayers(
   frameAtPosition: (t: number) => Frame,
-  width: number,
-  height: number,
+  stage: Stage,
 ): View[] {
   const layers: View[] = [];
   let current: View | undefined;
   let smallest = 0;
   for (let i = 0; i <= SAMPLES; i++) {
-    const view = viewOf(frameAtPosition(i / SAMPLES), width, height);
+    const view = viewOf(frameAtPosition(i / SAMPLES), stage);
     if (current) {
       const joined: View = {
         scale: Math.max(current.scale, view.scale),
@@ -46,7 +52,7 @@ export function planLayers(
       };
       const area = (joined.right - joined.left) * (joined.bottom - joined.top) * joined.scale ** 2;
       const lowest = Math.min(smallest, view.scale);
-      if (joined.scale / lowest <= MAX_ZOOM && area <= MAX_AREA * width * height) {
+      if (joined.scale / lowest <= MAX_ZOOM && area <= MAX_AREA * stage.width * stage.height) {
         current = joined;
         smallest = lowest;
         continue;
@@ -54,7 +60,7 @@ export function planLayers(
       layers.push(current);
     }
     // Start with the last view of the section before, so there is no hole in between.
-    const before = i > 0 ? viewOf(frameAtPosition((i - 1) / SAMPLES), width, height) : view;
+    const before = i > 0 ? viewOf(frameAtPosition((i - 1) / SAMPLES), stage) : view;
     current = {
       scale: Math.max(before.scale, view.scale),
       left: Math.min(before.left, view.left),
