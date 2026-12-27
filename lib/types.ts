@@ -68,6 +68,44 @@ export interface TransparencyScore {
   gaps: Gap[];
 }
 
+/** What the database says about the origin, seen against the rule (SPEC.md section 17). */
+export type OriginStatus =
+  | "stated" // at least one country is known
+  | "group-only" // only a group of countries such as "EU"
+  | "unreadable" // there is an entry, but no rule understands it; original text in `unparsed`
+  | "required-missing" // a rule requires the origin, the database has no entry
+  | "voluntary-missing" // a checked rule says the origin is voluntary, no entry
+  | "unclassified"; // no entry, and no checked rule for this kind of product
+
+/** Groups of countries that a label may name instead of a country. */
+export type OriginGroup = "eu" | "non-eu";
+
+export interface LegalSource {
+  label: string; // e.g. "Art. 8 VO (EU) 2022/2104"
+  url: string;
+  checkedOn: string; // ISO date on which the wording was read
+}
+
+/** One row of the rule table in lib/rules. Texts are shown in the app, in German. */
+export interface OriginRule {
+  id: string; // e.g. "honey"
+  productGroup: string; // e.g. "Honig"
+  obligation: "required" | "voluntary";
+  requirement: string; // what has to be stated, in plain words
+  /** Is "EU" or "Nicht-EU" enough? "old-stock" = only on packs from before `validFrom`. */
+  groupForm: "allowed" | "old-stock" | "not-allowed";
+  validFrom: string; // ISO date from which the rule applies in this form
+  sources: LegalSource[];
+}
+
+/** Never a statement about a breach of law: it only describes the database entry. */
+export interface OriginCheck {
+  status: OriginStatus;
+  countries: string[]; // ISO 3166-1 alpha-2, in source order
+  groups: OriginGroup[]; // can be set next to countries: then the list is not complete
+  rule?: OriginRule; // missing = no checked rule for this kind of product
+}
+
 export interface SupplyChain {
   product: {
     ean: string;
@@ -81,6 +119,7 @@ export interface SupplyChain {
   co2eTotal?: Co2Range; // only if the conditions in SPEC.md section 7 hold
   unparsed: UnparsedValue[]; // empty if everything was understood
   score: TransparencyScore;
+  originCheck?: OriginCheck; // food only, missing for the battery passport
   dataset: "openfoodfacts" | "batterypass-demo";
 }
 
