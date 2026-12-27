@@ -22,6 +22,8 @@ describe("example products", () => {
       ["processing", "sale", "truck"],
     ]);
     expect(chain.co2eTotal?.lowerBound).toBe(true);
+    // By hand: (10,038 km * 97.7 / 10 g/tkm + 130 km * 101 g/tkm) * 0.000125 t
+    expect(chain.co2eTotal?.minG).toBeCloseTo(13.9, 1);
     expect(chain.co2eTotal?.minG).toBe(chain.co2eTotal?.maxG);
     expect(chain.unparsed).toEqual([
       { field: "manufacturing_places_tags", value: "Niedersachsen" },
@@ -38,7 +40,8 @@ describe("example products", () => {
       ["processing", "Département Gers", "region"],
       SALE,
     ]);
-    expect(build(product).co2eTotal).toBeDefined();
+    // By hand: (8,434 km * 124.4 / 10 g/tkm + 1,115 km * 101 g/tkm) * 0.0001 t
+    expect(build(product).co2eTotal?.minG).toBeCloseTo(21.8, 1);
   });
 
   it("Barilla Pesto: truck all the way, not a lower bound", () => {

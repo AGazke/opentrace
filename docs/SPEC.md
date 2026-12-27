@@ -243,9 +243,28 @@ Gesamt [g]         = kleinster bis größter Weg × Menge [kg]
 | Transportmittel | Faktor | Fundstelle in GLEC v3.3 |
 |---|---|---|
 | Lkw, Sattelzug 34 bis 40 t, gemischte Ladung, Diesel | 101 g CO₂e/tkm, enthält 5 % Zuschlag | Tabelle 8, S. 102 |
-| Containerschiff, trocken, Durchschnitt | 73,4 g CO₂e/TEU-km, enthält 15 % Zuschlag; bei 10 t je Container 7,3 g CO₂e/tkm | Tabelle 18, S. 113, Umrechnung S. 182 |
+| Containerschiff, trocken | je Handelsroute, siehe unten, enthält 15 % Zuschlag | Tabelle 18, S. 113 |
 
-- **Prüfstatus der Faktoren:** Lkw (101 g CO₂e/tkm) und Containerschiff (73,4 g CO₂e/TEU-km) sind am 27.12.2026 anhand von Adrians Screenshots aus dem PDF bestätigt. Offen ist die Umrechnung mit 10 t je Container (S. 182), der Wert 7,3 g CO₂e/tkm gilt bis dahin nicht als geprüft. Die Werte liegen in `lib/co2/factors.ts`, je Eintrag mit Wert, Einheit, Quelle, Version und Seitenzahl.
+**Containerschiff je Handelsroute** (WTW, geteilt durch 10 t je Container)
+
+| Route | g CO₂e/TEU-km | g CO₂e/tkm |
+|---|---|---|
+| Europa und Südamerika, mit Mittelamerika | 97,7 | 9,77 |
+| Europa und Afrika | 124,4 | 12,44 |
+| Europa und Nahost/Indien | 69,5 | 6,95 |
+| Europa und Ozeanien | 125,5 | 12,55 |
+| Asien und Nordeuropa | 42,9 | 4,29 |
+| Asien und Mittelmeer/Schwarzes Meer | 51,4 | 5,14 |
+| alle anderen, auch Nordamerika | 73,4 (Durchschnitt) | 7,34 |
+
+- **Warum je Route?** GLEC sieht den Durchschnitt nur für unbekannte Routen vor. OpenTrace kennt beide Enden.
+- **Welches Land gehört wohin?** GLEC nennt keine Länder. Die Zuordnung in `lib/co2/lanes.ts` folgt Clean Cargo, von dort stammen die Routendaten: [Carbon Emissions Accounting Methodology](https://www.bsr.org/files/clean-cargo/BSR-CCWG-Carbon-Emissions-Methodology.pdf), Juni 2015, Tabelle 6, S. 20 bis 21. Danach zählen Portugal, die Türkei, Marokko, Tunesien, Algerien und Libyen zum Mittelmeer, Ägypten, Sudan und Dschibuti zu Nahost/Indien.
+- **Eigene Zuordnung, wo die Liste nichts sagt:** Länder ohne Küste richten sich nach den Nachbarn mit Küste. Passen Nordeuropa und Mittelmeer (zum Beispiel Frankreich, Österreich, Schweiz), gilt Nordeuropa, weil der niedrigere Wert die Schätzung eine Untergrenze bleiben lässt. Äthiopien zählt zu Nahost/Indien, weil sein Handel fast ganz über Dschibuti läuft.
+- **Durchschnitt bleibt:** Nordamerika mit Mexiko (zwei Küsten mit verschiedenen Werten), Karibik, Zentralasien und Wege innerhalb von Europa und Mittelmeer (etwa Türkei nach Deutschland). Für diese Wege steht auf S. 113 kein passender Wert. Ob die Tabelle auf S. 114 weitergeht, ist noch nachzusehen.
+- **Von Hand nachgerechnet:** J. D. Gross 14 g (vorher 11 g), Ethiquable 22 g (vorher 17 g). Barilla Pesto fährt nur mit dem Lkw und bleibt gleich.
+
+
+- **Prüfstatus der Faktoren:** Der Lkw-Wert und alle Schiffswerte sind am 27.12.2026 anhand von Adrians Screenshots aus dem PDF bestätigt. Die 10 t je Container sind der Standardwert von Clean Cargo (selbes Dokument, Abschnitt 3.5, S. 14). Der Abgleich mit GLEC S. 182 steht noch aus. Die Werte liegen in `lib/co2/factors.ts` mit Einheit, Quelle, Version und Seitenzahl.
 - **Untergrenze bei Schiffen:** Die Luftlinie zwischen Asien und Europa ist deutlich kürzer als der Seeweg. Schiffsabschnitte tragen `lowerBound: true`, ebenso jede Spanne, die einen solchen Abschnitt enthält.
 - **Grenzen:** nur Transport, keine Herstellung, Kühlung, Lagerung oder Verpackung. Vor- und Nachlauf zum Hafen sind nicht modelliert. Länder werden auf ihren Mittelpunkt reduziert. Auch Straßen sind länger als die Luftlinie, der Zuschlag von 5 % gleicht das voraussichtlich nicht ganz aus. Das steht auf `/methode`.
 - **Darstellung:** Jeder Wert trägt das Label "Schätzung" und einen Link auf `/methode`. Gerundet auf zwei signifikante Stellen. Spanne als "3 bis 7 g CO₂e", bei gleichen gerundeten Werten nur eine Zahl. Bei `lowerBound` steht "Untergrenze" dabei.
@@ -384,8 +403,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 
 ## 16. Offene Punkte
 
-- Umrechnung mit 10 t je Container im PDF von GLEC v3.3 bestätigen (S. 182, Adrian, M3).
-- CO₂-Werte je Handelsroute einbauen (Paket G, Abschnitt 17).
+- Im PDF von GLEC v3.3 nachsehen: 10 t je Container (S. 182) und ob Tabelle 18 auf S. 114 weitergeht, etwa mit Nordeuropa und Nordamerika oder Mittelmeer.
 - Prüfen, ob die Änderung zu den Sorgfaltspflichten (Omnibus IV) im Amtsblatt steht, und dann Abschnitt 9 und die Batteriepass-Seite anpassen. Die übrigen Termine sind am 27.12.2026 geprüft.
 - Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).
 
@@ -433,26 +451,6 @@ Offen ist die Regel zur Hauptzutat (Art. 26 Abs. 3 VO (EU) 1169/2011 mit VO (EU)
 
 Bis Paket D gebaut ist, gilt Abschnitt 8 unverändert. Vorschlag für danach: Der Status steht oben, die Punktzahl bleibt als Detail darunter. So muss niemand eine Zahl deuten, um die Antwort zu bekommen.
 
-### Geplante Methode: CO₂ je Handelsroute
-
-Bis Paket G gebaut ist, gilt Abschnitt 7 unverändert.
-
-**Warum?** GLEC sieht den Durchschnitt von 73,4 g CO₂e/TEU-km nur für unbekannte Routen vor. OpenTrace kennt beide Enden und kann den passenden Wert nehmen.
-
-| Route (GLEC v3.3, Tabelle 18, S. 113, trocken, WTW) | g CO₂e/TEU-km |
-|---|---|
-| Europa und Südamerika | 97,7 |
-| Europa und Afrika | 124,4 |
-| Europa und Nahost/Indien | 69,5 |
-| Asien und Nordeuropa | 42,9 |
-| Asien und Mittelmeer | 51,4 |
-| Europa und Ozeanien | 125,5 |
-| alle anderen, auch Nordamerika | 73,4 (Durchschnitt) |
-
-- Vor dem Bau: Werte im PDF noch einmal gegenlesen und die Umrechnung mit 10 t je Container (S. 182) bestätigen.
-- Zu klären in Paket G: welches Land zu welcher Route gehört, vor allem Nordeuropa oder Mittelmeer. Nordamerika bleibt beim Durchschnitt, bis es eine Regel für Ost- und Westküste gibt.
-- Folge: J. D. Gross steigt überschlagen von 11 auf etwa 14 g, Ethiquable von 17 auf etwa 22 g. Die Werte bleiben Untergrenzen.
-
 ### Arbeitspakete
 
 | Paket | Umfang | Prüfung |
@@ -460,9 +458,9 @@ Bis Paket G gebaut ist, gilt Abschnitt 7 unverändert.
 | D Regeln | `lib/rules`, Erkennung der Produktgruppe, Status je Produkt, Tests mit echten Einträgen, neue Felder in `lib/types.ts` (vorher in einem eigenen Pull Request) | 20 echte Packungen je Gruppe stimmen, jede Regel hat eine Quelle im Wortlaut |
 | E Oberfläche | Status oben auf der Ergebnisseite, Erklärung der Pflicht mit Quelle, neue Beispielprodukte, Texte der Startseite | verständlich in 10 Sekunden für jemanden ohne Vorwissen |
 | F Lücken schließen | Link zum Ergänzen bei Open Food Facts, vorbereitete Anfrage an den Hersteller zum Kopieren, Herkunfts-Sammlung (Abschnitt 18) | keine Konten, Daten der Sammlung nur auf dem Gerät |
-| G CO₂ je Handelsroute | `lib/co2`, Faktortabelle, `/methode`, README | jeder Wert mit Fundstelle, Beispielprodukte von Hand nachgerechnet |
+| G CO₂ je Handelsroute (gebaut, Abschnitt 7) | `lib/co2`, Faktortabelle, `/methode`, README | jeder Wert mit Fundstelle, Beispielprodukte von Hand nachgerechnet |
 
-G hängt von keinem anderen Paket ab und kann zuerst kommen. D, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
+G ist gebaut. Danach D, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
 
 **Bekannte Grenze:** Auf Packungsfotos von 31 Produkten ohne Herkunftseintrag war nur einmal das Herkunftsland einer Zutat zu sehen. Die Fotos zeigen meist nur Ausschnitte. Automatisches Auslesen von Fotos lohnt sich deshalb vorerst nicht.
 

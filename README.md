@@ -5,7 +5,7 @@ Scan a product with your phone and see its supply chain: stations on a map, an e
 **Live: [opentrace-scan.vercel.app](https://opentrace-scan.vercel.app)** (interface in German, best on a phone)
 
 <p>
-  <img src="docs/images/result.png" width="24%" alt="Result page of a chocolate bar: 85 of 100 points, 11 g CO₂e as a lower-bound estimate">
+  <img src="docs/images/result.png" width="24%" alt="Result page of a chocolate bar: 85 of 100 points, 14 g CO₂e as a lower-bound estimate">
   <img src="docs/images/map.png" width="24%" alt="Map with the line from Ecuador to Peine, Germany">
   <img src="docs/images/gaps.png" width="24%" alt="Result page of Nutella: 40 of 100 points, no CO₂ estimate possible">
   <img src="docs/images/battery-passport.png" width="24%" alt="Example battery passport with a banner that marks all values as example data">
@@ -71,11 +71,25 @@ g CO₂e = great-circle distance [km] × factor [g CO₂e per tonne-km] × weigh
 | Mode | Factor | Assumed when |
 |---|---|---|
 | Truck, 34 to 40 t, diesel | 101 g CO₂e/tkm | both stations are on the same continent |
-| Container ship | 7.3 g CO₂e/tkm (at 10 t per container) | the stations are on different continents |
+| Container ship | 4.3 to 12.6 g CO₂e/tkm, depending on the trade lane | the stations are on different continents |
 
-The factors come from the [GLEC Framework v3.3](https://smartfreightcentre.org/page/glec) of the Smart Freight Centre. Both table values were checked against the published PDF on 27 December 2026 (table 8, p. 102 and table 18, p. 113: 73.4 g CO₂e per container-km). The conversion with 10 t per container (p. 182) still has to be checked.
+The factors come from the [GLEC Framework v3.3](https://smartfreightcentre.org/page/glec) of the Smart Freight Centre. The values were checked against the published PDF on 27 December 2026 (table 8, p. 102 and table 18, p. 113).
 
-With several countries of origin, the shares are unknown. OpenTrace then shows a range from the lowest to the highest route instead of a sum. If the weight, an origin or the production site is missing, there is no total, and the app says why.
+| Trade lane | g CO₂e per container-km (TEU-km) |
+|---|---|
+| Europe and South or Central America | 97.7 |
+| Europe and Africa | 124.4 |
+| Europe and Middle East or India | 69.5 |
+| Europe and Oceania | 125.5 |
+| Asia and North Europe | 42.9 |
+| Asia and Mediterranean or Black Sea | 51.4 |
+| all others, including North America | 73.4 (industry average) |
+
+GLEC does not say which country belongs to which lane. OpenTrace follows the country list of [Clean Cargo](https://www.bsr.org/files/clean-cargo/BSR-CCWG-Carbon-Emissions-Methodology.pdf) (2015, pp. 20-21), the group behind the lane data. Landlocked countries are assigned by OpenTrace. Where North Europe and the Mediterranean both fit, as for France, the lower value applies.
+
+The conversion to tonnes uses 10 t per container, the default in the same Clean Cargo document (p. 14). It still has to be compared with GLEC, p. 182.
+
+With several countries of origin, the shares are unknown. OpenTrace then shows a range from the lowest to the highest estimate instead of a sum. If the weight, an origin or the production site is missing, there is no total, and the app says why.
 
 ## Transparency score
 
@@ -88,7 +102,7 @@ The score measures disclosure in the database, not the quality of the supply cha
 - Transport only: no production, cooling, storage or packaging.
 - Open Food Facts is maintained by volunteers. A gap can also mean that nobody has entered the information yet.
 - Sea routes are longer than the great circle, so values with a ship are marked as a lower bound.
-- The ship factor is the industry average. GLEC also lists values per trade lane, which are higher for Europe to South America and Europe to Africa. OpenTrace does not use them yet, so these routes are underestimated.
+- Ships from North America, Turkey and North Africa use the industry average. North America has two coasts with different values, and the checked page has no value for routes within Europe and the Mediterranean.
 - The transport mode is always an assumption for groceries, because the data does not name it.
 - Countries are reduced to their centre. Trips to and from the port are not modelled.
 - Without a shared location, the point of sale is assumed to be the centre of Germany.
@@ -99,6 +113,7 @@ The score measures disclosure in the database, not the quality of the supply cha
 |---|---|---|
 | [Open Food Facts](https://world.openfoodfacts.org) | product data | ODbL (database), DbCL (contents) |
 | [GLEC Framework v3.3](https://smartfreightcentre.org/page/glec) | emission factors | cited with source |
+| [Clean Cargo methodology](https://www.bsr.org/files/clean-cargo/BSR-CCWG-Carbon-Emissions-Methodology.pdf) | countries per trade lane, weight per container | cited with source |
 | [Battery Pass data model 3.0.0](https://git.gefeg.com/bp/BatteryPassDataModel) | structure of the example passport | CC BY 4.0, BatteryPass-Ready Consortium |
 | [Natural Earth](https://www.naturalearthdata.com) | map outlines, country centres | public domain |
 | [GeoNames](https://www.geonames.org) | place names and coordinates | CC BY 4.0 |

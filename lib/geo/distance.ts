@@ -1,4 +1,4 @@
-import { COUNTRIES, type Continent } from "./countries";
+import { COUNTRIES } from "./countries";
 
 const EARTH_RADIUS_KM = 6371; // mean radius
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
@@ -14,13 +14,14 @@ export function distanceKm(a: [number, number], b: [number, number]): number {
 }
 
 /**
- * Continent of a point, taken from the nearest country midpoint. Needed because
- * the browser location comes without a country. An approximation: it is
- * reliable in Germany, but can be wrong close to the edge of a continent.
+ * ISO code of the country whose midpoint is nearest. Needed because the browser
+ * location comes without a country. An approximation: close to a border it can be
+ * the neighbour. In Germany the continent and the trade lane are still right.
  */
-export function continentAt(coords: [number, number]): Continent {
-  const nearest = Object.values(COUNTRIES).reduce((best, country) =>
-    distanceKm(coords, country.coords) < distanceKm(coords, best.coords) ? country : best,
+export function nearestCountry(coords: [number, number]): string {
+  return Object.keys(COUNTRIES).reduce((best, code) =>
+    distanceKm(coords, COUNTRIES[code].coords) < distanceKm(coords, COUNTRIES[best].coords)
+      ? code
+      : best,
   );
-  return nearest.continent;
 }
