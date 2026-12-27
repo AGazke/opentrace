@@ -53,10 +53,12 @@ export function SaleLocationControl() {
     try {
       const { coords } = await locateWithFallback();
       // Rounded right here, so the exact position never leaves this function.
-      setSaleLocation({
-        coords: [roundToTenth(coords.longitude), roundToTenth(coords.latitude)],
-        precision: "user",
-      });
+      const rounded: [number, number] = [
+        roundToTenth(coords.longitude),
+        roundToTenth(coords.latitude),
+      ];
+      const { nearestCity } = await import("@/lib/geo/nearestCity");
+      setSaleLocation({ coords: rounded, precision: "user", place: nearestCity(rounded) });
     } catch (error) {
       setFailure(FAILURE_BY_CODE[(error as GeolocationPositionError).code] ?? "unavailable");
     }
@@ -66,7 +68,7 @@ export function SaleLocationControl() {
   return (
     <div className="flex flex-col items-start gap-2">
       <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        Verkaufsort: {own ? "dein Standort" : "Niederdorla, Mitte Deutschlands"}
+        Verkaufsort: {own ? `dein Standort${sale.place ? ` nahe ${sale.place}` : ""}` : "Niederdorla, Mitte Deutschlands"}
         {!own && <ProvenanceBadge kind="assumption" />}
       </p>
       <button

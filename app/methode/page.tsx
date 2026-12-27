@@ -164,7 +164,8 @@ export default function MethodPage() {
           <Section title="Dein Standort">
             <p>
               OpenTrace fragt nur, wenn du es möchtest. Der Standort wird im Browser auf etwa 10 km
-              gerundet, nicht gespeichert und an niemanden gesendet. Auch die Karte kommt ohne
+              gerundet, nicht gespeichert und an niemanden gesendet. Den Namen der nächsten Stadt
+              findet die App in einer eigenen Liste für Deutschland, Österreich und die Schweiz. Auch die Karte kommt ohne
               fremden Kartendienst aus. Es gibt keine Cookies und keine Analyse-Tools.
             </p>
           </Section>
@@ -208,8 +209,8 @@ export default function MethodPage() {
                 Karte und Ländermittelpunkte, gemeinfrei
               </li>
               <li>
-                <ExternalLink href="https://www.geonames.org/">GeoNames</ExternalLink>, Koordinaten
-                einzelner Orte, CC BY 4.0
+                <ExternalLink href="https://www.geonames.org/">GeoNames</ExternalLink>, Ortsnamen
+                und Koordinaten, CC BY 4.0
               </li>
               <li>
                 <ExternalLink href="https://git.gefeg.com/bp/BatteryPassDataModel">

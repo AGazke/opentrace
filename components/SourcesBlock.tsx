@@ -52,7 +52,7 @@ export function SourcesBlock({ chain }: { chain: SupplyChain }) {
           </li>
           {dataset === "openfoodfacts" && (
             <li>
-              Koordinaten einzelner Orte:{" "}
+              Ortsnamen und Koordinaten:{" "}
               <ExternalLink href="https://www.geonames.org/">GeoNames</ExternalLink>,{" "}
               <ExternalLink href={CC_BY}>CC BY 4.0</ExternalLink>
             </li>

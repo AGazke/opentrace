@@ -95,7 +95,7 @@ function LegRow({
     <Box>
       <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
         <span className="font-semibold">
-          {formatRounded(leg.distanceKm)} km bis {to.label}
+          {formatRounded(leg.distanceKm)} km bis {to.precision === "user" ? "zu deinem Standort" : to.label}
         </span>
       </p>
       <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
