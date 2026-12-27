@@ -1,7 +1,7 @@
 import type { Co2Range, Leg } from "@/lib/types";
 import { COUNTRIES } from "@/lib/geo/countries";
 import { distanceKm } from "@/lib/geo/distance";
-import { GLEC_VERSION, shipGPerTkm, TRUCK_G_PER_TKM } from "./factors";
+import { GLEC_VERSION, SHIP_FACTORS, shipGPerTkm, TRUCK_G_PER_TKM } from "./factors";
 import { tradeLane } from "./lanes";
 
 export interface LegEnd {
@@ -22,10 +22,11 @@ function assumeTransport(from: string, to: string) {
     } as const;
   }
   const lane = tradeLane(from, to);
+  const { table, page } = SHIP_FACTORS[lane];
   return {
     mode: "ship",
     gPerTkm: shipGPerTkm(lane),
-    factorRef: `GLEC v${GLEC_VERSION}, table 18, p. 113, lane: ${lane}`,
+    factorRef: `GLEC v${GLEC_VERSION}, table ${table}, p. ${page}, lane: ${lane}`,
   } as const;
 }
 

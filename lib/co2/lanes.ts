@@ -1,7 +1,7 @@
 import { COUNTRIES } from "@/lib/geo/countries";
 
 /**
- * Trade lanes of container shipping (SPEC.md section 7). GLEC table 18 names the
+ * Trade lanes of container shipping (SPEC.md section 7). GLEC tables 18 and 19 name the
  * lanes but not their countries. The countries come from the group whose data GLEC
  * uses: Clean Cargo Working Group, "Carbon Emissions Accounting Methodology",
  * June 2015, table 6, pp. 20-21, read on 2026-12-27.
@@ -14,6 +14,11 @@ export type TradeLane =
   | "europe-oceania"
   | "asia-north-europe"
   | "asia-mediterranean"
+  | "north-europe-north-america-east"
+  | "north-europe-mediterranean"
+  | "mediterranean-north-america-west"
+  | "mediterranean-north-america-east"
+  | "intra-mediterranean"
   | "average"; // GLEC: "where the origin-destination pair is unknown"
 
 type Region =
@@ -23,7 +28,9 @@ type Region =
   | "middle-east-india"
   | "asia"
   | "south-america" // incl. Central America
-  | "oceania";
+  | "oceania"
+  | "north-america" // CA, MX and US: ports on both coasts
+  | "caribbean"; // part of "North America EC/Gulf"
 
 const set = (codes: string) => new Set(codes.split(" "));
 
@@ -46,7 +53,9 @@ const CENTRAL_AMERICA = set("BZ CR GT HN NI PA SV");
 /** Landlocked and far from any port. The table gives no hint which lane applies. */
 const CENTRAL_ASIA = set("KG KZ TJ TM UZ");
 
-/** Undefined: no lane can be chosen, for example two coasts in North America. */
+const TWO_COASTS = set("CA MX US");
+
+/** Undefined: no lane can be chosen. */
 function regionOf(country: string): Region | undefined {
   if (MEDITERRANEAN.has(country)) return "mediterranean";
   if (MIDDLE_EAST_INDIA.has(country)) return "middle-east-india";
@@ -65,26 +74,48 @@ function regionOf(country: string): Region | undefined {
       return "south-america";
     case "Oceania":
       return "oceania";
+    case "North America":
+      return TWO_COASTS.has(country) ? "north-america" : "caribbean";
     default:
       return undefined;
   }
 }
 
-const FROM_EUROPE: Partial<Record<Region, TradeLane>> = {
-  africa: "europe-africa",
-  "middle-east-india": "europe-middle-east-india",
-  "south-america": "europe-south-america",
-  oceania: "europe-oceania",
+type EuropeanSide = "north-europe" | "mediterranean";
+
+/** Only lanes with an end in Europe or the Mediterranean. OpenTrace is made for shops there. */
+const LANES: Record<EuropeanSide, Partial<Record<Region, TradeLane>>> = {
+  "north-europe": {
+    africa: "europe-africa",
+    "middle-east-india": "europe-middle-east-india",
+    "south-america": "europe-south-america",
+    oceania: "europe-oceania",
+    asia: "asia-north-europe",
+    mediterranean: "north-europe-mediterranean",
+    caribbean: "north-europe-north-america-east",
+    "north-america": "north-europe-north-america-east", // lower than the west coast
+  },
+  mediterranean: {
+    africa: "europe-africa",
+    "middle-east-india": "europe-middle-east-india",
+    "south-america": "europe-south-america",
+    oceania: "europe-oceania",
+    asia: "asia-mediterranean",
+    mediterranean: "intra-mediterranean",
+    caribbean: "mediterranean-north-america-east",
+    "north-america": "mediterranean-north-america-west", // lower than the east coast
+  },
 };
 
 /** Trade lane between two countries (ISO alpha-2). The direction does not matter. */
 export function tradeLane(a: string, b: string): TradeLane {
-  const regions = [regionOf(a), regionOf(b)];
-  const europe = regions.find((r) => r === "north-europe" || r === "mediterranean");
-  const other = regions.find((r) => r !== "north-europe" && r !== "mediterranean");
-  if (!europe || !other) return "average";
-  if (other === "asia") {
-    return europe === "north-europe" ? "asia-north-europe" : "asia-mediterranean";
+  const from = regionOf(a);
+  const to = regionOf(b);
+  if (!from || !to) return "average";
+  if (from === "north-europe" || from === "mediterranean") {
+    const lane = LANES[from][to];
+    if (lane) return lane;
   }
-  return FROM_EUROPE[other] ?? "average";
+  if (to === "north-europe" || to === "mediterranean") return LANES[to][from] ?? "average";
+  return "average";
 }
