@@ -1,0 +1,61 @@
+{
+  "retrievedAt": "2026-12-27",
+  "url": "https://world.openfoodfacts.org/product/5411188116592",
+  "license": "Open Food Facts, ODbL 1.0 (database), DbCL 1.0 (contents)",
+  "response": {
+    "code": "5411188116592",
+    "errors": [],
+    "product": {
+      "brands": "alpro",
+      "code": "5411188116592",
+      "emb_codes_tags": [],
+      "ingredients_text": "Water, kokosnootmelk (5,3%) (kokosroom, water), rijst (3,3%), tricalciumfosfaat, stabilisatoren (guarpitmeel, gellangom, xanthaangom), zeezout, aroma's, vitaminen (B12, D2).",
+      "labels_tags": [
+        "en:low-or-no-fat",
+        "en:vegetarian",
+        "en:low-fat",
+        "en:no-gluten",
+        "en:enriched-with-vitamins",
+        "en:no-milk",
+        "en:pasteurized",
+        "en:vegan",
+        "en:100-vegetable",
+        "en:calcium-source",
+        "en:high-in-calcium",
+        "en:low-energy",
+        "en:made-in-france",
+        "en:no-added-sugar",
+        "en:nutriscore",
+        "en:nutriscore-grade-b",
+        "en:vitamin-b12-source",
+        "en:vitamin-d-source"
+      ],
+      "manufacturing_places_tags": [
+        "France"
+      ],
+      "origins_tags": [
+        "en:indonesia",
+        "en:philippines",
+        "en:sri-lanka"
+      ],
+      "packaging_tags": [
+        "en:composite-material",
+        "en:cardboard",
+        "en:tetra-pak",
+        "da:c-pap",
+        "en:composite-carton"
+      ],
+      "product_name": "Coconut",
+      "product_quantity": 1000,
+      "product_quantity_unit": "ml",
+      "quantity": "1l"
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}
