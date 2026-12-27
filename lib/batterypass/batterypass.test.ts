@@ -2,7 +2,7 @@ import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import schema from "@/data/schema/batterypass-3.0.0/EV_3.0.0.json";
 import { DEMO_LINK, DEMO_PASS, findBatteryPass } from "./demo";
-import { FIELD_LABELS, formatValue, isPublicField } from "./display";
+import { FIELD_LABELS, formatRounded, formatValue, isPublicField } from "./display";
 import { CHECKLIST, scoreBatteryPass } from "./score";
 import { batteryPassToSupplyChain } from "./toSupplyChain";
 
@@ -34,9 +34,16 @@ describe("mandatory part against EV_3.0.0.json", () => {
 describe("batteryPassToSupplyChain", () => {
   const chain = batteryPassToSupplyChain(DEMO_PASS);
 
-  it("marks everything as example data", () => {
+  it("marks everything from the pass as example data", () => {
     expect(chain.dataset).toBe("batterypass-demo");
-    expect(chain.stations.every(({ source }) => source === "example")).toBe(true);
+    expect(chain.stations.map(({ role, source }) => [role, source])).toEqual([
+      ["origin", "example"],
+      ["origin", "example"],
+      ["origin", "example"],
+      ["origin", "example"],
+      ["processing", "example"],
+      ["sale", "assumption"], // default location
+    ]);
   });
 
   it("maps raw materials as voluntary and the plant as mandatory", () => {
@@ -46,6 +53,7 @@ describe("batteryPassToSupplyChain", () => {
       ["origin", "ID", "voluntary"],
       ["origin", "CN", "voluntary"],
       ["processing", "AT", "mandatory-2027"],
+      ["sale", "DE", undefined],
     ]);
     expect(chain.stations.every(({ coords }) => coords !== undefined)).toBe(true);
   });
@@ -55,17 +63,34 @@ describe("batteryPassToSupplyChain", () => {
     expect(chain.product.quantityG).toBe(400_000);
   });
 
-  it("never mixes the battery's carbon footprint with transport", () => {
+  it("connects every raw material to the plant and the plant to the sale", () => {
+    expect(chain.legs.map(({ from, to, mode, lowerBound }) => [from, to, mode, lowerBound])).toEqual([
+      ["origin-lithium", "processing", "ship", true],
+      ["origin-cobalt", "processing", "ship", true],
+      ["origin-nickel", "processing", "ship", true],
+      ["origin-graphite", "processing", "ship", true],
+      ["processing", "sale", "truck", false],
+    ]);
+    expect(chain.legs.every(({ modeSource }) => modeSource === "assumption")).toBe(true);
+  });
+
+  it("uses a shared user location, rounded", () => {
+    const own = batteryPassToSupplyChain(DEMO_PASS, { coords: [9.7321, 52.3759], precision: "user" });
+    expect(own.stations.at(-1)).toMatchObject({ coords: [9.7, 52.4], precision: "user" });
+  });
+
+  it("gives no total, because the shares of the materials are unknown", () => {
     expect(chain.co2eTotal).toBeUndefined();
-    expect(chain.legs).toEqual([]);
     expect(chain.unparsed).toEqual([]);
   });
 
-  it("does not place a station with an unknown country code", () => {
-    const [station] = batteryPassToSupplyChain({
+  it("does not place or connect a station with an unknown country code", () => {
+    const { stations, legs } = batteryPassToSupplyChain({
       ...DEMO_PASS,
       voluntary: { rawMaterialOrigins: [{ material: "lithium", country: "XXX" }] },
-    }).stations;
+    });
+    const [station] = stations;
+    expect(legs.map(({ from }) => from)).toEqual(["processing"]);
     expect(station.label).toBe("Lithium, XXX");
     expect(station.coords).toBeUndefined();
     expect(station.country).toBeUndefined();
@@ -117,6 +142,12 @@ describe("display", () => {
     expect(formatValue(mandatory.batteryWeight)).toBe("400 kg");
     expect(formatValue(mandatory.nominalVoltage)).toBe("400 V (bei -20 bis 55 °C)");
     expect(formatValue(mandatory.stateOfChargeHistogram)).toContain("0 bis 20 %: 200 h");
+  });
+
+  it("rounds to two significant digits", () => {
+    expect(formatRounded(9341.7)).toBe("9.300");
+    expect(formatRounded(68.19)).toBe("68");
+    expect(formatRounded(0.0456)).toBe("0,046");
   });
 
   it("formats dates", () => {

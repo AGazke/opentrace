@@ -5,12 +5,13 @@ import { DEMO_LINK, findBatteryPass } from "@/lib/batterypass/demo";
 import {
   FIELD_LABELS,
   formatDate,
+  formatRounded,
   formatValue,
   isPublicField,
 } from "@/lib/batterypass/display";
 import { CHECKLIST } from "@/lib/batterypass/score";
 import { batteryPassToSupplyChain } from "@/lib/batterypass/toSupplyChain";
-import type { TransparencyScore } from "@/lib/types";
+import type { SupplyChain, TransparencyScore, TransportMode } from "@/lib/types";
 
 // Fully static: unknown GTINs and serials get a real 404 status.
 export const ensureStatic = "navigation";
@@ -156,6 +157,24 @@ export default async function BatteryPassPage({
           </ul>
         </Section>
 
+        <Section title="Transportwege" note="Schätzung">
+          <p>
+            Geschätzter CO₂-Ausstoß je Kilogramm Ware. Verkaufsort ist
+            Niederdorla, der Mittelpunkt Deutschlands (Annahme).
+          </p>
+          <Legs chain={chain} />
+          <p>
+            Ein Gesamtwert fehlt: Der Beispielpass nennt nicht, wie viel jeder Rohstoff
+            zum Gewicht der Batterie beiträgt.
+          </p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Methode: Luftlinie mal Emissionsfaktor. Innerhalb eines Kontinents wird ein
+            Lkw angenommen, sonst ein Containerschiff. Untergrenze heißt: Der echte
+            Seeweg ist länger als die Luftlinie. Länder sind auf ihren Mittelpunkt
+            reduziert.
+          </p>
+        </Section>
+
         <Section title="Transparenz-Score">
           <Score score={chain.score} />
           <p>
@@ -179,6 +198,10 @@ export default async function BatteryPassPage({
               CC BY 4.0
             </ExternalLink>
             . Die Werte stammen von OpenTrace und sind erfunden.
+          </p>
+          <p>
+            Emissionsfaktoren: GLEC Framework v3.3, Smart Freight Centre. Ländermittelpunkte:
+            Natural Earth.
           </p>
         </footer>
       </main>
@@ -225,6 +248,33 @@ function Expandable({ title, children }: { title: string; children: ReactNode })
       <summary className="cursor-pointer py-2 font-medium">{title}</summary>
       <div className="pt-2">{children}</div>
     </details>
+  );
+}
+
+const MODE_LABELS: Record<TransportMode, string> = {
+  truck: "Lkw",
+  ship: "Containerschiff",
+  rail: "Bahn",
+  air: "Flugzeug",
+};
+
+function Legs({ chain }: { chain: SupplyChain }) {
+  const label = (id: string) => chain.stations.find((s) => s.id === id)?.label ?? id;
+  return (
+    <ul className="divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+      {chain.legs.map((leg) => (
+        <li key={leg.from} className="py-2">
+          <p>
+            {label(leg.from)} nach {label(leg.to)}
+          </p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            {formatRounded(leg.distanceKm)} km, {MODE_LABELS[leg.mode]} (Annahme),{" "}
+            {formatRounded(leg.co2eGPerKg)} g CO₂e je kg
+            {leg.lowerBound && " (Untergrenze)"}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }
 

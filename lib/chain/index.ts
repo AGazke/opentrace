@@ -48,7 +48,7 @@ export function co2TotalBlockers(product: OffProduct): TotalBlocker[] {
   return findBlockers(product, evaluateProduct(product));
 }
 
-type PlacedStation = Station & { coords: [number, number] };
+export type PlacedStation = Station & { coords: [number, number] };
 
 function countryStation(
   role: "origin" | "processing" | "packing",
@@ -77,7 +77,7 @@ function hubStation(evaluated: EvaluatedProduct): PlacedStation | undefined {
 
 const roundToTenth = (value: number) => Math.round(value * 10) / 10;
 
-function saleStation(sale: SaleLocation): PlacedStation {
+export function saleStation(sale: SaleLocation): PlacedStation {
   if (sale.precision === "default") {
     return {
       id: "sale",
@@ -100,7 +100,7 @@ function saleStation(sale: SaleLocation): PlacedStation {
   };
 }
 
-function toLegEnd({ id, country, coords }: PlacedStation): LegEnd {
+export function toLegEnd({ id, country, coords }: PlacedStation): LegEnd {
   return { id, coords, continent: country ? COUNTRIES[country].continent : continentAt(coords) };
 }
 
