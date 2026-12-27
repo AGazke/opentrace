@@ -13,7 +13,7 @@ Nebenziel: ein vorzeigbares, öffentlich gehostetes Projekt für Adrians Bewerbu
 3. **Lieferkette als Karte:** Stationen (Herkunft, Verarbeitung, Verkauf am Standort des Nutzers) mit Verbindungslinien.
 4. **CO₂-Schätzung des Transports:** aus Distanz und angenommenem Transportmittel, Faktoren nach GLEC-Framework, klar als Schätzung markiert.
 5. **Transparenz-Score:** Wie viele der relevanten Angaben sind vorhanden? Fehlende Felder werden einzeln als Lücke gezeigt.
-6. **Demo-Batteriepass:** ein Beispielpass nach dem Battery-Pass-Datenmodell (Rohstoffherkunft, CO₂-Fußabdruck, Recyclinganteil), sichtbar als Beispieldaten markiert, um den Unterschied zu zeigen.
+6. **Demo-Batteriepass:** ein Beispielpass nach dem Battery-Pass-Datenmodell 3.0.0, geteilt in "Pflicht ab 18.02.2027" und "Kommt später" (CO₂-Fußabdruck, Recyclinganteil, Sorgfaltspflichten), sichtbar als Beispieldaten markiert, um den Unterschied zu zeigen.
 
 ## Nicht im MVP
 

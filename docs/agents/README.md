@@ -19,6 +19,10 @@ Grundlage: [SPEC.md](../SPEC.md) Abschnitt 12. Jeder Agent arbeitet nur in seine
 - Neue Abhängigkeiten nur, wenn das Briefing sie nennt. Keine API-Schlüssel, keine kostenpflichtigen Dienste.
 - Next.js 16 weicht von älteren Versionen ab: vor neuem Next-Code die passende Seite in `node_modules/next/dist/docs/` lesen (siehe `AGENTS.md`).
 
-## Merge-Reihenfolge
+## Reihenfolge
 
-A, dann C, dann B. Konflikte in `package-lock.json` werden mit `npm install` neu erzeugt. Nach jedem Merge: Checks auf `main`, Push, Vorschau prüfen.
+1. A und C parallel bauen.
+2. A mergen, dann C auf den neuen Stand bringen, fertigstellen und mergen.
+3. Erst danach B starten.
+
+Konflikte in `package-lock.json` werden mit `npm install` neu erzeugt. Nach jedem Merge: Checks auf `main`, Push, Vorschau prüfen.

@@ -2,33 +2,37 @@
 
 ## Ziel
 
-Alle Seiten und Bausteine, die eine `SupplyChain` (siehe `lib/types.ts`) darstellen, dazu Scanner, Startseite, Methodenseite und PWA-Manifest. Bis Paket A fertig ist, arbeitet B mit Fixture-Daten.
+Alle Seiten und Bausteine, die eine `SupplyChain` (siehe `lib/types.ts`) darstellen, dazu Scanner, Startseite, Methodenseite und PWA-Manifest.
+
+**Start erst, wenn A und C auf `main` sind.** So entfallen Testdaten und spätere Umbauten.
 
 ## Liefert
 
-- Startseite `/` nach SPEC Abschnitt 3: Kamera-Scan, EAN-Eingabe, vier Beispielkacheln (Nutella 3017620422003 fest, die anderen drei als Platzhalter "folgt in M1"), Button "Beispiel-Batteriepass ansehen" auf `/01/09506000134352/21/DEMO0001`.
-- Scanner mit `barcode-detector`: EAN-8 und EAN-13 leiten auf `/p/[ean]`. QR-Codes: URL an `parseDigitalLink` übergeben, sobald Paket C gemergt ist. Bis dahin QR-Inhalt nur anzeigen und mit `// TODO(merge C)` markieren.
-- Ergebnisseite `/p/[ean]`: Produktkopf, Karte, Abschnittsliste, Score-Baustein, Quellen- und Lizenzblock (SPEC Abschnitt 3 und 10). Standortabfrage nach SPEC Abschnitt 3.4, Standort auf 0,1° runden, nie senden oder speichern.
-- Wiederverwendbare Bausteine in `components/`: `SupplyChainMap`, `LegList`, `ScoreCard`, `ProvenanceBadge`, `SourcesBlock`. Sie bekommen nur eine `SupplyChain` als Eingabe, damit Paket C sie ebenfalls nutzen kann.
-- Methodenseite `/methode` nach SPEC Abschnitt 3.5. Faktortabelle als Platzhalter, bis A die Faktoren liefert.
-- `app/manifest.ts` mit Icons, Sicherheits-Header in `next.config.ts` (SPEC Abschnitt 11). CSP so, dass OpenFreeMap, die eigenen API-Routen und die OFF-Produktbilder funktionieren.
+- Startseite `/` nach SPEC Abschnitt 3: Kamera-Scan, EAN-Eingabe, vier Beispielkacheln aus `EXAMPLE_PRODUCTS` in `lib/config.ts`, Button "Beispiel-Batteriepass ansehen" auf `/01/09506000134352/21/DEMO0001`.
+- Scanner mit `barcode-detector`: EAN-8 und EAN-13 leiten auf `/p/[ean]`. QR-Codes: URL an `parseDigitalLink` aus Paket C übergeben.
+- Ergebnisseite `/p/[ean]`: Produktkopf, Karte, Abschnittsliste, Score-Baustein, Quellen- und Lizenzblock (SPEC Abschnitt 3 und 10). Standortabfrage nach SPEC Abschnitt 3.4, Standort auf 0,1° runden, nicht speichern, nicht an den eigenen Server senden. Bei der Abfrage nennen, dass der Kartendienst den ungefähren Ausschnitt erfährt (SPEC Abschnitt 11).
+- Wiederverwendbare Bausteine in `components/`: `SupplyChainMap`, `LegList`, `Co2Total`, `ScoreCard`, `ProvenanceBadge`, `SourcesBlock`. Sie bekommen nur eine `SupplyChain` als Eingabe, damit sie auch auf der Batteriepass-Seite funktionieren. B setzt sie dort an den Stellen `// TODO(merge B)` ein.
+- Methodenseite `/methode` nach SPEC Abschnitt 3.5. Faktortabelle aus `lib/co2/factors.ts`.
+- `app/manifest.ts` mit Icons, Sicherheits-Header in `next.config.ts` (SPEC Abschnitt 11). CSP so, dass OpenFreeMap, die eigene API-Route, die OFF-Produktbilder, WASM und der Worker der Karte funktionieren.
 
 ## Dateien
 
-`app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `app/p/**`, `app/methode/**`, `app/manifest.ts`, `app/icon*`, `components/**`, `fixtures/*.json`, `public/icons/**`, `next.config.ts`.
+`app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `app/p/**`, `app/methode/**`, `app/manifest.ts`, `app/icon*`, `components/**`, `app/01/**` (nur Bausteine einsetzen), `public/icons/**`, `public/*.wasm`, `next.config.ts`.
 
 ## Vorgaben
 
 - **Abhängigkeiten:** `maplibre-gl`, `barcode-detector`. Nichts weiter ohne Rückfrage.
-- **Karte:** MapLibre mit OpenFreeMap-Style (`https://tiles.openfreemap.org/styles/liberty`), OSM-Attribution sichtbar. Stationen ohne `coords` erscheinen nur in der Liste, mit Hinweis "Ort unbekannt".
-- **Fixtures:** `fixtures/*.json` als `SupplyChain`, im Dateinamen und in einem Feld `_note` als Testdaten markiert. Nur Werte, die zu echten OFF-Daten passen (Nutella als Lückenbeispiel), oder klar fiktive Testwerte. In der Oberfläche nie als echt zeigen: solange Fixtures genutzt werden, Banner "Testdaten".
+- **Scanner:** `barcode-detector` lädt seine WASM-Datei standardmäßig von jsDelivr. Die Datei stattdessen in `public/` ablegen und von dort laden, passend zur installierten Paketversion.
+- **Karte:** MapLibre 6 (nur noch als ES-Modul) mit OpenFreeMap-Style (`https://tiles.openfreemap.org/styles/liberty`), OSM-Attribution sichtbar. Stationen ohne `coords` erscheinen nur in der Liste, mit Hinweis "Ort unbekannt". Bei `precision: "country"` und `"region"` steht dabei, dass der Punkt nur den Mittelpunkt zeigt.
+- **CO₂-Gesamtwert:** Spanne, Einzelwert und "Untergrenze" nach SPEC Abschnitt 7 darstellen. Fehlt `co2eTotal`, den Grund nennen, keine Null zeigen.
+- **Nicht ausgewertet:** Einträge aus `unparsed` im Originaltext zeigen, bei der passenden Lücke nach SPEC Abschnitt 8.
 - **Badges:** genau die fünf aus SPEC Abschnitt 10. Jede CO₂-Zahl mit "Schätzung" und Link auf `/methode`, auf zwei signifikante Stellen gerundet.
 - **Lücken:** jede `Gap` einzeln mit Bezeichnung und fehlenden Punkten. Hinweis zum Score aus SPEC Abschnitt 8 wörtlich sinngemäß übernehmen.
 - **Mobil zuerst:** iOS Safari und Android Chrome, Kamera nur nach Klick starten, Fallback auf Eingabe, wenn keine Kamera erlaubt ist.
-- **Anbindung an A:** Die Seite ruft `/api/product/[ean]` und `buildSupplyChain` auf. Bis A gemergt ist, liegt dahinter ein Fixture-Loader in `app/p/[ean]/`, der klar als Übergang markiert ist (`// TODO(merge A)`).
+- **Anbindung an A:** Die Seite ruft `/api/product/[ean]` und `buildSupplyChain` auf.
 
 ## Fertig, wenn
 
-- Vorschau-URL zeigt Startseite, Fixture-Ergebnis mit Karte, Score und Lücken, Methodenseite.
+- Vorschau-URL zeigt Startseite, Ergebnisse der vier Beispielprodukte mit Karte, Spanne, Score und Lücken, Methodenseite und Batteriepass mit den gemeinsamen Bausteinen.
 - Scan einer EAN mit dem Handy führt auf `/p/[ean]`.
 - Alle Checks grün, Branch gepusht.
