@@ -23,8 +23,8 @@ Verbindlich festgelegt in [docs/SPEC.md](docs/SPEC.md) (Projektname OpenTrace, U
 
 - Next.js (App Router, TypeScript) + Tailwind als installierbare Web-App (PWA), Hosting auf Vercel
 - Scannen im Browser mit `barcode-detector` (EAN und QR mit GS1 Digital Link)
-- Karte: MapLibre GL mit OpenFreeMap, Geocoding über Ländertabelle und Nominatim mit Cache
-- Datenquellen: Open Food Facts API, GS1 Digital Link, Battery-Pass-Datenmodell v1.2.0
+- Karte: MapLibre GL mit OpenFreeMap, Orte über statische Länder- und Ortstabelle (keine Ortssuche im MVP)
+- Datenquellen: Open Food Facts API, GS1 Digital Link, Battery-Pass-Datenmodell 3.0.0
 - Schnittstelle für alle Agenten: `lib/types.ts` nach SPEC.md Abschnitt 5
 - Claude API (KI-Einordnung) erst nach dem MVP, siehe SPEC.md Backlog. Ergebnis immer als "KI-Einordnung" markieren.
 - Keine API-Schlüssel ins Repo. Schlüssel nur in `.env.local`, die in `.gitignore` steht.

@@ -1,6 +1,6 @@
 # SPEC: OpenTrace (Lieferketten-Scanner)
 
-Stand: 18.11.2026. Grundlage: [MISSION.md](MISSION.md) und das SPEC-Interview. Dieses Dokument ist verbindlich für alle Agenten. Änderungen an Schnittstellen (Abschnitt 5) nur auf `main` und mit Commit.
+Stand: 27.12.2026 (erste Fassung 18.11.2026). Grundlage: [MISSION.md](MISSION.md), das SPEC-Interview und die Vorschläge zur Auffrischung der Planung vom 26.12.2026. Dieses Dokument ist verbindlich für alle Agenten. Änderungen an Schnittstellen (Abschnitt 5) nur auf `main` und mit Commit.
 
 ## 1. Ziel und Zielgruppe
 
@@ -12,19 +12,23 @@ OpenTrace zeigt nach einem Barcode-Scan die Lieferkette eines Produkts auf einer
 
 ## 2. Rahmen und Quellen
 
-Recherchestand 18.11.2026. Vermerk "sekundär" heißt: vor Übernahme in die README gegen die Primärquelle prüfen.
+Recherchestand 26.12.2026. Vermerk "sekundär" heißt: vor Übernahme in die README gegen die Primärquelle prüfen.
 
 | Thema | Stand | Quelle |
 |---|---|---|
-| Batteriepass | Pflicht ab 18.02.2027 nach Art. 77 VO (EU) 2023/1542 für Batterien von Elektrofahrzeugen, leichten Verkehrsmitteln (LMT) und Industriebatterien über 2 kWh. Sorgfaltspflichten in der Lieferkette per VO (EU) 2025/1561 auf 18.08.2027 verschoben. EU-Register für Produktpässe seit Juli 2026 im Testbetrieb. | sekundär, z. B. [Wikipedia Battery passport](https://en.wikipedia.org/wiki/Battery_passport), [carbmee](https://www.carbmee.com/knowledge-insights/blog-article/eu-digital-battery-passport); Primärquelle: EUR-Lex |
-| ESPR und digitaler Produktpass | Arbeitsplan 2025 bis 2030 (COM(2025) 187, April 2025). Erster produktspezifischer delegierter Rechtsakt (Eisen und Stahl) indikativ Q4 2026, Textilien 2027. Pflicht jeweils frühestens 18 Monate nach Inkrafttreten. Stand Oktober 2026 noch kein Rechtsakt verabschiedet. | sekundär, z. B. [digital-link.com](https://digital-link.com/guides/espr-working-plan-2025-2030/), [renoon](https://www.renoon.com/blog/delegated-acts-for-digital-product-passport-explainer-and-current-status) |
-| Battery-Pass-Datenmodell | Version 1.2.0, Lizenz CC-BY-4.0, sieben Aspekte: General Product Information, Carbon Footprint, Circularity, Material Composition, Performance and Durability, Labels and Certification, Supply Chain Due Diligence. Projekt im April 2025 beendet, Repository nur noch Referenz, Nachfolger BatteryPass-Ready. Inhaltlich abgestimmt mit DIN DKE SPEC 99100. | [github.com/batterypass/BatteryPassDataModel](https://github.com/batterypass/BatteryPassDataModel) |
-| Open Food Facts API | Produktabfrage `GET /api/v2/product/{ean}.json?fields=...`. Eigener User-Agent Pflicht (`App/Version (Kontakt)`). Limit 15 Produktabfragen pro Minute und IP, Suche 10 pro Minute. | [OFF API-Doku](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
+| Batteriepass | Pflicht ab 18.02.2027 nach Art. 77 VO (EU) 2023/1542 für Batterien von Elektrofahrzeugen, leichten Verkehrsmitteln (LMT) und Industriebatterien über 2 kWh. Sorgfaltspflichten in der Lieferkette per VO (EU) 2025/1561 auf 18.08.2027 verschoben. EU-Register für Produktpässe seit 20.07.2026 in Betrieb. Eine Verschiebung des Batteriepasses ist nicht beschlossen, eine Änderung der Verordnung (COM(2025) 981) wird noch verhandelt. Termin kurz vor der Veröffentlichung erneut prüfen. | [VO (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), [VO (EU) 2025/1561](https://eur-lex.europa.eu/eli/reg/2025/1561/oj), [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en) |
+| ESPR und digitaler Produktpass | Arbeitsplan 2025 bis 2030 (COM(2025) 187, April 2025). Erster produktspezifischer delegierter Rechtsakt (Eisen und Stahl) indikativ Q4 2026, Textilien 2027. Pflicht jeweils frühestens 18 Monate nach Inkrafttreten. Bis Mitte Dezember 2026 keine Verabschiedung gefunden. | sekundär, z. B. [digital-link.com](https://digital-link.com/guides/espr-working-plan-2025-2030/), [renoon](https://www.renoon.com/blog/delegated-acts-for-digital-product-passport-explainer-and-current-status) |
+| Battery-Pass-Datenmodell | Version 3.0.0, Lizenz CC BY 4.0, BatteryPass-Ready Consortium, liegt als JSON-Schema vor und folgt den Datenstrukturen des EU-Registers. Laut README noch in Arbeit. CO₂-Fußabdruck, Recyclinganteil und Sorgfaltspflichten sind nicht enthalten, weil sie ab Februar 2027 noch nicht verlangt werden. Vorgänger 1.2.0 wird nicht mehr gepflegt. | [git.gefeg.com/bp/BatteryPassDataModel](https://git.gefeg.com/bp/BatteryPassDataModel), [Änderungsprotokoll 3.0.0](https://git.gefeg.com/bp/BatteryPassDataModel/-/raw/main/AdditionalDocuments/Changelog/changelog_v3.0.0.md) |
+| GS1 Digital Link | URI-Syntax Version 1.7.0. | [GS1](https://ref.gs1.org/standards/digital-link/uri-syntax/) |
+| Open Food Facts API | API v3, aktuell v3.6: `GET /api/v3.6/product/{ean}.json?fields=...`. v2 gilt als veraltet. v3.6 liefert Produktionsort und Betriebscode nur als Listen (`manufacturing_places_tags`, `emb_codes_tags`), geprüft am 27.12.2026. Eigener User-Agent Pflicht (`App/Version (Kontakt)`). Limit 15 Produktabfragen pro Minute und IP, Suche 10 pro Minute. | [OFF API-Doku](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
 | Lizenz Open Food Facts | Datenbank ODbL, Inhalte DbCL, Bilder CC BY-SA. Pflicht: Lizenz nennen, Open Food Facts als Quelle nennen, bei Einzelprodukten auf die Produktseite verlinken. Daten ohne Gewähr. | [OFF Terms of use](https://world.openfoodfacts.org/terms-of-use) |
-| Nominatim (Geocoding) | Höchstens 1 Anfrage pro Sekunde, eigener User-Agent, Ergebnisse cachen, kein Autocomplete, OSM-Attribution sichtbar. | [Nominatim Usage Policy](https://operations.osmfoundation.org/policies/nominatim/) |
-| GLEC Framework | Methode für Transportemissionen (Grundlage für ISO 14083). Faktoren well-to-wheel, sekundär: Lkw 40 t etwa 89 bis 101 g CO₂e/tkm, Containerschiff etwa 7 bis 8 g, Bahn elektrisch etwa 11 g, Luftfracht 600 bis 1500 g. | sekundär; Primärquelle: [GLEC Framework v3.1, Smart Freight Centre](https://smart-freight-centre-media.s3.amazonaws.com/documents/GLEC_FRAMEWORK_v3_UPDATED_04_12_24.pdf) |
+| Vercel Hobby-Plan | Nur für private oder nicht kommerzielle Nutzung. Passt für ein Portfolio-Projekt ohne Einnahmen (eigene Einschätzung). | [Vercel Terms](https://vercel.com/legal/terms) |
+| GLEC Framework | Version 3.3 vom Oktober 2026 ersetzt v3.1. Methode für Transportemissionen (Grundlage für ISO 14083). Nutzung mit Quellenangabe für nicht kommerzielle Zwecke erlaubt. Die verwendeten Werte stehen in Abschnitt 7. | [GLEC Framework, Smart Freight Centre](https://smartfreightcentre.org/page/glec) |
 
-Befund aus dem Test: Nutella (EAN 3017620422003) hat bei Open Food Facts leere Felder für Herkunft, Produktionsort und Betriebscode. Das Produkt eignet sich als Gegenbeispiel mit vielen Lücken.
+Befunde aus den Testabrufen:
+
+- Von den 100 meistgescannten Produkten mit Deutschlandbezug haben 56 einen Eintrag zur Herkunft, 55 zum Produktionsort und 38 beides. Viele Einträge sind unsauber, deshalb gelten die Prüfregeln in Abschnitt 6.
+- Nutella (EAN 3017620422003) hat bei Open Food Facts leere Felder für Herkunft, Produktionsort und Betriebscode. Das Produkt eignet sich als Gegenbeispiel mit vielen Lücken.
 
 ## 3. Nutzerfluss
 
@@ -34,6 +38,8 @@ Befund aus dem Test: Nutella (EAN 3017620422003) hat bei Open Food Facts leere F
    - Produktkopf: Name, Marke, Menge, Link zur Produktseite bei Open Food Facts
    - Karte mit Stationen und Verbindungslinien
    - Liste der Abschnitte: von, nach, Distanz, Transportmittel (mit Hinweis "Annahme"), CO₂-Schätzung
+   - CO₂-Gesamtwert als Spanne (Abschnitt 7)
+   - Angaben, die nicht ausgewertet werden konnten, im Originaltext
    - Transparenz-Score mit erfüllten Feldern und einzeln aufgeführten Lücken
    - Quellen- und Lizenzblock
 4. **Standort:** Beim ersten Ergebnis fragt die App nach dem Standort. Ohne Freigabe gilt der Standardort (Abschnitt 6) mit sichtbarem Hinweis.
@@ -49,23 +55,24 @@ Handy-Browser
   │ fetch
   ▼
 /api/product/[ean]  (Route Handler, Server)
-  │  setzt User-Agent, Cache 24 h (Next.js Data Cache)
+  │  setzt User-Agent, Antwort 24 h im Vercel-CDN
   ▼
 Open Food Facts API ──► normalisiertes Produkt (OffProduct)
   │
   ▼
 lib/chain (reines TypeScript, läuft im Browser)
-  ├─ lib/geo     Länder-Mittelpunkte (statisch) + /api/geocode für Orte
-  ├─ lib/co2     Distanz × Umwegfaktor × GLEC-Faktor
+  ├─ lib/geo     Länder-Mittelpunkte und wenige bekannte Orte (statisch)
+  ├─ lib/co2     Distanz × GLEC-Faktor, Gesamtwert als Spanne
   └─ lib/score   gewichtete Checkliste
   ▼
 SupplyChain ──► Karte (MapLibre + OpenFreeMap), Abschnitte, Score
 ```
 
-- **Warum der Proxy?** Der Server setzt den User-Agent, bündelt Anfragen im Cache und schützt so das Rate-Limit von Open Food Facts.
-- **Warum läuft die Kette im Browser?** Der Nutzerstandort verlässt nie das Gerät. Die Logik ist rein funktional und dadurch leicht zu testen.
-- **`/api/geocode?q=...`:** fragt Nominatim nur für Ortsnamen aus `manufacturing_places`, höchstens 1 Anfrage pro Sekunde, Ergebnis 30 Tage im Data Cache. Länder brauchen keinen API-Aufruf.
-- **User-Agent (OFF und Nominatim):** `OpenTrace/0.1 (https://github.com/AGazke/opentrace)`, festgelegt am 19.11.2026. Konstante in `lib/config.ts`, keine private Adresse.
+- **Warum der Proxy?** Der Server setzt den User-Agent, und das CDN beantwortet wiederholte Abfragen. Das schont das Rate-Limit von Open Food Facts.
+- **Warum das CDN und nicht der Next.js Data Cache?** Der eingebaute Speicher bleibt auf Vercel zwischen Anfragen meist nicht erhalten. Erfolgreiche Antworten tragen deshalb `Cache-Control: public, max-age=0, s-maxage=86400`. Fehler werden nicht gespeichert.
+- **Warum läuft die Kette im Browser?** OpenTrace muss den Nutzerstandort dafür nicht an den eigenen Server senden. Die Logik ist rein funktional und dadurch leicht zu testen.
+- **Warum keine Ortssuche im MVP?** Nominatim erlaubt höchstens 1 Anfrage pro Sekunde. Über mehrere Vercel-Instanzen lässt sich das nicht garantieren. Unbekannte Orte erscheinen deshalb nur auf Länderebene.
+- **User-Agent (Open Food Facts):** `OpenTrace/0.1 (https://github.com/AGazke/opentrace)`, festgelegt am 19.11.2026. Konstante in `lib/config.ts`, keine private Adresse.
 - **Kein Datenbank-Server, keine Nutzerdaten, keine API-Schlüssel.**
 
 ### Routen
@@ -77,7 +84,6 @@ SupplyChain ──► Karte (MapLibre + OpenFreeMap), Abschnitte, Score
 | `/01/[gtin]/21/[serial]` | Seite | GS1-Digital-Link-Auflösung, Demo-Batteriepass |
 | `/methode` | Seite | Methode und Quellen |
 | `/api/product/[ean]` | Route Handler | Proxy zu Open Food Facts |
-| `/api/geocode` | Route Handler | Proxy zu Nominatim |
 
 ### Technik
 
@@ -86,53 +92,78 @@ SupplyChain ──► Karte (MapLibre + OpenFreeMap), Abschnitte, Score
 | Framework | Next.js (App Router, TypeScript), Tailwind CSS | Seiten und API-Routen in einem Projekt, einfaches Hosting auf Vercel |
 | PWA | `app/manifest.ts` mit Icons | installierbar; Offline-Modus im Backlog |
 | Scanner | Paket `barcode-detector` (Polyfill auf ZXing-WASM) | iOS Safari hat die native BarcodeDetector-API nicht; gleiche API überall |
-| Karte | MapLibre GL JS, Kacheln von OpenFreeMap | kein Schlüssel, kostenlos, offen |
-| Geocoding | statische Ländertabelle + Nominatim mit Cache | Länder decken die meisten OFF-Angaben ab |
+| Karte | MapLibre GL JS 6, Kacheln von OpenFreeMap | kein Schlüssel, kostenlos, offen; keine Verfügbarkeitsgarantie |
+| Ortsbestimmung | statische Tabellen für Länder und die Orte der Beispielprodukte | keine fremde Schnittstelle, kein Rate-Limit, ohne Netz testbar |
 | Tests | Vitest für `lib/*` | reine Funktionen, schnell |
 | Hosting | Vercel, Hobby-Plan | kostenlos, Vorschau pro Branch |
 
 ## 5. Datenmodell (Schnittstelle für alle Agenten)
 
-Wird in M0 als `lib/types.ts` auf `main` angelegt. Alle Pakete bauen dagegen.
+Liegt als `lib/types.ts` auf `main`. Alle Pakete bauen dagegen.
 
 ```ts
 /** Where a value comes from. Shown as a badge in the UI. */
 export type Provenance = "data" | "assumption" | "example" | "ai";
+
+/**
+ * When a battery passport value becomes mandatory (SPEC.md section 9).
+ * "voluntary" = not required by the data model, shown as an extra.
+ */
+export type Disclosure = "mandatory-2027" | "later" | "voluntary";
 
 export type StationRole = "origin" | "processing" | "packing" | "sale";
 
 export interface Station {
   id: string;
   role: StationRole;
-  label: string;                 // e.g. "Spanien", "Werk Lüneburg"
-  country?: string;              // ISO 3166-1 alpha-2
-  coords?: [number, number];     // [lon, lat]; missing = cannot be placed
-  precision: "country" | "city" | "user" | "default";
+  label: string; // e.g. "Spanien", "Werk Lüneburg"
+  country?: string; // ISO 3166-1 alpha-2
+  coords?: [number, number]; // [lon, lat]; missing = cannot be placed
+  precision: "country" | "region" | "city" | "user" | "default";
   source: Provenance;
-  sourceField?: string;          // e.g. "origins_tags"
+  sourceField?: string; // e.g. "origins_tags"
+  disclosure?: Disclosure; // battery passport only
 }
 
 export type TransportMode = "truck" | "ship" | "rail" | "air";
 
 export interface Leg {
-  from: string;                  // Station.id
-  to: string;                    // Station.id
-  distanceKm: number;            // great circle × detour factor
+  from: string; // Station.id
+  to: string; // Station.id
+  distanceKm: number; // great circle, no detour factor (SPEC.md section 7)
   mode: TransportMode;
-  modeSource: Provenance;        // "assumption" unless stated in data
-  co2eGPerKg: number;            // g CO2e per kg of goods
-  factorRef: string;             // e.g. "GLEC v3.1, road, articulated 34-40 t"
+  modeSource: Provenance; // "assumption" unless stated in data
+  co2eGPerKg: number; // g CO2e per kg of goods
+  lowerBound: boolean; // true for ship: the sea route is longer than the great circle
+  factorRef: string; // e.g. "GLEC v3.3, table 8, p. 102"
+}
+
+/**
+ * Total transport estimate as a range over all origin countries.
+ * Each end is one complete route (one origin to the point of sale) carrying
+ * the full product quantity. Never the sum over all origins.
+ */
+export interface Co2Range {
+  minG: number; // route with the lowest estimate
+  maxG: number; // route with the highest estimate; equals minG for one origin
+  lowerBound: boolean; // true if any route in the range contains a lower-bound leg
+}
+
+/** Source text that no rule understands. Shown as is, marked "nicht ausgewertet". */
+export interface UnparsedValue {
+  field: string; // e.g. "emb_codes_tags"
+  value: string; // original text, e.g. an FSC code
 }
 
 export interface Gap {
-  field: string;                 // e.g. "manufacturing_places"
-  label: string;                 // e.g. "Produktionsort"
-  weight: number;                // points missing
+  field: string; // e.g. "manufacturing_places_tags"
+  label: string; // e.g. "Produktionsort"
+  weight: number; // points missing
 }
 
 export interface TransparencyScore {
-  value: number;                 // 0..100
-  fulfilled: string[];           // field keys
+  value: number; // 0..100
+  fulfilled: string[]; // field keys
   gaps: Gap[];
 }
 
@@ -142,11 +173,12 @@ export interface SupplyChain {
     name?: string;
     brand?: string;
     quantityG?: number;
-    sourceUrl: string;           // product page at the data source
+    sourceUrl: string; // product page at the data source
   };
   stations: Station[];
   legs: Leg[];
-  co2eTotalG?: number;           // only if quantityG is known
+  co2eTotal?: Co2Range; // only if the conditions in SPEC.md section 7 hold
+  unparsed: UnparsedValue[]; // empty if everything was understood
   score: TransparencyScore;
   dataset: "openfoodfacts" | "batterypass-demo";
 }
@@ -154,7 +186,7 @@ export interface SupplyChain {
 /** Prepared for phase 2 (AI classification). Not used in the MVP. */
 export interface OriginClassification {
   input: string;
-  countries: string[];           // ISO alpha-2
+  countries: string[]; // ISO alpha-2
   confidence: "high" | "medium" | "low";
   source: "ai";
 }
@@ -166,56 +198,95 @@ export interface OriginClassification {
 
 | Station | Quelle | Regel |
 |---|---|---|
-| Herkunft (`origin`) | `origins_tags` | eine Station je Land; `en:unknown` und leere Werte ergeben eine Lücke |
-| Verarbeitung (`processing`) | `manufacturing_places` | Ortsname über `/api/geocode`; bei Fehlschlag Land, sonst Lücke |
-| Verpacker (`packing`) | `emb_codes` | Betriebscode (z. B. `DE BY 123 EG`) gibt das Land; nur wenn kein Produktionsort vorhanden ist |
+| Herkunft (`origin`) | `origins_tags` | eine Station je erkanntem Land |
+| Verarbeitung (`processing`) | `manufacturing_places_tags` | bekannter Ort aus der Ortstabelle, sonst Land aus dem Text, sonst Lücke |
+| Verpacker (`packing`) | `emb_codes_tags` | gültiger Betriebscode (z. B. `DE BY 123 EG`) gibt das Land; nur wenn keine Verarbeitung gefunden wurde |
 | Verkauf (`sale`) | Browser-Standort | auf 0,1° gerundet, `precision: "user"`; ohne Freigabe Niederdorla (geografischer Mittelpunkt Deutschlands, 51,16° N, 10,45° O), `precision: "default"` |
 
-- Verbindungen: jede Herkunft zur Verarbeitung (oder zum Verpacker), von dort zum Verkauf.
+**Orte erkennen, ohne Ortssuche:**
+
+- **Ortstabelle** `lib/geo/places.ts`: nur die Orte der Beispielprodukte mit Land, Koordinaten und Quelle: Produktionsorte Peine, Département Gers und Parma, dazu das Anbaugebiet Vallée du Sambirano (Madagaskar). Gers ist eine Region und trägt `precision: "region"`.
+- **Ländernamen** kommen in vielen Sprachen vor, zum Beispiel "alemania" oder "Germania". Die Namensliste erzeugt `Intl.DisplayNames` ohne Zusatzpaket.
+- Ein unbekannter Ort mit erkennbarem Land ("Musterstadt, Deutschland") steht auf dem Mittelpunkt des Landes, `precision: "country"`. Ohne erkennbares Land gibt es keine Station.
+- Bei der Herkunft zählt ein bekannter Ort als sein Land. `en:madagascar` und `fr:Vallée du Sambirano` ergeben zusammen eine Station.
+- `manufacturing_places_tags` ist eine Liste ohne feste Reihenfolge, zum Beispiel "Deutschland", "Niedersachsen", "Peine (Landkreis)", "Rausch Schokoladen GmbH". Der genaueste erkannte Eintrag gewinnt, unbekannte Einträge stehen in `unparsed`.
+- Nennt `manufacturing_places_tags` mehrere Länder, ist die Verarbeitung nicht eindeutig. Es wird keine Station gebildet, der Text erscheint als nicht ausgewertet.
+
+**Angaben prüfen, bevor sie zählen** (gilt für Kette und Score):
+
+- Platzhalter wie `en:unknown` und `en:unspecified` sowie leere Werte gelten als fehlend.
+- Ländergruppen wie `en:european-union` sind kein Herkunftsland. Sie erscheinen als nicht ausgewertet.
+- `emb_codes_tags` zählt nur in der Form eines Betriebscodes, also Länderkürzel mit Nummer und EG-Zusatz oder das französische `EMB` mit Nummer. Ein FSC-Code ist kein Betriebscode.
+- Texte, die keine Regel versteht, stehen im Original in `unparsed` (Phase 2: KI-Einordnung).
+
+**Verbindungen:**
+
+- Jede Herkunft zur Verarbeitung (oder zum Verpacker), von dort zum Verkauf.
 - Fehlt die Verarbeitung, wird keine Linie erfunden. Die Herkunft bleibt als Punkt ohne Linie stehen, und in der Liste erscheint "Weg unbekannt".
-- Freitexte, die keine Regel versteht, werden roh angezeigt und als nicht ausgewertet markiert (Phase 2: KI-Einordnung).
 
 ## 7. CO₂-Methode (Transport)
 
 ```
-Distanz       = Großkreisdistanz × Umwegfaktor(Mode)
-CO₂e [g/kg]   = Distanz [km] × 0,001 [t/kg] × Faktor(Mode) [g CO₂e/tkm]
-Gesamt [g]    = Summe der Abschnitte × Menge [kg]   (nur wenn product_quantity bekannt)
+Distanz [km]       = Großkreisdistanz (Luftlinie)
+CO₂e [g/kg]        = Distanz × 0,001 [t/kg] × Faktor(Mode) [g CO₂e/tkm]
+Weg einer Herkunft = Summe der Abschnitte von dieser Herkunft bis zum Verkauf [g/kg]
+Gesamt [g]         = kleinster bis größter Weg × Menge [kg]
 ```
 
+- **Warum eine Spanne?** Bei mehreren Herkunftsländern nennt die Quelle keine Anteile. Würde man alle Abschnitte addieren, zählte die Ware mehrfach. Eine Gleichverteilung wäre eine Annahme ohne Datengrundlage. Die Spanne reicht vom günstigsten bis zum ungünstigsten Herkunftsland.
+- **Rechenbeispiel (erfundene Zahlen):** Drei Herkunftsländer mit 10, 20 und 30 g/kg bis zum Werk, danach 5 g/kg bis zum Verkauf, Menge 0,2 kg. Ergebnis: (10 + 5) × 0,2 = 3 g bis (30 + 5) × 0,2 = 7 g. Die Summe aller Abschnitte ergäbe fälschlich 13 g.
+- **Wann gibt es einen Gesamtwert?** Nur wenn die Menge in Gramm bekannt ist, jeder Herkunftseintrag als Land oder bekannter Ort erkannt ist und jede Herkunft einen vollständigen Weg bis zum Verkauf hat. Sonst bleibt `co2eTotal` leer, und die App nennt den Grund. Mengen in Milliliter werden im MVP nicht umgerechnet.
 - **Transportmittel je Abschnitt (Annahme):** beide Punkte auf demselben Kontinent: Lkw. Verschiedene Kontinente: Containerschiff. Luftfracht nur bei ausdrücklicher Angabe in den Daten (bei Open Food Facts nie). Bahn ist im Modell vorgesehen, wird im MVP aber nicht angenommen.
-- **Faktoren:** `lib/co2/factors.ts`, je Eintrag Wert, Einheit, Quelle, Version und Seitenzahl. Werte und Umwegfaktoren werden beim Bau aus dem GLEC-v3.1-PDF übernommen. Die Sekundärwerte aus Abschnitt 2 dienen nur zur Plausibilitätsprüfung.
-- **Grenzen:** nur Transport, keine Herstellung, Kühlung, Lagerung oder Verpackung. Vor- und Nachlauf zum Hafen sind nicht modelliert. Länder werden auf ihren Mittelpunkt reduziert.
-- **Darstellung:** Jeder Wert trägt das Label "Schätzung" und einen Link auf `/methode`. Gerundet auf zwei signifikante Stellen.
+- **Kein eigener Umwegfaktor:** Die GLEC-Standardwerte enthalten schon Zuschläge von 5 % (Lkw) und 15 % (Containerschiff). Ein zweiter GLEC-Umwegfaktor würde sie doppelt zählen.
+
+| Transportmittel | Faktor | Fundstelle in GLEC v3.3 |
+|---|---|---|
+| Lkw, Sattelzug 34 bis 40 t, gemischte Ladung, Diesel | 101 g CO₂e/tkm, enthält 5 % Zuschlag | Tabelle 8, S. 102 |
+| Containerschiff, trocken, Durchschnitt | 73,4 g CO₂e/TEU-km, enthält 15 % Zuschlag; bei 10 t je Container 7,3 g CO₂e/tkm | Tabelle 18, S. 113, Umrechnung S. 182 |
+
+- **Prüfstatus der Faktoren:** Adrian bestätigt beide Werte im PDF (M3). Bis dahin gelten sie nicht als geprüft. Sie liegen in `lib/co2/factors.ts`, je Eintrag mit Wert, Einheit, Quelle, Version und Seitenzahl.
+- **Untergrenze bei Schiffen:** Die Luftlinie zwischen Asien und Europa ist deutlich kürzer als der Seeweg. Schiffsabschnitte tragen `lowerBound: true`, ebenso jede Spanne, die einen solchen Abschnitt enthält.
+- **Grenzen:** nur Transport, keine Herstellung, Kühlung, Lagerung oder Verpackung. Vor- und Nachlauf zum Hafen sind nicht modelliert. Länder werden auf ihren Mittelpunkt reduziert. Auch Straßen sind länger als die Luftlinie, der Zuschlag von 5 % gleicht das voraussichtlich nicht ganz aus. Das steht auf `/methode`.
+- **Darstellung:** Jeder Wert trägt das Label "Schätzung" und einen Link auf `/methode`. Gerundet auf zwei signifikante Stellen. Spanne als "3 bis 7 g CO₂e", bei gleichen gerundeten Werten nur eine Zahl. Bei `lowerBound` steht "Untergrenze" dabei.
 
 ## 8. Transparenz-Score
 
-Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es einen auswertbaren Wert hat.
+Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es nach den Prüfregeln aus Abschnitt 6 einen auswertbaren Wert hat. Platzhalter und falsche Codes geben keine Punkte.
 
 | Feld (OFF) | Bezeichnung in der App | Punkte | Begründung |
 |---|---|---|---|
-| `origins_tags` (ohne `en:unknown`) | Herkunft der Zutaten | 25 | Kern der Lieferkette |
-| `manufacturing_places` | Produktionsort | 20 | zweite Station der Kette |
-| `emb_codes` | Betriebscode / Verpacker | 15 | amtlich prüfbarer Standort |
+| `origins_tags` (mindestens ein erkanntes Land) | Herkunft der Zutaten | 25 | Kern der Lieferkette |
+| `manufacturing_places_tags` (mindestens ein erkannter Ort oder ein erkanntes Land) | Produktionsort | 20 | zweite Station der Kette |
+| `emb_codes_tags` (nur gültiger Betriebscode) | Betriebscode / Verpacker | 15 | amtlich prüfbarer Standort |
 | `brands` | Hersteller / Marke | 10 | Verantwortlicher ist erkennbar |
 | `packaging_tags` | Verpackung | 10 | Material und Entsorgung |
 | `labels_tags` | Labels / Zertifikate | 10 | externe Prüfung (Bio, Fairtrade usw.) |
 | `ingredients_text` | Zutatenliste | 5 | Grundangabe, meist Pflicht |
-| `product_quantity` | Menge | 5 | nötig für die CO₂-Gesamtschätzung |
+| `product_quantity` (Zahl größer 0) | Menge | 5 | nötig für die CO₂-Gesamtschätzung |
 
 - `value = Summe der Punkte erfüllter Felder`.
-- Jede Lücke erscheint einzeln mit Bezeichnung und fehlenden Punkten.
+- Jede Lücke erscheint einzeln mit Bezeichnung und fehlenden Punkten. Gibt es zum selben Feld einen Eintrag in `unparsed`, steht dort "Angabe vorhanden, aber nicht auswertbar" mit dem Originaltext.
 - Hinweis in der App: Der Score misst die Offenlegung in der Datenbank, nicht die Qualität der Lieferkette. Eine Lücke kann auch bedeuten, dass die Angabe bei Open Food Facts noch fehlt.
-- Für den Demo-Batteriepass gilt eine eigene Checkliste mit Feldern aus dem Battery-Pass-Datenmodell (Paket C, gleiche Darstellung).
+- Für den Demo-Batteriepass gilt eine eigene Checkliste aus den Pflichtangaben des Datenmodells 3.0.0 (Paket C, gleiche Darstellung). Spätere und freiwillige Angaben geben keine Punkte.
 
 ## 9. Demo-Batteriepass
 
-- **Daten:** `data/batterypass-demo.json`, eine Teilmenge des Battery-Pass-Datenmodells v1.2.0: General Product Information (Hersteller, Produktionsort, Datum, Kategorie, Gewicht), Carbon Footprint, Material Composition (Rohstoffherkunft für Lithium, Kobalt, Nickel, Graphit), Circularity (Recyclinganteil), Supply Chain Due Diligence. Feldnamen wie im Datenmodell, mit Verweis auf Aspekt und Version.
+- **Batterietyp:** eine Batterie für Elektroautos, weil Fristen je nach Typ abweichen.
+- **Daten:** `data/batterypass-demo.json` mit drei getrennten Teilen:
+
+| Teil | Beschriftung in der App | Inhalt |
+|---|---|---|
+| `mandatory` | Pflicht ab 18.02.2027 | alle Pflichtfelder aus `EV_3.0.0.json`, automatisch gegen dieses JSON-Schema geprüft. Die Seite zeigt davon eine verständliche Auswahl, der Rest ist aufklappbar. |
+| `later` | Kommt später | CO₂-Fußabdruck, Recyclinganteil, Sorgfaltspflichten. Nicht in 3.0.0 enthalten. Nur für die Sorgfaltspflichten nennt die App ein Datum (18.08.2027). |
+| `voluntary` | Freiwillige Beispielangabe | Herkunftsländer der Rohstoffe (Lithium, Kobalt, Nickel, Graphit) für die Karte. Das Schema 3.0.0 hat dafür kein eigenes Feld. |
+
+- **Warum diese Teilung?** Sie zeigt ehrlich, was der Pass zum Start verlangt und was erst folgt.
+- **Schema:** 3.0.0 ist noch in Arbeit. Paket C legt `EV_3.0.0.json` mit Quelle, Commit und Abrufdatum im Repo ab, geprüfter Stand ist Commit `7eca232b`. So bleiben die Prüfungen stabil und laufen ohne Netz.
 - **Kennzeichnung:** alle Werte `source: "example"`, Banner "Beispieldaten" auf der ganzen Seite. Werte plausibel, aber erkennbar fiktiv (fiktiver Hersteller). Kein echtes Unternehmen.
 - **GTIN und Seriennummer:** GTIN `09506000134352` (GS1-Beispiel-GTIN aus der Digital-Link-Dokumentation), Seriennummer `DEMO0001`. URL: `/01/09506000134352/21/DEMO0001`.
 - **QR-Code:** `public/batterypass-demo-qr.png`, erzeugt beim Bau, auch auf der Methodenseite zum Abscannen von einem zweiten Gerät.
-- **Ansicht:** gleiche Karte, gleiche Abschnitte, gleicher Score-Baustein. Dazu ein Vergleichssatz: was der Pass offenlegt, was ein Lebensmittel bei Open Food Facts typischerweise offenlegt.
-- **Rechtlicher Kontext auf der Seite:** Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh (nach Prüfung gegen EUR-Lex).
+- **Ansicht:** die beiden Bereiche getrennt und beschriftet, dazu gleiche Karte, gleiche Abschnitte, gleicher Score-Baustein. Dazu ein Vergleichssatz: was der Pass offenlegt, was ein Lebensmittel bei Open Food Facts typischerweise offenlegt.
+- **Rechtlicher Kontext auf der Seite:** Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh, mit Link auf Art. 77 VO (EU) 2023/1542. Termin vor der Veröffentlichung erneut prüfen.
 
 ## 10. Datenregel in der Oberfläche
 
@@ -227,26 +298,26 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es e
 | Beispieldaten | fiktive Demo-Daten (Batteriepass) |
 | KI-Einordnung | von einem KI-Modell eingeordnet (erst Phase 2) |
 
-Quellen- und Lizenzblock auf jeder Ergebnisseite: Open Food Facts (ODbL, Link zum Produkt), Kartendaten OpenStreetMap-Mitwirkende, Kacheln OpenFreeMap, Geocoding Nominatim, Faktoren GLEC Framework v3.1, Battery Pass Consortium (CC-BY-4.0).
+Quellen- und Lizenzblock auf jeder Ergebnisseite: Open Food Facts (ODbL, Link zum Produkt), Kartendaten OpenStreetMap-Mitwirkende, Kacheln OpenFreeMap, Faktoren GLEC Framework v3.3, Battery-Pass-Datenmodell 3.0.0 (BatteryPass-Ready Consortium, CC BY 4.0).
 
 Texte: sachlich, keine Gedankenstriche, keine Werbefloskeln.
 
 ## 11. Sicherheit, Datenschutz und Kosten
 
 - Keine API-Schlüssel im MVP. Alle genutzten Dienste sind ohne Schlüssel und kostenlos.
-- Der Standort wird nur im Browser verwendet, gerundet und nicht gespeichert oder gesendet.
+- Der Standort wird im Browser gerundet und verarbeitet. OpenTrace speichert ihn nicht und sendet ihn nicht an den eigenen Server. Der Kartendienst OpenFreeMap erfährt aber den ungefähren Ausschnitt, wenn die Karte den Verkaufsort zeigt. Die App sagt das bei der Standortabfrage.
 - Keine Cookies, keine Analyse-Tools, keine Nutzerkonten.
-- Schutz der fremden Dienste: Cache in beiden Proxy-Routen, Eingaben validieren (EAN nur Ziffern, 8 bis 14 Stellen; Geocode-Text höchstens 100 Zeichen).
-- Sicherheits-Header über `next.config` (Content-Security-Policy auf eigene Domain, OpenFreeMap und Open Food Facts beschränkt).
+- Schutz der fremden Dienste: CDN-Cache vor der Proxy-Route, Eingaben validieren (EAN nur Ziffern, 8 bis 14 Stellen).
+- Sicherheits-Header über `next.config` (Content-Security-Policy auf eigene Domain, OpenFreeMap und Open Food Facts beschränkt). Die WASM-Datei des Scanners liegt in `public/`, weil `barcode-detector` sie sonst von jsDelivr lädt. Die Regel muss WASM und den Worker der Karte ausdrücklich zulassen.
 
 ## 12. Arbeitspakete für Herdr
 
-Vorher auf `main`: M0 (Projektgerüst, `lib/types.ts`, leere Seite auf Vercel). Danach arbeitet jeder Agent in einem eigenen Worktree und Branch.
+Vorher auf `main`: M0 (Projektgerüst, `lib/types.ts`, leere Seite auf Vercel). Danach arbeitet jeder Agent in einem eigenen Worktree und Branch. A und C laufen parallel, zuerst wird A gemergt, dann C. B startet erst danach und baut direkt auf den echten Funktionen auf.
 
 | Paket | Branch | Umfang | Liefert |
 |---|---|---|---|
-| A Datenschicht | `feat/data` | `lib/off`, `lib/geo` (Ländertabelle), `lib/chain`, `lib/co2`, `lib/score`, `/api/product`, `/api/geocode`, Vitest-Tests | `buildSupplyChain(product, saleLocation): SupplyChain` |
-| B Oberfläche | `feat/ui` | Startseite, Scanner, `/p/[ean]`, Karte, Abschnittsliste, Score-Baustein, Badges, `/methode`, Manifest | Seiten, die eine `SupplyChain` darstellen; bis A fertig ist mit Fixture-Daten aus `fixtures/*.json` (markiert als Testdaten) |
+| A Datenschicht | `feat/data` | `lib/off`, `lib/geo` (Länder- und Ortstabelle), `lib/chain`, `lib/co2`, `lib/score`, `/api/product`, Vitest-Tests | `buildSupplyChain(product, saleLocation): SupplyChain` |
+| B Oberfläche | `feat/ui` | Startseite, Scanner, `/p/[ean]`, Karte, Abschnittsliste, Score-Baustein, Badges, `/methode`, Manifest | Seiten, die eine `SupplyChain` darstellen |
 | C Demo-Pass | `feat/batterypass` | `data/batterypass-demo.json`, Mapping auf `SupplyChain`, Route `/01/[gtin]/21/[serial]`, Parser für Digital Link, QR-Code | `parseDigitalLink(url)`, `batteryPassToSupplyChain()` |
 
 Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche gehen über `main`.
@@ -258,14 +329,23 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 | M0 | Gerüst, Typen, Deploy auf Vercel | URL lädt auf dem Handy |
 | M1 | EAN-Lookup über Proxy, Rohdaten anzeigen | 4 Beispiel-EANs liefern Daten |
 | M2 | Kette und Karte | Stationen und Linien stimmen mit OFF-Feldern überein |
-| M3 | CO₂ und Score | Tests grün, Werte von Hand nachgerechnet für ein Produkt |
+| M3 | CO₂ und Score | Tests grün, Werte von Hand nachgerechnet für ein Produkt, beide GLEC-Faktoren im PDF bestätigt |
 | M4 | Demo-Batteriepass | QR-Scan vom zweiten Gerät öffnet den Pass |
 | M5 | Beispielprodukte, README (EN), Handytest | Definition of Done erfüllt |
 
 ## 14. Definition of Done (MVP)
 
 - Öffentliche URL `opentrace-scan.vercel.app`, auf iOS Safari und Android Chrome nutzbar (Scan und Eingabe)
-- Drei echte Beispielprodukte mit gut gepflegter Herkunft und ein Gegenbeispiel (Nutella, 3017620422003). EANs der drei Produkte werden in M1 ausgewählt und hier eingetragen.
+- Drei echte Beispielprodukte und ein Gegenbeispiel funktionieren (`EXAMPLE_PRODUCTS` in `lib/config.ts`):
+
+  | Produkt | EAN | Herkunft | Produktion | Score | Zeigt |
+  |---|---|---|---|---|---|
+  | J. D. Gross Zartbitter (Lidl) | 20095291 | Ecuador | Peine | 85 | Seeweg und deutsche Produktion; FSC-Code zählt nicht als Betriebscode |
+  | Ethiquable 85 % Madagaskar | 3760091722508 | Madagaskar | Gers, Frankreich | 85 | Seeweg, einzelnes Herkunftsland |
+  | Barilla Pesto alla Genovese | 8076809513746 | Italien | Parma | 85 | kurzer Weg mit dem Lkw |
+  | Nutella (Gegenbeispiel) | 3017620422003 | keine Angabe | keine Angabe | 40 | viele Lücken |
+
+  Angaben aus einem Abruf bei Open Food Facts am 26.12.2026, Score danach von Hand bestimmt und noch nicht mit Code berechnet. Am 27.12.2026 erneut abgerufen und bestätigt.
 - Jeder angezeigte Wert trägt die richtige Kennzeichnung (Abschnitt 10)
 - Vitest-Tests für `lib/*` grün
 - Quellen aus Abschnitt 2 gegen Primärquellen geprüft
@@ -277,12 +357,13 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 1. **KI-Einordnung unstrukturierter Herkunftstexte.** Bedingung: keine laufenden Kosten, kein Missbrauchsrisiko. Bevorzugt als Offline-Skript: lokal mit Schlüssel aus `.env.local`, Modell Claude Haiku 5.5 (`claude-haiku-5-5`), strukturierte JSON-Ausgabe nach `OriginClassification`, Ergebnis als JSON im Repo, in der App mit Badge "KI-Einordnung". Eine Live-Variante nur mit Cache pro EAN, Limit pro IP und Ausgabenlimit in der Anthropic Console.
 2. Englische Oberfläche
 3. Offline-Modus (Service Worker)
-4. Open Supply Hub für Fabrikstandorte
-5. Bahn als angenommenes Transportmittel innerhalb Europas
-6. Eigene Domain
+4. Ortssuche für unbekannte Produktionsorte (z. B. Nominatim), sobald das Limit von 1 Anfrage pro Sekunde sicher eingehalten werden kann
+5. Open Supply Hub für Fabrikstandorte
+6. Bahn als angenommenes Transportmittel innerhalb Europas
+7. Eigene Domain
 
 ## 16. Offene Punkte
 
-- GLEC-Faktoren und Umwegfaktoren aus dem Original-PDF übernehmen (M3).
-- Termine Batteriepass und ESPR gegen EUR-Lex prüfen (vor M5).
-- Drei Beispielprodukte auswählen (M1).
+- Die beiden GLEC-Faktoren aus Abschnitt 7 im PDF von v3.3 bestätigen (Adrian, M3).
+- Termine für Batteriepass und ESPR kurz vor der Veröffentlichung erneut prüfen (M5).
+- Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).
