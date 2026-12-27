@@ -385,7 +385,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 ## 16. Offene Punkte
 
 - Umrechnung mit 10 t je Container im PDF von GLEC v3.3 bestätigen (S. 182, Adrian, M3).
-- Entscheiden, ob Schiffsabschnitte den Wert ihrer Handelsroute bekommen. GLEC sieht den Durchschnitt von 73,4 nur für unbekannte Routen vor, Tabelle 18 nennt Werte je Route (zum Beispiel Europa und Südamerika 97,7, Europa und Afrika 124,4 g CO₂e/TEU-km). Die Schätzung würde genauer, für die Beispielprodukte mit Seeweg etwa 30 % höher. Nordamerika braucht eine Regel für Ost- und Westküste. Die Entscheidung liegt bei Adrian.
+- CO₂-Werte je Handelsroute einbauen (Paket G, Abschnitt 17).
 - Prüfen, ob die Änderung zu den Sorgfaltspflichten (Omnibus IV) im Amtsblatt steht, und dann Abschnitt 9 und die Batteriepass-Seite anpassen. Die übrigen Termine sind am 27.12.2026 geprüft.
 - Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).
 
@@ -433,6 +433,26 @@ Offen ist die Regel zur Hauptzutat (Art. 26 Abs. 3 VO (EU) 1169/2011 mit VO (EU)
 
 Bis Paket D gebaut ist, gilt Abschnitt 8 unverändert. Vorschlag für danach: Der Status steht oben, die Punktzahl bleibt als Detail darunter. So muss niemand eine Zahl deuten, um die Antwort zu bekommen.
 
+### Geplante Methode: CO₂ je Handelsroute
+
+Bis Paket G gebaut ist, gilt Abschnitt 7 unverändert.
+
+**Warum?** GLEC sieht den Durchschnitt von 73,4 g CO₂e/TEU-km nur für unbekannte Routen vor. OpenTrace kennt beide Enden und kann den passenden Wert nehmen.
+
+| Route (GLEC v3.3, Tabelle 18, S. 113, trocken, WTW) | g CO₂e/TEU-km |
+|---|---|
+| Europa und Südamerika | 97,7 |
+| Europa und Afrika | 124,4 |
+| Europa und Nahost/Indien | 69,5 |
+| Asien und Nordeuropa | 42,9 |
+| Asien und Mittelmeer | 51,4 |
+| Europa und Ozeanien | 125,5 |
+| alle anderen, auch Nordamerika | 73,4 (Durchschnitt) |
+
+- Vor dem Bau: Werte im PDF noch einmal gegenlesen und die Umrechnung mit 10 t je Container (S. 182) bestätigen.
+- Zu klären in Paket G: welches Land zu welcher Route gehört, vor allem Nordeuropa oder Mittelmeer. Nordamerika bleibt beim Durchschnitt, bis es eine Regel für Ost- und Westküste gibt.
+- Folge: J. D. Gross steigt überschlagen von 11 auf etwa 14 g, Ethiquable von 17 auf etwa 22 g. Die Werte bleiben Untergrenzen.
+
 ### Arbeitspakete
 
 | Paket | Umfang | Prüfung |
@@ -440,8 +460,9 @@ Bis Paket D gebaut ist, gilt Abschnitt 8 unverändert. Vorschlag für danach: De
 | D Regeln | `lib/rules`, Erkennung der Produktgruppe, Status je Produkt, Tests mit echten Einträgen, neue Felder in `lib/types.ts` (vorher in einem eigenen Pull Request) | 20 echte Packungen je Gruppe stimmen, jede Regel hat eine Quelle im Wortlaut |
 | E Oberfläche | Status oben auf der Ergebnisseite, Erklärung der Pflicht mit Quelle, neue Beispielprodukte, Texte der Startseite | verständlich in 10 Sekunden für jemanden ohne Vorwissen |
 | F Lücken schließen | Link zum Ergänzen bei Open Food Facts, vorbereitete Anfrage an den Hersteller zum Kopieren, Herkunfts-Sammlung (Abschnitt 18) | keine Konten, Daten der Sammlung nur auf dem Gerät |
+| G CO₂ je Handelsroute | `lib/co2`, Faktortabelle, `/methode`, README | jeder Wert mit Fundstelle, Beispielprodukte von Hand nachgerechnet |
 
-D zuerst, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
+G hängt von keinem anderen Paket ab und kann zuerst kommen. D, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
 
 **Bekannte Grenze:** Auf Packungsfotos von 31 Produkten ohne Herkunftseintrag war nur einmal das Herkunftsland einer Zutat zu sehen. Die Fotos zeigen meist nur Ausschnitte. Automatisches Auslesen von Fotos lohnt sich deshalb vorerst nicht.
 
