@@ -12,8 +12,9 @@ import {
   type Frame,
   type Journey,
 } from "@/lib/journey/journey";
+import { covers, planLayers, viewOf, type View } from "@/lib/journey/layers";
 import { paletteFor, type Palette } from "@/lib/journey/palette";
-import type { SupplyChain } from "@/lib/types";
+import type { Leg, SupplyChain, TransportMode } from "@/lib/types";
 import { useReducedMotion } from "./useMediaQuery";
 
 interface World {
@@ -44,6 +45,7 @@ async function loadWorld(): Promise<World> {
 export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const ground = useRef<HTMLDivElement>(null);
   const distance = useRef<HTMLElement>(null);
   const co2 = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -57,63 +59,125 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
 
   useEffect(() => {
     const element = canvas.current;
+    const stage = ground.current;
     const context = element?.getContext("2d");
-    if (!element || !context || !journey) return;
+    if (!element || !stage || !context || !journey) return;
+    const font = getComputedStyle(element).fontFamily;
     let world: World | undefined;
+    let painter: Painter | undefined;
+    let layers: Layer[] = [];
     let request = 0;
+    let preparing: ReturnType<typeof setTimeout> | undefined;
     let stopped = false;
-    let lastKey = "";
+    let [width, height, ratio] = [0, 0, 1];
+    let position: number | undefined; // where the camera is, follows the scroll position
+    let lastTime = 0;
+    let drawn: number | undefined;
 
-    const draw = () => {
+    const frameOf = (t: number) => (reduced ? overview(journey) : frameAt(journey, t));
+
+    const draw = (time: number) => {
       request = 0;
       const box = section.current?.getBoundingClientRect();
-      if (!box || !world || box.bottom < 0 || box.top > window.innerHeight) return;
-      const [width, height] = [element.clientWidth, element.clientHeight];
+      if (!box || !painter) return;
+      if (box.bottom < 0 || box.top > window.innerHeight) {
+        position = undefined; // off screen: no need to catch up later
+        return;
+      }
       const travel = box.height - height;
-      const t = travel > 0 ? Math.max(0, Math.min(1, -box.top / travel)) : 0;
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
-      const key = [t, width, height, ratio].join();
-      if (key === lastKey) return;
-      lastKey = key;
-      if (element.width !== Math.round(width * ratio)) element.width = Math.round(width * ratio);
-      if (element.height !== Math.round(height * ratio))
-        element.height = Math.round(height * ratio);
+      const target = travel > 0 ? Math.max(0, Math.min(1, -box.top / travel)) : 0;
+      // Glide to the scroll position. Phones report scrolling in uneven steps.
+      const elapsed = Math.min(50, time - lastTime);
+      lastTime = time;
+      const t: number =
+        position === undefined || Math.abs(target - position) < 0.0004
+          ? target
+          : position + (target - position) * (1 - Math.exp(-elapsed / 80));
+      position = t;
+      if (t !== target) schedule();
 
-      const frame = reduced ? overview(journey) : frameAt(journey, t);
-      drawMap(context, { width, height, ratio, frame, journey, palette, world });
+      if (t === drawn) return;
+      drawn = t;
+      const frame = frameOf(t);
+      painter.draw(frame, layers);
       setSceneId(frame.scene);
 
       const done = frame.toSale === 1;
       if (distance.current) {
-        const [min, max] = distanceAt(journey, frame);
-        distance.current.textContent = `${formatRange(min, max)} km`;
+        setText(distance.current, `${formatRange(...distanceAt(journey, frame))} km`);
       }
       if (co2.current && total) {
         const [min, max] = done ? [total.minG, total.maxG] : co2At(journey, chain, frame);
-        co2.current.textContent =
-          (done && total.lowerBound ? "mind. " : "") + `${formatRange(min, max)} g`;
+        setText(co2.current, (done && total.lowerBound ? "mind. " : "") + `${formatRange(min, max)} g`);
       }
     };
     const schedule = () => {
       if (!request && !stopped) request = requestAnimationFrame(draw);
     };
-    const redraw = () => {
-      lastKey = "";
-      schedule();
+
+    const discard = () => {
+      for (const { picture } of layers) {
+        picture.width = picture.height = 0; // Safari frees the memory late otherwise
+        picture.remove();
+      }
+      layers = [];
     };
 
-    loadWorld().then((loaded) => {
+    /** Draws the map pictures one after the other, so the page stays responsive. */
+    const prepare = () => {
+      clearTimeout(preparing);
+      discard();
+      if (!world) return;
+      const loaded = world;
+      const views = reduced
+        ? [viewOf(overview(journey), width, height)]
+        : planLayers((t) => frameAt(journey, t), width, height);
+      const pixels = views.reduce(
+        (sum, { scale, left, top, right, bottom }) =>
+          sum + (right - left) * (bottom - top) * scale ** 2,
+        0,
+      );
+      const sharpness = Math.min(ratio, 1.5, Math.sqrt(MAX_LAYER_PIXELS / pixels));
+      const next = () => {
+        const view = views[layers.length];
+        if (stopped || !view) return;
+        const layer = renderLayer(view, sharpness, palette, loaded);
+        stage.append(layer.picture);
+        layers.push(layer);
+        drawn = undefined;
+        schedule();
+        preparing = setTimeout(next, 16);
+      };
+      next();
+    };
+    const resize = () => {
+      const newRatio = Math.min(2, window.devicePixelRatio || 1);
+      if (element.clientWidth === width && element.clientHeight === height && newRatio === ratio) {
+        return; // Safari also reports a resize when its address bar moves
+      }
+      [width, height, ratio] = [element.clientWidth, element.clientHeight, newRatio];
+      element.width = Math.round(width * ratio);
+      element.height = Math.round(height * ratio);
+      if (!world) return;
+      painter = createPainter(context, { width, height, ratio, font, journey, palette, world });
+      prepare();
+    };
+
+    Promise.all([loadWorld(), document.fonts.ready]).then(([loaded]) => {
+      if (stopped) return;
       world = loaded;
-      redraw();
+      width = 0; // forces the first layout
+      resize();
     });
-    document.fonts.ready.then(redraw);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", redraw);
+    window.addEventListener("resize", resize);
     return () => {
       stopped = true;
+      clearTimeout(preparing);
       cancelAnimationFrame(request);
+      discard();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", redraw);
+      window.removeEventListener("resize", resize);
     };
   }, [journey, palette, chain, total, reduced]);
 
@@ -133,13 +197,23 @@ export function SupplyChainMap({ chain }: { chain: SupplyChain }) {
     <section
       ref={section}
       aria-label="Weg der Ware auf der Karte"
-      className="relative rounded-t-[clamp(2rem,6vw,5rem)] bg-deep text-white"
-      style={{ height: reduced ? "100svh" : hasWay && journey.origins.length ? "480svh" : "340svh" }}
+      className="relative bg-deep text-white"
+      style={{ height: reduced ? "100svh" : hasWay && journey.origins.length ? "400svh" : "300svh" }}
     >
+      {/* Rounded corners as two small shapes. Clipping the moving map would cost time in every frame. */}
+      <i
+        aria-hidden="true"
+        className="absolute top-0 left-0 z-1 size-[clamp(2rem,6vw,5rem)] bg-[radial-gradient(circle_at_100%_100%,transparent_calc(100%/1.4142),var(--ground)_calc(100%/1.4142+0.5px))]"
+      />
+      <i
+        aria-hidden="true"
+        className="absolute top-0 right-0 z-1 size-[clamp(2rem,6vw,5rem)] bg-[radial-gradient(circle_at_0%_100%,transparent_calc(100%/1.4142),var(--ground)_calc(100%/1.4142+0.5px))]"
+      />
       <div
-        className="sticky top-0 overflow-hidden rounded-[inherit]"
+        className="sticky top-0 overflow-hidden"
         style={{ height: reduced ? "100%" : "100lvh" }}
       >
+        <div ref={ground} aria-hidden="true" className="absolute inset-0" />
         <canvas
           ref={canvas}
           role="img"
@@ -205,47 +279,50 @@ function co2At(journey: Journey, chain: SupplyChain, { toHub, toSale }: Frame): 
   return values.length ? [Math.min(...values), Math.max(...values)] : [last * kg, last * kg];
 }
 
-interface Scene {
-  width: number;
-  height: number;
-  ratio: number;
-  frame: Frame;
-  journey: Journey;
-  palette: Palette;
-  world: World;
+/** Upper limit for all map pictures together, about 80 MB. Safari on phones allows little more. */
+const MAX_LAYER_PIXELS = 20_000_000;
+
+interface Layer {
+  view: View;
+  picture: HTMLCanvasElement;
 }
+
+const setText = (element: HTMLElement, text: string) => {
+  if (element.textContent !== text) element.textContent = text;
+};
 
 const share = (value: number, from: number, to: number) =>
   Math.max(0, Math.min(1, (value - from) / (to - from)));
 
-function drawMap(context: CanvasRenderingContext2D, scene: Scene) {
-  const { width, height, ratio, frame, journey, palette, world } = scene;
-  const wide = width > 800;
-  const scale = Math.min(width, height) / frame.span;
-  const centerX = width * (wide ? 0.68 : 0.5);
-  const centerY = height * (wide ? 0.54 : 0.42);
-  const toScreen = ([x, y]: Point): Point => [
-    (x - frame.center[0]) * scale + centerX,
-    (y - frame.center[1]) * scale + centerY,
-  ];
+function renderLayer(view: View, sharpness: number, palette: Palette, world: World): Layer {
+  const picture = document.createElement("canvas");
+  const scale = view.scale * sharpness;
+  picture.width = Math.ceil((view.right - view.left) * scale);
+  picture.height = Math.ceil((view.bottom - view.top) * scale);
+  const css = picture.style;
+  css.cssText = "position:absolute;top:0;left:0;max-width:none;transform-origin:0 0;visibility:hidden";
+  css.width = `${(view.right - view.left) * view.scale}px`;
+  css.height = `${(view.bottom - view.top) * view.scale}px`;
+  css.willChange = "transform";
+  const context = picture.getContext("2d", { alpha: false });
+  if (context) drawLand(context, view, scale, palette, world);
+  return { view, picture };
+}
 
+function drawLand(
+  context: CanvasRenderingContext2D,
+  { left, top, right, scale }: View,
+  pixels: number, // canvas pixels per map unit
+  palette: Palette,
+  world: World,
+) {
   context.setTransform(1, 0, 0, 1, 0, 0);
   context.fillStyle = palette.deep;
-  context.fillRect(0, 0, width * ratio, height * ratio);
-
+  context.fillRect(0, 0, context.canvas.width, context.canvas.height);
   // The world repeats to the left and right, so a route across the date line has land under it.
-  const left = frame.center[0] - centerX / scale;
-  const right = left + width / scale;
   for (let copy = Math.floor(left / WORLD_WIDTH); copy <= Math.floor(right / WORLD_WIDTH); copy++) {
     const offsetX = copy * WORLD_WIDTH;
-    context.setTransform(
-      scale * ratio,
-      0,
-      0,
-      scale * ratio,
-      (centerX - (frame.center[0] - offsetX) * scale) * ratio,
-      (centerY - frame.center[1] * scale) * ratio,
-    );
+    context.setTransform(pixels, 0, 0, pixels, (offsetX - left) * pixels, -top * pixels);
     context.fillStyle = palette.land;
     context.fill(world.land);
     const [[boxLeft, boxTop], [boxRight, boxBottom]] = world.detailBox;
@@ -263,31 +340,115 @@ function drawMap(context: CanvasRenderingContext2D, scene: Scene) {
       context.globalAlpha = 1;
     }
   }
+}
 
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  context.lineCap = "round";
-  context.lineJoin = "round";
-  drawRoutes(context, scene, toScreen);
-  drawStops(context, scene, toScreen, scale);
+interface Setup {
+  width: number;
+  height: number;
+  ratio: number;
+  font: string;
+  journey: Journey;
+  palette: Palette;
+  world: World;
+}
 
-  // One vehicle at the tip of the line. Several origins move at once, there it would hide the way.
+type Vehicle = TransportMode | "container";
+
+interface Scene extends Setup {
+  frame: Frame;
+  drawLabel: (text: string, x: number, y: number) => void;
+}
+
+interface Painter {
+  draw: (frame: Frame, layers: Layer[]) => void;
+}
+
+/** Everything that does not change from frame to frame is worked out once in here. */
+function createPainter(context: CanvasRenderingContext2D, setup: Setup): Painter {
+  const { width, height, ratio, journey, palette, world } = setup;
   const single = journey.origins.length === 1 ? journey.origins[0] : undefined;
-  const size = wide ? 1.7 : 1.35;
-  if (frame.scene === "to-hub" && single?.route && single.leg) {
-    const mode =
-      single.leg.mode === "ship" && !isMostlySea(context, single.route, world)
-        ? "container"
-        : single.leg.mode;
-    drawVehicle(context, mode, single.route, toScreen(along(single.route, frame.toHub)), size, palette);
-  }
-  if (frame.scene === "to-sale" && journey.saleRoute && journey.saleLeg) {
-    const mode =
-      journey.saleLeg.mode === "ship" && !isMostlySea(context, journey.saleRoute, world)
-        ? "container"
-        : journey.saleLeg.mode;
-    const tip = toScreen(along(journey.saleRoute, frame.toSale));
-    drawVehicle(context, mode, journey.saleRoute, tip, size, palette);
-  }
+  const vehicleFor = (leg?: Leg, route?: Point[]): Vehicle | undefined =>
+    leg && route && leg.mode === "ship" && !isMostlySea(context, route, world)
+      ? "container"
+      : leg?.mode;
+  const toHubVehicle = vehicleFor(single?.leg, single?.route);
+  const toSaleVehicle = vehicleFor(journey.saleLeg, journey.saleRoute);
+  const drawLabel = createLabels(context, setup);
+  const size = width > 800 ? 1.7 : 1.35;
+
+  const draw = (frame: Frame, layers: Layer[]) => {
+    const view = viewOf(frame, width, height);
+    const { scale, left, top } = view;
+    // The sharpest picture that covers the view. Until it is ready, any that is.
+    const layer =
+      layers
+        .filter((candidate) => covers(candidate.view, view))
+        .sort((a, b) => fitness(a.view, view) - fitness(b.view, view))[0] ?? layers[0];
+    for (const { picture } of layers) {
+      const visibility = picture === layer?.picture ? "visible" : "hidden";
+      if (picture.style.visibility !== visibility) picture.style.visibility = visibility;
+    }
+    if (layer) {
+      // Only moves and scales the finished picture, which the graphics chip does by itself.
+      const { view: area, picture } = layer;
+      const [x, y] = [(area.left - left) * scale, (area.top - top) * scale];
+      picture.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale / area.scale})`;
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    const toScreen = ([x, y]: Point): Point => [(x - left) * scale, (y - top) * scale];
+    const scene: Scene = { ...setup, frame, drawLabel };
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    drawRoutes(context, scene, toScreen);
+    drawStops(context, scene, toScreen, scale);
+
+    // One vehicle at the tip of the line. Several origins move at once, there it would hide the way.
+    if (frame.scene === "to-hub" && single?.route && toHubVehicle) {
+      const tip = toScreen(along(single.route, frame.toHub));
+      drawVehicle(context, toHubVehicle, single.route, tip, size, palette);
+    }
+    if (frame.scene === "to-sale" && journey.saleRoute && toSaleVehicle) {
+      const tip = toScreen(along(journey.saleRoute, frame.toSale));
+      drawVehicle(context, toSaleVehicle, journey.saleRoute, tip, size, palette);
+    }
+  };
+  return { draw };
+}
+
+/** Prefers a picture that is at least as sharp as the view and not much larger. */
+const fitness = (layer: View, view: View) => {
+  const zoom = layer.scale / view.scale;
+  return zoom >= 0.99 ? zoom : 100 / zoom;
+};
+
+/** Outlined text is slow to draw, so every label becomes a small picture on first use. */
+function createLabels(target: CanvasRenderingContext2D, { font, ratio, palette }: Setup) {
+  const pictures = new Map<string, HTMLCanvasElement>();
+  const height = 32;
+  return (text: string, x: number, y: number) => {
+    let picture = pictures.get(text);
+    if (!picture) {
+      target.font = `600 18px ${font}`;
+      picture = document.createElement("canvas");
+      picture.width = Math.ceil((target.measureText(text).width + 12) * ratio);
+      picture.height = height * ratio;
+      const context = picture.getContext("2d");
+      if (!context) return;
+      context.scale(ratio, ratio);
+      context.font = `600 18px ${font}`;
+      context.lineJoin = "round";
+      context.lineWidth = 6;
+      context.strokeStyle = palette.deep;
+      context.strokeText(text, 6, 22);
+      context.fillStyle = "#fff";
+      context.fillText(text, 6, 22);
+      pictures.set(text, picture);
+    }
+    const width = picture.width / ratio;
+    target.drawImage(picture, x - width / 2, y - 22, width, height);
+  };
 }
 
 function drawRoutes(
@@ -323,14 +484,12 @@ function drawRoutes(
 
 function drawStops(
   context: CanvasRenderingContext2D,
-  { journey, frame, palette, width }: Scene,
+  { journey, frame, palette, width, font, drawLabel }: Scene,
   toScreen: (point: Point) => Point,
   scale: number,
 ) {
   const { origins, hub, sale } = journey;
-  const font = getComputedStyle(context.canvas).fontFamily;
   context.font = `600 18px ${font}`;
-  context.textAlign = "center";
   const taken: { x: number; y: number; half: number }[] = [];
   const dots = [...origins, ...(hub ? [hub] : []), sale].map(({ point }) => toScreen(point));
 
@@ -364,11 +523,7 @@ function drawStops(
     const labelX = half * 2 < width - 16 ? Math.max(half + 8, Math.min(width - half - 8, x)) : x;
     if (Math.abs(labelX - x) > half + 20) return; // the point is off screen
     taken.push({ x: labelX, y: labelY, half });
-    context.lineWidth = 6;
-    context.strokeStyle = palette.deep;
-    context.strokeText(label, labelX, labelY);
-    context.fillStyle = "#fff";
-    context.fillText(label, labelX, labelY);
+    drawLabel(label, labelX, labelY);
   };
 
   // The gap is visible: a dashed circle where a station is missing.
@@ -417,7 +572,7 @@ function isMostlySea(context: CanvasRenderingContext2D, route: Point[], world: W
 
 function drawVehicle(
   context: CanvasRenderingContext2D,
-  mode: "truck" | "ship" | "rail" | "air" | "container",
+  mode: Vehicle,
   route: Point[],
   [x, y]: Point,
   size: number,

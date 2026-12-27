@@ -315,6 +315,7 @@ Vorlage ist der bewegte Entwurf, den Adrian am 27.12.2026 gewählt hat (Vorbild:
 - **Score:** Stapel aus Containern. Die Breite ist die Punktzahl, Lücken bleiben als gestrichelte leere Plätze sichtbar.
 - **Fahrzeug:** Lkw oder Schiff. Führt die Luftlinie eines Schiffsabschnitts überwiegend über Land, zeigt die Karte nur einen Container.
 - **Mehrere Herkunftsländer:** Alle Linien laufen gleichzeitig zum Werk, die Zähler zeigen eine Spanne.
+- **Tempo auf dem Handy:** Die Kamerafahrt ist vorher bekannt. Deshalb zeichnet die App die Umrisse einmal in wenige Bilder (`lib/journey/layers.ts`). Beim Scrollen werden diese Bilder nur verschoben und skaliert, neu gezeichnet werden nur Linien, Punkte und Fahrzeug.
 - **Weniger Bewegung:** Ist sie im Gerät abgeschaltet, zeigt die Karte den ganzen Weg als stehendes Bild, das Textband steht still.
 
 ## 11. Sicherheit, Datenschutz und Kosten

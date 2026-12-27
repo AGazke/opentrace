@@ -12,6 +12,7 @@ interface Place {
 }
 
 const SPEED = 55; // px per second
+const LETTER_HEIGHT = 28;
 const STEP = 2; // px between two stored places on a path
 
 /** Places at equal distances along a chain of cubic curves, so letters move at constant speed. */
@@ -65,27 +66,51 @@ export function Belt({ ean, raw, chain }: { ean: string; raw: string[]; chain: s
     let last = 0;
     let offset = 0;
 
-    const prepare = (words: string[], font: string) => {
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    /** Each letter once as a picture. Phones draw a rotated picture much faster than rotated text. */
+    const prepare = (words: string[], font: string, color: string) => {
+      const pictures = new Map<string, HTMLCanvasElement>();
+      const pictureOf = (letter: string, width: number) => {
+        const known = pictures.get(letter);
+        if (known) return known;
+        const picture = document.createElement("canvas");
+        picture.width = Math.ceil((width + 4) * ratio);
+        picture.height = LETTER_HEIGHT * ratio;
+        const brush = picture.getContext("2d");
+        if (brush) {
+          brush.scale(ratio, ratio);
+          brush.font = font;
+          brush.fillStyle = color;
+          brush.textBaseline = "middle";
+          brush.fillText(letter, 2, LETTER_HEIGHT / 2);
+        }
+        pictures.set(letter, picture);
+        return picture;
+      };
       context.font = font;
       let position = 0;
       const letters = [...words.map((word) => `${word}      `).join("")].map((letter) => {
         const size = context.measureText(letter).width;
-        const entry = { letter, middle: position + size / 2 };
+        const entry = {
+          picture: letter === " " ? undefined : pictureOf(letter, size),
+          middle: position + size / 2,
+        };
         position += size;
         return entry;
       });
-      return { font, letters, length: position };
+      return { letters, length: position };
     };
-    let rawText = prepare(raw, `500 17px ${styles.fontFamily}`);
-    let chainText = prepare(chain, `600 19px ${styles.fontFamily}`);
+    const prepareAll = () => ({
+      raw: prepare(raw, `500 17px ${styles.fontFamily}`, "rgba(28,18,16,.68)"),
+      chain: prepare(chain, `600 19px ${styles.fontFamily}`, "#fff"),
+    });
+    let texts = prepareAll();
 
     const layout = () => {
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
       [width, height] = [element.clientWidth, element.clientHeight];
       element.width = Math.round(width * ratio);
       element.height = Math.round(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const place = (values: Point[]) => values.map(([x, y]): Point => [x * width, y * height]);
+            const place = (values: Point[]) => values.map(([x, y]): Point => [x * width, y * height]);
       const narrow = width < 700;
       into = trace(
         place(
@@ -107,33 +132,30 @@ export function Belt({ ean, raw, chain }: { ean: string; raw: string[]; chain: s
       }
     };
 
-    const write = (places: Place[], text: typeof rawText, color: string) => {
+    const write = (places: Place[], text: typeof texts.raw) => {
       const length = places.length * STEP;
-      context.font = text.font;
-      context.fillStyle = color;
-      context.textAlign = "center";
-      context.textBaseline = "middle";
       const start = (offset % text.length) - text.length;
       for (let begin = start; begin < length; begin += text.length) {
-        for (const { letter, middle } of text.letters) {
-          const place = letter === " " ? undefined : places[Math.round((begin + middle) / STEP)];
+        for (const { picture, middle } of text.letters) {
+          const place = picture && places[Math.round((begin + middle) / STEP)];
           if (!place) continue;
-          context.save();
-          context.translate(place.x, place.y);
-          context.rotate(place.angle);
-          context.fillText(letter, 0, 0);
-          context.restore();
+          const [cos, sin] = [Math.cos(place.angle) * ratio, Math.sin(place.angle) * ratio];
+          context.setTransform(cos, sin, -sin, cos, place.x * ratio, place.y * ratio);
+          const letterWidth = picture.width / ratio;
+          context.drawImage(picture, -letterWidth / 2, -LETTER_HEIGHT / 2, letterWidth, LETTER_HEIGHT);
         }
       }
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
 
     const draw = () => {
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, width, height);
-      write(into, rawText, "rgba(28,18,16,.68)");
+      write(into, texts.raw);
       context.strokeStyle = deep;
       context.lineWidth = 46;
       context.stroke(ribbon);
-      write(out, chainText, "#fff");
+      write(out, texts.chain);
     };
     const tick = (time: number) => {
       // After a pause the text continues where it was.
@@ -150,8 +172,7 @@ export function Belt({ ean, raw, chain }: { ean: string; raw: string[]; chain: s
     resize();
     if (!reduced) request = requestAnimationFrame(tick);
     document.fonts.ready.then(() => {
-      rawText = prepare(raw, rawText.font);
-      chainText = prepare(chain, chainText.font);
+      texts = prepareAll();
       draw();
     });
     const observer = new IntersectionObserver(([entry]) => {

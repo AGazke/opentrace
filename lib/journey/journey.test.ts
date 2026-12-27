@@ -6,6 +6,7 @@ import { fixtureProduct, syntheticProduct } from "@/lib/off/__fixtures__";
 import type { OffProduct } from "@/lib/off/product";
 import { greatCircle, project, WORLD_WIDTH } from "./geometry";
 import { buildJourney, buildScenes, distanceAt, frameAt, overview } from "./journey";
+import { covers, planLayers, viewOf } from "./layers";
 import { PALETTES, paletteFor } from "./palette";
 
 const journeyOf = (product: OffProduct, sale = DEFAULT_SALE) =>
@@ -82,6 +83,20 @@ describe("journey", () => {
       expect(scenes.find((scene) => scene.id === id)?.text).toContain("Beispieldaten");
     }
     expect(overview(journey).span).toBeGreaterThan(1000);
+  });
+});
+
+describe("planLayers", () => {
+  it.each(Object.entries(CASES))("covers every view with a few pictures: %s", (_, product) => {
+    const journey = journeyOf(product);
+    for (const [width, height] of [[393, 852], [1280, 800]]) {
+      const layers = planLayers((t) => frameAt(journey, t), width, height);
+      expect(layers.length).toBeLessThanOrEqual(20);
+      for (let t = 0; t <= 1; t += 0.0013) {
+        const view = viewOf(frameAt(journey, t), width, height);
+        expect(layers.some((layer) => covers(layer, view))).toBe(true);
+      }
+    }
   });
 });
 
