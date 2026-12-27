@@ -36,13 +36,13 @@ Befunde aus den Testabrufen:
 2. **Scan:** Bei EAN-8 oder EAN-13 Weiterleitung auf `/p/[ean]`. Bei einem QR-Code mit GS1 Digital Link wird der Pfad ausgewertet: eigene Demo-GTIN führt auf `/01/[gtin]/21/[serial]`, andere GTINs werden als EAN behandelt.
 3. **Ergebnisseite `/p/[ean]`:**
    - Produktkopf: Name, Marke, Menge, Link zur Produktseite bei Open Food Facts
-   - Karte mit Stationen und Verbindungslinien
-   - Liste der Abschnitte: von, nach, Distanz, Transportmittel (mit Hinweis "Annahme"), CO₂-Schätzung
-   - CO₂-Gesamtwert als Spanne (Abschnitt 7)
+   - ganz oben die beiden Ergebnisse: Transparenz-Score und CO₂-Gesamtwert als Spanne (Abschnitt 7)
+   - bewegte Karte mit Stationen und Verbindungslinien (Abschnitt 10, Gestaltung)
+   - Liste der Stationen und Abschnitte: von, nach, Distanz, Transportmittel (mit Hinweis "Annahme"), CO₂-Schätzung
    - Angaben, die nicht ausgewertet werden konnten, im Originaltext
    - Transparenz-Score mit erfüllten Feldern und einzeln aufgeführten Lücken
    - Quellen- und Lizenzblock
-4. **Standort:** Beim ersten Ergebnis fragt die App nach dem Standort. Ohne Freigabe gilt der Standardort (Abschnitt 6) mit sichtbarem Hinweis.
+4. **Standort:** Auf der Ergebnisseite kann man den eigenen Standort per Knopf verwenden. Die Abfrage des Browsers erscheint erst nach dem Klick. Ohne Freigabe gilt der Standardort (Abschnitt 6) mit sichtbarem Hinweis.
 5. **Methodenseite `/methode`:** Kettenbildung, CO₂-Methode mit Faktortabelle, Score-Berechnung, Grenzen, Quellen.
 
 ## 4. Architektur und Datenfluss
@@ -65,12 +65,13 @@ lib/chain (reines TypeScript, läuft im Browser)
   ├─ lib/co2     Distanz × GLEC-Faktor, Gesamtwert als Spanne
   └─ lib/score   gewichtete Checkliste
   ▼
-SupplyChain ──► Karte (MapLibre + OpenFreeMap), Abschnitte, Score
+SupplyChain ──► eigene Karte (Canvas, Natural Earth), Abschnitte, Score
 ```
 
 - **Warum der Proxy?** Der Server setzt den User-Agent, und das CDN beantwortet wiederholte Abfragen. Das schont das Rate-Limit von Open Food Facts.
 - **Warum das CDN und nicht der Next.js Data Cache?** Der eingebaute Speicher bleibt auf Vercel zwischen Anfragen meist nicht erhalten. Erfolgreiche Antworten tragen deshalb `Cache-Control: public, max-age=0, s-maxage=86400`. Fehler werden nicht gespeichert.
 - **Warum läuft die Kette im Browser?** OpenTrace muss den Nutzerstandort dafür nicht an den eigenen Server senden. Die Logik ist rein funktional und dadurch leicht zu testen.
+- **Warum eine eigene Karte statt MapLibre mit OpenFreeMap?** Geändert mit Paket B. Die meisten Orte sind nur als Land bekannt, eine Straßenkarte würde eine Genauigkeit vortäuschen, die es nicht gibt. Die eigene Karte (Umrisse als Datei im Projekt, gezeichnet auf ein Canvas) braucht kein Zusatzpaket, folgt dem Scrollen und schickt keinen Kartenausschnitt an Dritte. Nachteil: Man kann nicht frei zoomen oder verschieben, und Straßen fehlen.
 - **Warum keine Ortssuche im MVP?** Nominatim erlaubt höchstens 1 Anfrage pro Sekunde. Über mehrere Vercel-Instanzen lässt sich das nicht garantieren. Unbekannte Orte erscheinen deshalb nur auf Länderebene.
 - **User-Agent (Open Food Facts):** `OpenTrace/0.1 (https://github.com/AGazke/opentrace)`, festgelegt am 19.11.2026. Konstante in `lib/config.ts`, keine private Adresse.
 - **Kein Datenbank-Server, keine Nutzerdaten, keine API-Schlüssel.**
@@ -92,7 +93,7 @@ SupplyChain ──► Karte (MapLibre + OpenFreeMap), Abschnitte, Score
 | Framework | Next.js (App Router, TypeScript), Tailwind CSS | Seiten und API-Routen in einem Projekt, einfaches Hosting auf Vercel |
 | PWA | `app/manifest.ts` mit Icons | installierbar; Offline-Modus im Backlog |
 | Scanner | Paket `barcode-detector` (Polyfill auf ZXing-WASM) | iOS Safari hat die native BarcodeDetector-API nicht; gleiche API überall |
-| Karte | MapLibre GL JS 6, Kacheln von OpenFreeMap | kein Schlüssel, kostenlos, offen; keine Verfügbarkeitsgarantie |
+| Karte | eigenes Canvas, Umrisse aus Natural Earth (`lib/journey/world.json`, erzeugt mit `scripts/generate-map.mjs`) | kein fremder Dienst, kein Zusatzpaket, passt zur bewegten Darstellung |
 | Ortsbestimmung | statische Tabellen für Länder und die Orte der Beispielprodukte | keine fremde Schnittstelle, kein Rate-Limit, ohne Netz testbar |
 | Tests | Vitest für `lib/*` | reine Funktionen, schnell |
 | Hosting | Vercel, Hobby-Plan | kostenlos, Vorschau pro Branch |
@@ -299,17 +300,30 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es n
 | Beispieldaten | fiktive Demo-Daten (Batteriepass) |
 | KI-Einordnung | von einem KI-Modell eingeordnet (erst Phase 2) |
 
-Quellen- und Lizenzblock auf jeder Ergebnisseite: Open Food Facts (ODbL, Link zum Produkt), Kartendaten OpenStreetMap-Mitwirkende, Kacheln OpenFreeMap, Faktoren GLEC Framework v3.3, Battery-Pass-Datenmodell 3.0.0 (BatteryPass-Ready Consortium, CC BY 4.0).
+Quellen- und Lizenzblock auf jeder Ergebnisseite: Open Food Facts (ODbL, Link zum Produkt), Karte und Ländermittelpunkte Natural Earth (gemeinfrei), Orte GeoNames (CC BY 4.0), Faktoren GLEC Framework v3.3, Battery-Pass-Datenmodell 3.0.0 (BatteryPass-Ready Consortium, CC BY 4.0).
 
 Texte: sachlich, keine Gedankenstriche, keine Werbefloskeln.
+
+### Gestaltung
+
+Vorlage ist der bewegte Entwurf, den Adrian am 27.12.2026 gewählt hat (Vorbild: wisprflow.ai).
+
+- **Idee:** Man fährt den Weg der Ware mit. Beim Scrollen bleibt die Karte stehen, die Kamera folgt der Linie, Kilometer und CO₂ zählen mit.
+- **Reihenfolge:** Zuerst das Ergebnis (Score und CO₂), dann die Reise, dann alle Details als Text. Alles, was die Karte zeigt, steht auch in der Liste darunter.
+- **Farbe:** Große Flächen in vier Tönen (Grund, Dunkel, Land, Akzent). Die Farbe steht für den Kontinent der ersten bekannten Station. Grau heißt: keine Angabe zu Herkunft und Produktion. Tabelle in `lib/journey/palette.ts`.
+- **Schrift:** Familjen Grotesk, sehr große Überschriften, beim Bauen eingebunden (kein Abruf bei Google).
+- **Score:** Stapel aus Containern. Die Breite ist die Punktzahl, Lücken bleiben als gestrichelte leere Plätze sichtbar.
+- **Fahrzeug:** Lkw oder Schiff. Führt die Luftlinie eines Schiffsabschnitts überwiegend über Land, zeigt die Karte nur einen Container.
+- **Mehrere Herkunftsländer:** Alle Linien laufen gleichzeitig zum Werk, die Zähler zeigen eine Spanne.
+- **Weniger Bewegung:** Ist sie im Gerät abgeschaltet, zeigt die Karte den ganzen Weg als stehendes Bild, das Textband steht still.
 
 ## 11. Sicherheit, Datenschutz und Kosten
 
 - Keine API-Schlüssel im MVP. Alle genutzten Dienste sind ohne Schlüssel und kostenlos.
-- Der Standort wird im Browser gerundet und verarbeitet. OpenTrace speichert ihn nicht und sendet ihn nicht an den eigenen Server. Der Kartendienst OpenFreeMap erfährt aber den ungefähren Ausschnitt, wenn die Karte den Verkaufsort zeigt. Die App sagt das bei der Standortabfrage.
+- Der Standort wird im Browser gerundet und verarbeitet. OpenTrace speichert ihn nicht und sendet ihn an niemanden. Auch die Karte braucht keinen fremden Dienst. Die App sagt das neben dem Knopf für den Standort.
 - Keine Cookies, keine Analyse-Tools, keine Nutzerkonten.
 - Schutz der fremden Dienste: CDN-Cache vor der Proxy-Route, Eingaben validieren (EAN nur Ziffern, 8 bis 14 Stellen).
-- Sicherheits-Header über `next.config` (Content-Security-Policy auf eigene Domain, OpenFreeMap und Open Food Facts beschränkt). Die WASM-Datei des Scanners liegt in `public/`, weil `barcode-detector` sie sonst von jsDelivr lädt. Die Regel muss WASM und den Worker der Karte ausdrücklich zulassen.
+- Sicherheits-Header über `next.config`. Die Content-Security-Policy erlaubt nur die eigene Domain und WASM für den Scanner. Skripte im HTML bleiben erlaubt (`'unsafe-inline'`), weil statische Seiten keinen Einmal-Code für die Skripte von Next.js tragen können. Die WASM-Datei des Scanners liegt in `public/`, weil `barcode-detector` sie sonst von jsDelivr lädt. Ein Test prüft, dass sie zur installierten Version passt.
 
 ## 12. Arbeitspakete für Threads
 

@@ -10,20 +10,20 @@ Alle Seiten und Bausteine, die eine `SupplyChain` (siehe `lib/types.ts`) darstel
 
 - Startseite `/` nach SPEC Abschnitt 3: Kamera-Scan, EAN-Eingabe, vier Beispielkacheln aus `EXAMPLE_PRODUCTS` in `lib/config.ts`, Button "Beispiel-Batteriepass ansehen" auf `/01/09506000134352/21/DEMO0001`.
 - Scanner mit `barcode-detector`: EAN-8 und EAN-13 leiten auf `/p/[ean]`. QR-Codes: URL an `parseDigitalLink` aus Paket C übergeben.
-- Ergebnisseite `/p/[ean]`: Produktkopf, Karte, Abschnittsliste, Score-Baustein, Quellen- und Lizenzblock (SPEC Abschnitt 3 und 10). Standortabfrage nach SPEC Abschnitt 3.4, Standort auf 0,1° runden, nicht speichern, nicht an den eigenen Server senden. Bei der Abfrage nennen, dass der Kartendienst den ungefähren Ausschnitt erfährt (SPEC Abschnitt 11).
+- Ergebnisseite `/p/[ean]`: Produktkopf, Karte, Abschnittsliste, Score-Baustein, Quellen- und Lizenzblock (SPEC Abschnitt 3 und 10). Standortabfrage nach SPEC Abschnitt 3.4, Standort auf 0,1° runden, nicht speichern, nicht an den eigenen Server senden. Bei der Abfrage nennen, dass der Standort im Browser bleibt (SPEC Abschnitt 11).
 - Wiederverwendbare Bausteine in `components/`: `SupplyChainMap`, `LegList`, `Co2Total`, `ScoreCard`, `ProvenanceBadge`, `SourcesBlock`. Sie bekommen nur eine `SupplyChain` als Eingabe, damit sie auch auf der Batteriepass-Seite funktionieren. B setzt sie dort an den Stellen `// TODO(merge B)` ein.
 - Methodenseite `/methode` nach SPEC Abschnitt 3.5. Faktortabelle aus `lib/co2/factors.ts`.
-- `app/manifest.ts` mit Icons, Sicherheits-Header in `next.config.ts` (SPEC Abschnitt 11). CSP so, dass OpenFreeMap, die eigene API-Route, die OFF-Produktbilder, WASM und der Worker der Karte funktionieren.
+- `app/manifest.ts` mit Icons, Sicherheits-Header in `next.config.ts` (SPEC Abschnitt 11). CSP so, dass die eigene API-Route und WASM funktionieren.
 
 ## Dateien
 
-`app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `app/p/**`, `app/methode/**`, `app/manifest.ts`, `app/icon*`, `components/**`, `app/01/**` (nur Bausteine einsetzen), `public/icons/**`, `public/*.wasm`, `next.config.ts`.
+`app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `app/p/**`, `app/methode/**`, `app/manifest.ts`, `app/icon*`, `components/**`, `lib/journey/**`, `lib/scan/**`, `lib/barcode/**`, `app/01/**` (nur Bausteine einsetzen), `public/icons/**`, `public/*.wasm`, `next.config.ts`.
 
 ## Vorgaben
 
-- **Abhängigkeiten:** `maplibre-gl`, `barcode-detector`. Nichts weiter ohne Rückfrage.
+- **Abhängigkeiten:** `barcode-detector`. Nichts weiter ohne Rückfrage.
 - **Scanner:** `barcode-detector` lädt seine WASM-Datei standardmäßig von jsDelivr. Die Datei stattdessen in `public/` ablegen und von dort laden, passend zur installierten Paketversion.
-- **Karte:** MapLibre 6 (nur noch als ES-Modul) mit OpenFreeMap-Style (`https://tiles.openfreemap.org/styles/liberty`), OSM-Attribution sichtbar. Stationen ohne `coords` erscheinen nur in der Liste, mit Hinweis "Ort unbekannt". Bei `precision: "country"` und `"region"` steht dabei, dass der Punkt nur den Mittelpunkt zeigt.
+- **Karte:** eigenes Canvas mit Natural Earth statt MapLibre, Begründung in SPEC Abschnitt 4. Stationen ohne `coords` erscheinen nur in der Liste, mit Hinweis "Ort unbekannt". Bei `precision: "country"` und `"region"` steht dabei, dass der Punkt nur den Mittelpunkt zeigt.
 - **CO₂-Gesamtwert:** Spanne, Einzelwert und "Untergrenze" nach SPEC Abschnitt 7 darstellen. Fehlt `co2eTotal`, den Grund nennen, keine Null zeigen.
 - **Nicht ausgewertet:** Einträge aus `unparsed` im Originaltext zeigen, bei der passenden Lücke nach SPEC Abschnitt 8.
 - **Badges:** genau die fünf aus SPEC Abschnitt 10. Jede CO₂-Zahl mit "Schätzung" und Link auf `/methode`, auf zwei signifikante Stellen gerundet.
