@@ -12,11 +12,11 @@ export interface EmissionFactor {
 export type AssumedMode = Extract<TransportMode, "truck" | "ship">;
 
 /**
- * Values from SPEC.md section 7, not yet confirmed in the PDF by Adrian (M3).
+ * Values from SPEC.md section 7. Both table values were checked against pages 102
+ * and 113 of the GLEC v3.3 PDF on 2026-12-27. The 10 t per container (p. 182) was not.
  * Both already contain the GLEC distance allowance, so no detour factor is added.
  */
 export const EMISSION_FACTORS: Record<AssumedMode, EmissionFactor> = {
-  // TODO(M3): verify against GLEC v3.3 PDF, table 8, p. 102
   truck: {
     gPerTkm: 101,
     description: "Articulated truck 34-40 t, mixed load, diesel, incl. 5 % distance allowance",
@@ -24,7 +24,8 @@ export const EMISSION_FACTORS: Record<AssumedMode, EmissionFactor> = {
     version: "3.3",
     reference: "table 8, p. 102",
   },
-  // TODO(M3): verify against GLEC v3.3 PDF, table 18, p. 113 and conversion p. 182
+  // Industry average. GLEC means it for unknown trade lanes, table 18 also has values per lane.
+  // TODO(M3): verify the conversion with 10 t per container, p. 182
   ship: {
     gPerTkm: 7.3, // 73.4 g CO2e/TEU-km at 10 t per container, rounded as in SPEC.md
     description: "Container ship, dry, average, incl. 15 % distance allowance, 10 t per TEU",

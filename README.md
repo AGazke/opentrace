@@ -73,7 +73,7 @@ g CO₂e = great-circle distance [km] × factor [g CO₂e per tonne-km] × weigh
 | Truck, 34 to 40 t, diesel | 101 g CO₂e/tkm | both stations are on the same continent |
 | Container ship | 7.3 g CO₂e/tkm (at 10 t per container) | the stations are on different continents |
 
-The factors come from the [GLEC Framework v3.3](https://smartfreightcentre.org/page/glec) of the Smart Freight Centre. **Status: the two values still have to be confirmed against the published PDF.**
+The factors come from the [GLEC Framework v3.3](https://smartfreightcentre.org/page/glec) of the Smart Freight Centre. Both table values were checked against the published PDF on 27 December 2026 (table 8, p. 102 and table 18, p. 113: 73.4 g CO₂e per container-km). The conversion with 10 t per container (p. 182) still has to be checked.
 
 With several countries of origin, the shares are unknown. OpenTrace then shows a range from the lowest to the highest route instead of a sum. If the weight, an origin or the production site is missing, there is no total, and the app says why.
 
@@ -88,6 +88,7 @@ The score measures disclosure in the database, not the quality of the supply cha
 - Transport only: no production, cooling, storage or packaging.
 - Open Food Facts is maintained by volunteers. A gap can also mean that nobody has entered the information yet.
 - Sea routes are longer than the great circle, so values with a ship are marked as a lower bound.
+- The ship factor is the industry average. GLEC also lists values per trade lane, which are higher for Europe to South America and Europe to Africa. OpenTrace does not use them yet, so these routes are underestimated.
 - The transport mode is always an assumption for groceries, because the data does not name it.
 - Countries are reduced to their centre. Trips to and from the port are not modelled.
 - Without a shared location, the point of sale is assumed to be the centre of Germany.
