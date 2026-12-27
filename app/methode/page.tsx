@@ -6,7 +6,14 @@ import { ProvenanceBadge } from "@/components/ProvenanceBadge";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ExternalLink } from "@/components/SourcesBlock";
 import { DEMO_LINK } from "@/lib/batterypass/demo";
-import { EMISSION_FACTORS, type AssumedMode } from "@/lib/co2/factors";
+import {
+  GLEC_VERSION,
+  SHIP_G_PER_TEU_KM,
+  shipGPerTkm,
+  TONNES_PER_TEU,
+  TRUCK_G_PER_TKM,
+} from "@/lib/co2/factors";
+import type { TradeLane } from "@/lib/co2/lanes";
 import { PALETTES, paletteStyle } from "@/lib/journey/palette";
 import { SCORE_CRITERIA } from "@/lib/score";
 import qrCode from "@/public/batterypass-demo-qr.png";
@@ -16,19 +23,21 @@ export const metadata: Metadata = {
   description: "Wie OpenTrace Stationen findet, CO₂ schätzt und den Transparenz-Score berechnet.",
 };
 
-const FACTOR_TEXT: Record<AssumedMode, { name: string; detail: string; reference: string }> = {
-  truck: {
-    name: "Lkw",
-    detail: "Sattelzug 34 bis 40 t, gemischte Ladung, Diesel. Enthält 5 % Zuschlag auf die Strecke.",
-    reference: "Tabelle 8, S. 102",
-  },
-  ship: {
-    name: "Containerschiff",
-    detail:
-      "Trockencontainer, Durchschnitt, 10 t je Container. Enthält 15 % Zuschlag auf die Strecke.",
-    reference: "Tabelle 18, S. 113, Umrechnung S. 182",
-  },
+const LANE_NAMES: Record<TradeLane, string> = {
+  "europe-south-america": "Europa und Süd- oder Mittelamerika",
+  "europe-africa": "Europa und Afrika",
+  "europe-middle-east-india": "Europa und Nahost oder Indien",
+  "europe-oceania": "Europa und Ozeanien",
+  "asia-north-europe": "Asien und Nordeuropa",
+  "asia-mediterranean": "Asien und Mittelmeer oder Schwarzes Meer",
+  average: "Alle anderen, Durchschnitt",
 };
+
+const formatShipFactor = (lane: TradeLane) =>
+  shipGPerTkm(lane).toLocaleString("de-DE", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
 
 const REASONS: Record<string, string> = {
   origins_tags: "Kern der Lieferkette",
@@ -97,20 +106,49 @@ export default function MethodPage() {
             <p className="max-w-[40em] rounded-2xl bg-ink px-5 py-4 text-xl font-semibold text-white">
               Luftlinie in km × Emissionsfaktor × Gewicht in Tonnen
             </p>
-            <ul className="grid gap-4 md:grid-cols-2">
-              {(Object.keys(FACTOR_TEXT) as AssumedMode[]).map((mode) => (
-                <li key={mode} className="rounded-2xl bg-white p-5">
-                  <h3 className="title-md">{FACTOR_TEXT[mode].name}</h3>
-                  <p className="pt-2 text-xl font-semibold">
-                    {EMISSION_FACTORS[mode].gPerTkm.toLocaleString("de-DE")} g CO₂e je Tonne und
-                    Kilometer
-                  </p>
-                  <p className="pt-2">{FACTOR_TEXT[mode].detail}</p>
-                  <p className="pt-2 text-base">
-                    GLEC Framework v{EMISSION_FACTORS[mode].version}, {FACTOR_TEXT[mode].reference}
-                  </p>
-                </li>
-              ))}
+            <ul className="grid items-start gap-4 md:grid-cols-2">
+              <li className="rounded-2xl bg-white p-5">
+                <h3 className="title-md">Lkw</h3>
+                <p className="pt-2 text-xl font-semibold">
+                  {TRUCK_G_PER_TKM} g CO₂e je Tonne und Kilometer
+                </p>
+                <p className="pt-2">
+                  Sattelzug 34 bis 40 t, gemischte Ladung, Diesel. Enthält 5 % Zuschlag auf die
+                  Strecke.
+                </p>
+                <p className="pt-2 text-base">
+                  GLEC Framework v{GLEC_VERSION}, Tabelle 8, S. 102
+                </p>
+              </li>
+              <li className="rounded-2xl bg-white p-5">
+                <h3 className="title-md">Containerschiff</h3>
+                <table className="mt-2 w-full">
+                  <caption className="pb-2 text-left text-base">
+                    g CO₂e je Tonne und Kilometer, nach Handelsroute
+                  </caption>
+                  <tbody className="divide-y-2 divide-ink/15">
+                    {(Object.keys(SHIP_G_PER_TEU_KM) as TradeLane[]).map((lane) => (
+                      <tr key={lane}>
+                        <th scope="row" className="py-2 pr-4 text-left font-normal">
+                          {LANE_NAMES[lane]}
+                        </th>
+                        <td className="py-2 text-right font-semibold tabular-nums">
+                          {formatShipFactor(lane)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="pt-3">
+                  Trockencontainer, gerechnet mit {TONNES_PER_TEU}&nbsp;t Ware je Container. Enthält
+                  15 % Zuschlag auf die Strecke.
+                </p>
+                <p className="pt-2 text-base">
+                  GLEC Framework v{GLEC_VERSION}, Tabelle 18, S. 113. {TONNES_PER_TEU}&nbsp;t je
+                  Container nach Clean Cargo 2015, S. 14. Der Abgleich mit GLEC, S. 182, steht noch
+                  aus.
+                </p>
+              </li>
             </ul>
             <div className="flex max-w-[40em] flex-col gap-4">
               <p>
@@ -118,8 +156,15 @@ export default function MethodPage() {
                 eines Kontinents ein Lkw, zwischen Kontinenten ein Containerschiff.
               </p>
               <p>
+                Welches Land zu welcher Handelsroute gehört, folgt der Liste von Clean Cargo. Ägypten
+                zählt dort zu Nahost, die Türkei und Marokko zum Mittelmeer. Länder ohne Küste ordnet
+                OpenTrace selbst zu. Passen Nordeuropa und Mittelmeer, etwa bei Frankreich, gilt der
+                niedrigere Wert. Für Nordamerika gilt der Durchschnitt, weil offen ist, von welcher
+                Küste das Schiff fährt.
+              </p>
+              <p>
                 Bei mehreren Herkunftsländern fehlen die Anteile. Statt einer Summe steht dort eine
-                Spanne vom kürzesten bis zum längsten Weg. Jedes Ende rechnet so, als käme die
+                Spanne vom niedrigsten bis zum höchsten Wert. Jedes Ende rechnet so, als käme die
                 ganze Ware aus einem Land.
               </p>
               <p>
@@ -203,6 +248,12 @@ export default function MethodPage() {
                   GLEC Framework v3.3
                 </ExternalLink>
                 , Smart Freight Centre
+              </li>
+              <li>
+                <ExternalLink href="https://www.bsr.org/files/clean-cargo/BSR-CCWG-Carbon-Emissions-Methodology.pdf">
+                  Clean Cargo, Carbon Emissions Accounting Methodology
+                </ExternalLink>
+                , 2015, Länder je Handelsroute (S. 20 bis 21) und Gewicht je Container (S. 14)
               </li>
               <li>
                 <ExternalLink href="https://www.naturalearthdata.com/">Natural Earth</ExternalLink>,

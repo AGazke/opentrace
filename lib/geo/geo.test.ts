@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COUNTRIES } from "./countries";
-import { continentAt, distanceKm } from "./distance";
+import { distanceKm, nearestCountry } from "./distance";
 import { findGeoMatches, normalizeName } from "./match";
 import { PLACES } from "./places";
 
@@ -73,6 +73,6 @@ describe("distance", () => {
     ["New York", [-74, 40.7], "North America"],
     ["Tokyo", [139.7, 35.7], "Asia"],
   ] as const)("puts %s on the right continent", (_, coords, continent) => {
-    expect(continentAt([...coords])).toBe(continent);
+    expect(COUNTRIES[nearestCountry([...coords])].continent).toBe(continent);
   });
 });

@@ -2,7 +2,7 @@ import { DEFAULT_SALE_LOCATION } from "@/lib/config";
 import type { Station, SupplyChain } from "@/lib/types";
 import { estimateLeg, totalRange, type LegEnd } from "@/lib/co2";
 import { COUNTRIES } from "@/lib/geo/countries";
-import { continentAt } from "@/lib/geo/distance";
+import { nearestCountry } from "@/lib/geo/distance";
 import { evaluateProduct, type EvaluatedProduct } from "@/lib/off/evaluate";
 import type { OffProduct } from "@/lib/off/product";
 import { checkOrigin } from "@/lib/rules";
@@ -103,7 +103,7 @@ export function saleStation(sale: SaleLocation): PlacedStation {
 }
 
 export function toLegEnd({ id, country, coords }: PlacedStation): LegEnd {
-  return { id, coords, continent: country ? COUNTRIES[country].continent : continentAt(coords) };
+  return { id, coords, country: country ?? nearestCountry(coords) };
 }
 
 /** Builds stations, legs, CO2 range and score. Pure and synchronous, runs in the browser. */
