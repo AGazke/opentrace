@@ -8,7 +8,7 @@ import { ExternalLink } from "@/components/SourcesBlock";
 import { DEMO_LINK } from "@/lib/batterypass/demo";
 import {
   GLEC_VERSION,
-  SHIP_G_PER_TEU_KM,
+  SHIP_FACTORS,
   shipGPerTkm,
   TONNES_PER_TEU,
   TRUCK_G_PER_TKM,
@@ -30,6 +30,11 @@ const LANE_NAMES: Record<TradeLane, string> = {
   "europe-oceania": "Europa und Ozeanien",
   "asia-north-europe": "Asien und Nordeuropa",
   "asia-mediterranean": "Asien und Mittelmeer oder Schwarzes Meer",
+  "north-europe-north-america-east": "Nordeuropa und Nordamerika oder Karibik",
+  "mediterranean-north-america-west": "Mittelmeer und Nordamerika",
+  "mediterranean-north-america-east": "Mittelmeer und Karibik",
+  "north-europe-mediterranean": "Nordeuropa und Mittelmeer",
+  "intra-mediterranean": "Innerhalb des Mittelmeers",
   average: "Alle anderen, Durchschnitt",
 };
 
@@ -127,7 +132,7 @@ export default function MethodPage() {
                     g CO₂e je Tonne und Kilometer, nach Handelsroute
                   </caption>
                   <tbody className="divide-y-2 divide-ink/15">
-                    {(Object.keys(SHIP_G_PER_TEU_KM) as TradeLane[]).map((lane) => (
+                    {(Object.keys(SHIP_FACTORS) as TradeLane[]).map((lane) => (
                       <tr key={lane}>
                         <th scope="row" className="py-2 pr-4 text-left font-normal">
                           {LANE_NAMES[lane]}
@@ -144,9 +149,8 @@ export default function MethodPage() {
                   15 % Zuschlag auf die Strecke.
                 </p>
                 <p className="pt-2 text-base">
-                  GLEC Framework v{GLEC_VERSION}, Tabelle 18, S. 113. {TONNES_PER_TEU}&nbsp;t je
-                  Container nach Clean Cargo 2015, S. 14. Der Abgleich mit GLEC, S. 182, steht noch
-                  aus.
+                  GLEC Framework v{GLEC_VERSION}, Tabellen 18 und 19, S. 113 bis 114. Ware je Container:
+                  S. 182.
                 </p>
               </li>
             </ul>
@@ -158,9 +162,8 @@ export default function MethodPage() {
               <p>
                 Welches Land zu welcher Handelsroute gehört, folgt der Liste von Clean Cargo. Ägypten
                 zählt dort zu Nahost, die Türkei und Marokko zum Mittelmeer. Länder ohne Küste ordnet
-                OpenTrace selbst zu. Passen Nordeuropa und Mittelmeer, etwa bei Frankreich, gilt der
-                niedrigere Wert. Für Nordamerika gilt der Durchschnitt, weil offen ist, von welcher
-                Küste das Schiff fährt.
+                OpenTrace selbst zu. Passen zwei Routen, etwa bei
+                Frankreich mit zwei Küsten oder bei den USA, gilt der niedrigere Wert.
               </p>
               <p>
                 Bei mehreren Herkunftsländern fehlen die Anteile. Statt einer Summe steht dort eine
@@ -253,7 +256,7 @@ export default function MethodPage() {
                 <ExternalLink href="https://www.bsr.org/files/clean-cargo/BSR-CCWG-Carbon-Emissions-Methodology.pdf">
                   Clean Cargo, Carbon Emissions Accounting Methodology
                 </ExternalLink>
-                , 2015, Länder je Handelsroute (S. 20 bis 21) und Gewicht je Container (S. 14)
+                , 2015, Länder je Handelsroute (S. 20 bis 21)
               </li>
               <li>
                 <ExternalLink href="https://www.naturalearthdata.com/">Natural Earth</ExternalLink>,

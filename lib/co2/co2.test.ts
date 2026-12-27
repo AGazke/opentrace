@@ -29,7 +29,7 @@ describe("estimateLeg", () => {
 
   it("falls back to the average without a known lane", () => {
     // 1111.95 km * 0.001 t/kg * 73.4 g/TEU-km / 10 t/TEU = 8.16 g/kg
-    expect(estimateLeg(from, { ...to, country: "US" }).co2eGPerKg).toBeCloseTo(8.16, 2);
+    expect(estimateLeg(from, { ...to, country: "KZ" }).co2eGPerKg).toBeCloseTo(8.16, 2);
   });
 });
 
@@ -47,10 +47,13 @@ describe("tradeLane", () => {
     ["CN", "AT", "asia-north-europe"],
     ["CN", "IT", "asia-mediterranean"],
     ["VN", "RS", "asia-mediterranean"],
-    ["US", "DE", "average"], // two coasts
-    ["MX", "DE", "average"],
-    ["TR", "DE", "average"], // within Europe and the Mediterranean, no value
-    ["MA", "DE", "average"],
+    ["US", "DE", "north-europe-north-america-east"], // two coasts: the lower value
+    ["MX", "IT", "mediterranean-north-america-west"], // two coasts: the lower value
+    ["CU", "DE", "north-europe-north-america-east"],
+    ["CU", "ES", "mediterranean-north-america-east"],
+    ["TR", "DE", "north-europe-mediterranean"],
+    ["MA", "DE", "north-europe-mediterranean"],
+    ["TR", "IT", "intra-mediterranean"],
     ["KZ", "DE", "average"],
     ["CN", "US", "average"],
   ])("%s to %s: %s", (a, b, lane) => {
@@ -58,18 +61,12 @@ describe("tradeLane", () => {
     expect(tradeLane(b, a)).toBe(lane);
   });
 
-  it("gives every country outside the exceptions a lane to Germany", () => {
+  it("leaves only Central Asia without a lane to Germany", () => {
     const average = Object.entries(COUNTRIES)
       .filter(([code, { continent }]) => continent !== "Europe" && tradeLane(code, "DE") === "average")
       .map(([code]) => code)
       .sort();
-    expect(average).toEqual(
-      // North America, Caribbean, North Africa, eastern Mediterranean, Caucasus, Central Asia
-      (
-        "AG AM AZ BB BS CA CU CY DM DO DZ GD GE HT IL JM KG KN KZ LB LC LY MA MX PS SY " +
-        "TJ TM TN TR TT US UZ VC"
-      ).split(" "),
-    );
+    expect(average).toEqual(["KG", "KZ", "TJ", "TM", "UZ"]);
   });
 });
 
