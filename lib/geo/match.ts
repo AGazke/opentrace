@@ -99,10 +99,12 @@ function matchName(text: string): GeoMatch | undefined {
  *
  * The entry is split at commas, semicolons, slashes and brackets, and each part
  * has to be a name as a whole. "Musterstadt, Deutschland" gives Germany, but
- * "Rhode Island" does not give Iceland ("Island" in German).
+ * "Rhode Island" does not give Iceland ("Island" in German). Shares are dropped first:
+ * honey labels name them, "39 % Mexiko" gives Mexico.
  */
 export function findGeoMatches(entry: string): GeoMatch[] {
   return stripLanguagePrefix(entry)
+    .replace(/\d+(?:[.,]\d+)?\s*%/g, " ")
     .split(/[,;/()[\]]/)
     .flatMap((part) => matchName(part) ?? []);
 }

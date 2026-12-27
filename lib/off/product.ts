@@ -7,6 +7,7 @@ export interface OffProduct {
   productQuantity?: number; // in productQuantityUnit
   productQuantityUnit?: string; // "g" or "ml"
   ingredientsText?: string;
+  categoriesTags: string[];
   originsTags: string[];
   manufacturingPlacesTags: string[];
   embCodesTags: string[];
@@ -23,6 +24,7 @@ export const OFF_FIELDS = [
   "product_quantity",
   "product_quantity_unit",
   "ingredients_text",
+  "categories_tags",
   "origins_tags",
   "manufacturing_places_tags",
   "emb_codes_tags",
@@ -64,6 +66,7 @@ export function normalizeProduct(raw: Record<string, unknown>, requestedEan: str
     productQuantity: positiveNumber(raw.product_quantity),
     productQuantityUnit: text(raw.product_quantity_unit)?.toLowerCase(),
     ingredientsText: text(raw.ingredients_text),
+    categoriesTags: list(raw.categories_tags),
     originsTags: list(raw.origins_tags),
     manufacturingPlacesTags: list(raw.manufacturing_places_tags),
     embCodesTags: list(raw.emb_codes_tags),

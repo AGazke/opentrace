@@ -1,0 +1,1019 @@
+{
+ "retrievedAt": "2026-12-27",
+ "source": "https://world.openfoodfacts.org, most scanned products with a link to Germany",
+ "license": "Open Food Facts, ODbL 1.0 (database), DbCL 1.0 (contents)",
+ "products": [
+  {
+   "code": "4056489095897",
+   "product_name": "Huile d'olive vierge extra origine Espagne extraite à froid bio",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:spain"
+   ]
+  },
+  {
+   "code": "8001250220011",
+   "product_name": "Olio extra vergine di oliva - Classico",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:european-union"
+   ]
+  },
+  {
+   "code": "20362041",
+   "product_name": "Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:italy"
+   ]
+  },
+  {
+   "code": "8007153001016",
+   "product_name": "Olio extravergine",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:olive-oils-from-italy",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "4056489135579",
+   "product_name": "Natives Olivenöl extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:spain"
+   ]
+  },
+  {
+   "code": "8002470031944",
+   "product_name": "Natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "4337256414371",
+   "product_name": "Natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:european-union"
+   ]
+  },
+  {
+   "code": "4067796070255",
+   "product_name": "Natives Olivenöl extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:pickles",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:plant-based-pickles",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:olives",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:italy",
+    "en:european-union"
+   ]
+  },
+  {
+   "code": "4104420248823",
+   "product_name": "Bio Olivenöl nativ extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:european-union-and-non-european-union"
+   ]
+  },
+  {
+   "code": "20706784",
+   "product_name": "Öl - Griechisches natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:greek-oils-and-fats",
+    "en:olive-oils-from-greece",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils",
+    "en:extra-virgin-olive-oils-from-greece"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "4056489334002",
+   "product_name": "Natives Bio-Olivenöl extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "20814847",
+   "product_name": "Natives Olivenöl",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "4337256021654",
+   "product_name": "Italienisches natives Olivenöl extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils",
+    "hr:C"
+   ],
+   "origins_tags": [
+    "en:italy",
+    "de:g. U. Terra di Bari Castel del Monte"
+   ]
+  },
+  {
+   "code": "4104420146020",
+   "product_name": "Griechisches natives Olivenöl extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:greece",
+    "de:Egnil"
+   ]
+  },
+  {
+   "code": "8008460004332",
+   "product_name": "Natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:germany",
+    "en:european-union"
+   ]
+  },
+  {
+   "code": "4061458029650",
+   "product_name": "Natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:greece",
+    "en:italy",
+    "en:spain"
+   ]
+  },
+  {
+   "code": "8002470022874",
+   "product_name": "Bio Natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:european-union",
+    "en:non-european-union"
+   ]
+  },
+  {
+   "code": "4006040002062",
+   "product_name": "Kreta Olivenöl nativ extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:greece"
+   ]
+  },
+  {
+   "code": "4251175503049",
+   "product_name": "Griechisches natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "4260039350002",
+   "product_name": "Olivenöl bio",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:turkey"
+   ]
+  },
+  {
+   "code": "8001250012968",
+   "product_name": "Natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": [
+    "en:european-union"
+   ]
+  },
+  {
+   "code": "4061462150685",
+   "product_name": "Natives Olivenöl Extra",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "4056489017493",
+   "product_name": "Brat Olivenöl",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "8017596015549",
+   "product_name": "Olio di oliva composto di oli di oliva raffinati e oli di oliva vergini",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:olive-tree-products",
+    "en:vegetable-fats",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "8002470031920",
+   "product_name": "Olivenöl Cucina neutral",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:refined-olive-oils",
+    "en:Fette",
+    "en:Olivenbaumprodukte",
+    "en:Olivenöle",
+    "en:Pflanzenfette",
+    "en:Pflanzenöle",
+    "en:Pflanzliche Lebensmittel",
+    "en:Pflanzliche Lebensmittel und Getränke",
+    "en:Raffinierte Olivenöle"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "8002210127623",
+   "product_name": "Natives Olivenöl",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:fats",
+    "en:vegetable-fats",
+    "en:olive-tree-products",
+    "en:vegetable-oils",
+    "en:olive-oils",
+    "en:virgin-olive-oils",
+    "en:extra-virgin-olive-oils",
+    "en:Fette",
+    "en:Native Olivenöle",
+    "en:Native Olivenöle Extra",
+    "en:Olivenbaumprodukte",
+    "en:Olivenöle",
+    "en:Pflanzenfette",
+    "en:Pflanzenöle",
+    "en:Pflanzliche Lebensmittel",
+    "en:Pflanzliche Lebensmittel und Getränke"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "3088545004001",
+   "product_name": "Miel de Fleurs Liquide Doseur 500g",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys",
+    "en:liquid-honeys"
+   ],
+   "origins_tags": [
+    "en:france",
+    "en:spain",
+    "en:argentina",
+    "en:ukraine"
+   ]
+  },
+  {
+   "code": "20072803",
+   "product_name": "Miel de fleurs",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys",
+    "en:liquid-honeys"
+   ],
+   "origins_tags": [
+    "en:spain",
+    "en:argentina",
+    "en:cuba",
+    "en:mexico",
+    "en:romania"
+   ]
+  },
+  {
+   "code": "20001049",
+   "product_name": "Miel liquide",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys",
+    "en:honey-based-preparations",
+    "en:honey-and-royal-jelly-mixtures",
+    "en:liquid-honeys"
+   ],
+   "origins_tags": [
+    "en:european-union",
+    "en:non-european-union"
+   ]
+  },
+  {
+   "code": "20404499",
+   "product_name": "Miel d'Acacia avec Rayon",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:acacia-honeys",
+    "en:liquid-honeys"
+   ],
+   "origins_tags": [
+    "en:hungary"
+   ]
+  },
+  {
+   "code": "20171742",
+   "product_name": "Cretan Blossom Honey",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "en:greece"
+   ]
+  },
+  {
+   "code": "20001056",
+   "product_name": "Miel crémeux",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys",
+    "fr:miels-cremeux"
+   ],
+   "origins_tags": [
+    "en:world"
+   ]
+  },
+  {
+   "code": "20460815",
+   "product_name": "",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:meals",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:prepared-salads",
+    "en:sweeteners",
+    "en:honeys"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "4056489467144",
+   "product_name": "Flüssiger Blüten Honig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys"
+   ],
+   "origins_tags": [
+    "en:european-union-and-non-european-union"
+   ]
+  },
+  {
+   "code": "4104420024403",
+   "product_name": "Blütenhonig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "en:argentina",
+    "en:brazil",
+    "en:cuba",
+    "en:guatemala",
+    "en:mexico"
+   ]
+  },
+  {
+   "code": "4023300900906",
+   "product_name": "Honig Wildblütenhonig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys"
+   ],
+   "origins_tags": []
+  },
+  {
+   "code": "20940867",
+   "product_name": "flüssiger Blütenhonig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "de:EU et non EU"
+   ]
+  },
+  {
+   "code": "4061458040709",
+   "product_name": "Waldhonig herb-würdig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:forest-honeys"
+   ],
+   "origins_tags": [
+    "en:france",
+    "en:germany",
+    "en:european-union-and-non-european-union"
+   ]
+  },
+  {
+   "code": "8414445101239",
+   "product_name": "Miel de caña",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:syrups",
+    "en:honeys",
+    "en:simple-syrups",
+    "en:molasses"
+   ],
+   "origins_tags": [
+    "en:spain"
+   ]
+  },
+  {
+   "code": "4056489467137",
+   "product_name": "Blüten Honig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "4337256601887",
+   "product_name": "Blütenhonig (flüssig)",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "en:mexico",
+    "en:nicaragua"
+   ]
+  },
+  {
+   "code": "4067796162172",
+   "product_name": "Blütenhonig in der Tube",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "4056489264705",
+   "product_name": "Thyme Honey from the Aegean Islands",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:honey-based-preparations",
+    "en:honey-and-royal-jelly-mixtures",
+    "en:thyme-honeys"
+   ],
+   "origins_tags": [
+    "en:greece",
+    "fr:Iles de la mer Égée"
+   ]
+  },
+  {
+   "code": "4311501671856",
+   "product_name": "Bio Land Honig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys"
+   ],
+   "origins_tags": [
+    "de:19 % Kuba",
+    "de:39 % Mexiko",
+    "de:42 % Rumänien"
+   ]
+  },
+  {
+   "code": "4337256372138",
+   "product_name": "Blütenhonig zart-fließend",
+   "categories_tags": [
+    "en:beverages-and-beverages-preparations",
+    "en:beverages",
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "en:european-union",
+    "en:non-european-union"
+   ]
+  },
+  {
+   "code": "4063367181962",
+   "product_name": "Blüten honig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys",
+    "en:liquid-honeys"
+   ],
+   "origins_tags": [
+    "en:non-european-union"
+   ]
+  },
+  {
+   "code": "4023300941107",
+   "product_name": "Mischung Linden mit Blümenhonig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys"
+   ],
+   "origins_tags": [
+    "en:european-union"
+   ]
+  },
+  {
+   "code": "4337256341004",
+   "product_name": "Waldhonig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "de:Waldhonig"
+   ],
+   "origins_tags": [
+    "en:european-union",
+    "en:non-european-union",
+    "de:Honig aus EU-Ländern",
+    "de:Honig aus Nicht-EU-Ländern"
+   ]
+  },
+  {
+   "code": "7613312452097",
+   "product_name": "Blütenhonig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "4104420093201",
+   "product_name": "Akazienhonig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:acacia-honeys"
+   ],
+   "origins_tags": [
+    "en:hungary",
+    "en:romania"
+   ]
+  },
+  {
+   "code": "4311501100769",
+   "product_name": "Bio Agavendicksaft",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:syrups",
+    "en:honeys",
+    "en:simple-syrups",
+    "en:agave-syrups"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "8003170058439",
+   "product_name": "Miele millefiori",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "en:Miscela di miele dalla Ungheria e Italia"
+   ]
+  },
+  {
+   "code": "4028712300405",
+   "product_name": "Raps-& Frühlingsblüte",
+   "categories_tags": [
+    "en:plant-based-foods-and-beverages",
+    "en:plant-based-foods",
+    "en:breakfasts",
+    "en:spreads",
+    "en:fats",
+    "en:sweet-spreads",
+    "en:vegetable-fats",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:vegetable-oils",
+    "en:honeys",
+    "en:rapeseed-oils"
+   ],
+   "origins_tags": null
+  },
+  {
+   "code": "4260096392168",
+   "product_name": "Deutscher Blüten Honig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "en:germany"
+   ]
+  },
+  {
+   "code": "4305615677415",
+   "product_name": "Blüten Honig",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys",
+    "en:flower-honeys"
+   ],
+   "origins_tags": [
+    "en:brazil",
+    "en:mexico",
+    "en:nicaragua"
+   ]
+  },
+  {
+   "code": "4067796063790",
+   "product_name": "Blütenhonig aus Deutschland",
+   "categories_tags": [
+    "en:breakfasts",
+    "en:spreads",
+    "en:sweet-spreads",
+    "en:bee-products",
+    "en:farming-products",
+    "en:sweeteners",
+    "en:honeys"
+   ],
+   "origins_tags": null
+  }
+ ]
+}
