@@ -2,6 +2,8 @@
 
 Grundlage: [SPEC.md](../SPEC.md) Abschnitt 12. Jeder Thread bearbeitet genau ein Paket auf einem eigenen Branch und liefert einen Pull Request.
 
+**Stand 27.12.2026:** Alle drei Pakete sind gemergt. Die Briefings zeigen den Auftrag von damals. Bei Widersprüchen gilt SPEC.md.
+
 | Paket | Briefing |
 |---|---|
 | A Datenschicht | [A-data.md](A-data.md) |

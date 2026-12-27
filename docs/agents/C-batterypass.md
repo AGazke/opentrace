@@ -24,7 +24,7 @@ Ein Beispiel-Batteriepass nach dem Battery-Pass-Datenmodell 3.0.0 für eine E-Au
 - **CO₂:** Der CO₂-Fußabdruck im Pass gilt für die Batterie und steht nur im Bereich "Kommt später". Er wird nicht mit der Transportschätzung (`co2eTotal`) vermischt.
 - **Abschnitte:** `lib/co2` gehört Paket A, das parallel entsteht. C baut zunächst nur Stationen und lässt `legs` leer und `co2eTotal` weg, markiert mit `// TODO(merge A)`. Nach dem Merge von A nutzt C dessen Funktionen für die Abschnitte.
 - **Beispieldaten:** plausibel, aber erkennbar fiktiv. Fiktiver Hersteller, kein echtes Unternehmen, keine echte Fabrikadresse. Rohstoffherkunft als Länder. Ganze Seite trägt sichtbar "Beispieldaten".
-- **Rechtlicher Kontext:** Satz zur Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh, mit Link auf Art. 77 VO (EU) 2023/1542. Termin mit `// TODO(M5): re-check date before launch` markieren. Bei "Kommt später" nur für die Sorgfaltspflichten ein Datum nennen (18.08.2027).
+- **Rechtlicher Kontext:** Satz zur Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh, mit Link auf Art. 77 VO (EU) 2023/1542. Termin mit `// TODO(M5): re-check date before launch` markieren. Bei "Kommt später" nur für die Sorgfaltspflichten Termine nennen, siehe SPEC Abschnitt 9.
 - **Abhängigkeiten:** `qrcode` für das Skript und `ajv` für die Schemaprüfung, beide als devDependency. Nichts weiter ohne Rückfrage.
 - **Lizenz:** "BatteryPass-Ready Consortium, CC BY 4.0" mit Link auf das Repository auf der Seite nennen.
 

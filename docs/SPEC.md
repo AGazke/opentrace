@@ -1,12 +1,12 @@
-# SPEC: OpenTrace (Lieferketten-Scanner)
+# SPEC: OpenTrace
 
-Stand: 27.12.2026 (erste Fassung 18.11.2026). Grundlage: [MISSION.md](MISSION.md), das SPEC-Interview und die Vorschläge zur Auffrischung der Planung vom 26.12.2026. Dieses Dokument ist verbindlich für alle Agenten. Änderungen an Schnittstellen (Abschnitt 5) nur auf `main` und mit Commit.
+Stand: 27.12.2026 (erste Fassung 18.11.2026). Grundlage: [MISSION.md](MISSION.md), das SPEC-Interview und die Vorschläge zur Auffrischung der Planung vom 26.12.2026. Die Abschnitte 1 bis 14 beschreiben den gebauten Stand (Grundlage), Abschnitt 17 die nächste Stufe. Dieses Dokument ist verbindlich für alle Agenten. Änderungen an Schnittstellen (Abschnitt 5) nur auf `main` und mit Commit.
 
 ## 1. Ziel und Zielgruppe
 
-OpenTrace zeigt nach einem Barcode-Scan die Lieferkette eines Produkts auf einer Karte, schätzt das CO₂ des Transports und bewertet mit einem Transparenz-Score, was der Hersteller offenlegt. Ein Demo-Batteriepass zeigt im Vergleich, wie es mit digitalem Produktpass aussieht.
+OpenTrace ist ein Herkunfts-Check für Verbraucher (Richtung von Adrian am 27.12.2026 gewählt). Die Grundlage zeigt nach einem Barcode-Scan die Lieferkette eines Produkts auf einer Karte, schätzt das CO₂ des Transports und bewertet mit einem Transparenz-Score, was der Hersteller offenlegt. Ein Demo-Batteriepass zeigt im Vergleich, wie es mit digitalem Produktpass aussieht.
 
-- **Zielgruppe:** Recruiter (SCM, Nachhaltigkeit, KI) und interessierte Verbraucher.
+- **Zielgruppe:** Verbraucher, die wissen wollen, woher ein Produkt kommt. Dazu Fachleute aus Lieferkette und Nachhaltigkeit.
 - **Sprache:** Oberfläche Deutsch. README und Code Englisch.
 - **Name und URL:** OpenTrace, `https://opentrace-scan.vercel.app` (opentrace.vercel.app ist belegt).
 
@@ -16,13 +16,13 @@ Recherchestand 26.12.2026. Vermerk "sekundär" heißt: vor Übernahme in die REA
 
 | Thema | Stand | Quelle |
 |---|---|---|
-| Batteriepass | Pflicht ab 18.02.2027 nach Art. 77 VO (EU) 2023/1542 für Batterien von Elektrofahrzeugen, leichten Verkehrsmitteln (LMT) und Industriebatterien über 2 kWh. Sorgfaltspflichten in der Lieferkette per VO (EU) 2025/1561 auf 18.08.2027 verschoben. EU-Register für Produktpässe seit 20.07.2026 in Betrieb. Eine Verschiebung des Batteriepasses ist nicht beschlossen, eine Änderung der Verordnung (COM(2025) 981) wird noch verhandelt. Termin kurz vor der Veröffentlichung erneut prüfen. | [VO (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), [VO (EU) 2025/1561](https://eur-lex.europa.eu/eli/reg/2025/1561/oj), [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en) |
-| ESPR und digitaler Produktpass | Arbeitsplan 2025 bis 2030 (COM(2025) 187, April 2025). Erster produktspezifischer delegierter Rechtsakt (Eisen und Stahl) indikativ Q4 2026, Textilien 2027. Pflicht jeweils frühestens 18 Monate nach Inkrafttreten. Bis Mitte Dezember 2026 keine Verabschiedung gefunden. | sekundär, z. B. [digital-link.com](https://digital-link.com/guides/espr-working-plan-2025-2030/), [renoon](https://www.renoon.com/blog/delegated-acts-for-digital-product-passport-explainer-and-current-status) |
+| Batteriepass | Pflicht ab 18.02.2027 nach Art. 77 VO (EU) 2023/1542 für Batterien von Elektrofahrzeugen, leichten Verkehrsmitteln (LMT) und Industriebatterien über 2 kWh. Am 27.12.2026 im Wortlaut der Fassung vom 11.11.2026 geprüft. Sorgfaltspflichten in der Lieferkette per VO (EU) 2025/1561 auf 18.08.2027 verschoben. EU-Register für Produktpässe seit 20.07.2026 in Betrieb. | [VO (EU) 2023/1542, Fassung vom 11.11.2026](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02023R1542-20261111), [VO (EU) 2025/1561](https://eur-lex.europa.eu/eli/reg/2025/1561/oj), [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en) |
+| ESPR und digitaler Produktpass | Arbeitsplan 2025 bis 2030 (COM(2025) 187, April 2025). Erster produktspezifischer delegierter Rechtsakt (Eisen und Stahl) indikativ Q4 2026, Textilien 2027. Pflicht jeweils frühestens 18 Monate nach Inkrafttreten. Eisen und Stahl war laut einem Fachartikel vom 14.12.2026 noch nicht verabschiedet. | [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en), sekundär: [finboot](https://www.finboot.com/blog/steel-was-meant-to-be-the-eus-first-ecodesign-product-rule-of-2026-where-is-it), [digital-link.com](https://digital-link.com/guides/espr-working-plan-2025-2030/), [renoon](https://www.renoon.com/blog/delegated-acts-for-digital-product-passport-explainer-and-current-status) |
 | Battery-Pass-Datenmodell | Version 3.0.0, Lizenz CC BY 4.0, BatteryPass-Ready Consortium, liegt als JSON-Schema vor und folgt den Datenstrukturen des EU-Registers. Laut README noch in Arbeit. CO₂-Fußabdruck, Recyclinganteil und Sorgfaltspflichten sind nicht enthalten, weil sie ab Februar 2027 noch nicht verlangt werden. Vorgänger 1.2.0 wird nicht mehr gepflegt. | [git.gefeg.com/bp/BatteryPassDataModel](https://git.gefeg.com/bp/BatteryPassDataModel), [Änderungsprotokoll 3.0.0](https://git.gefeg.com/bp/BatteryPassDataModel/-/raw/main/AdditionalDocuments/Changelog/changelog_v3.0.0.md) |
 | GS1 Digital Link | URI-Syntax Version 1.7.0. | [GS1](https://ref.gs1.org/standards/digital-link/uri-syntax/) |
 | Open Food Facts API | API v3, aktuell v3.6: `GET /api/v3.6/product/{ean}.json?fields=...`. v2 gilt als veraltet. v3.6 liefert Produktionsort und Betriebscode nur als Listen (`manufacturing_places_tags`, `emb_codes_tags`), geprüft am 27.12.2026. Eigener User-Agent Pflicht (`App/Version (Kontakt)`). Limit 15 Produktabfragen pro Minute und IP, Suche 10 pro Minute. | [OFF API-Doku](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
 | Lizenz Open Food Facts | Datenbank ODbL, Inhalte DbCL, Bilder CC BY-SA. Pflicht: Lizenz nennen, Open Food Facts als Quelle nennen, bei Einzelprodukten auf die Produktseite verlinken. Daten ohne Gewähr. | [OFF Terms of use](https://world.openfoodfacts.org/terms-of-use) |
-| Vercel Hobby-Plan | Nur für private oder nicht kommerzielle Nutzung. Passt für ein Portfolio-Projekt ohne Einnahmen (eigene Einschätzung). | [Vercel Terms](https://vercel.com/legal/terms) |
+| Vercel Hobby-Plan | Nur für private oder nicht kommerzielle Nutzung. Passt, solange OpenTrace keine Einnahmen hat (eigene Einschätzung). Mit Einnahmen ist ein bezahlter Plan nötig. | [Vercel Terms](https://vercel.com/legal/terms) |
 | GLEC Framework | Version 3.3 vom Oktober 2026 ersetzt v3.1. Methode für Transportemissionen (Grundlage für ISO 14083). Nutzung mit Quellenangabe für nicht kommerzielle Zwecke erlaubt. Die verwendeten Werte stehen in Abschnitt 7. | [GLEC Framework, Smart Freight Centre](https://smartfreightcentre.org/page/glec) |
 
 Befunde aus den Testabrufen:
@@ -245,7 +245,7 @@ Gesamt [g]         = kleinster bis größter Weg × Menge [kg]
 | Lkw, Sattelzug 34 bis 40 t, gemischte Ladung, Diesel | 101 g CO₂e/tkm, enthält 5 % Zuschlag | Tabelle 8, S. 102 |
 | Containerschiff, trocken, Durchschnitt | 73,4 g CO₂e/TEU-km, enthält 15 % Zuschlag; bei 10 t je Container 7,3 g CO₂e/tkm | Tabelle 18, S. 113, Umrechnung S. 182 |
 
-- **Prüfstatus der Faktoren:** Adrian bestätigt beide Werte im PDF (M3). Bis dahin gelten sie nicht als geprüft. Sie liegen in `lib/co2/factors.ts`, je Eintrag mit Wert, Einheit, Quelle, Version und Seitenzahl.
+- **Prüfstatus der Faktoren:** Lkw (101 g CO₂e/tkm) und Containerschiff (73,4 g CO₂e/TEU-km) sind am 27.12.2026 anhand von Adrians Screenshots aus dem PDF bestätigt. Offen ist die Umrechnung mit 10 t je Container (S. 182), der Wert 7,3 g CO₂e/tkm gilt bis dahin nicht als geprüft. Die Werte liegen in `lib/co2/factors.ts`, je Eintrag mit Wert, Einheit, Quelle, Version und Seitenzahl.
 - **Untergrenze bei Schiffen:** Die Luftlinie zwischen Asien und Europa ist deutlich kürzer als der Seeweg. Schiffsabschnitte tragen `lowerBound: true`, ebenso jede Spanne, die einen solchen Abschnitt enthält.
 - **Grenzen:** nur Transport, keine Herstellung, Kühlung, Lagerung oder Verpackung. Vor- und Nachlauf zum Hafen sind nicht modelliert. Länder werden auf ihren Mittelpunkt reduziert. Auch Straßen sind länger als die Luftlinie, der Zuschlag von 5 % gleicht das voraussichtlich nicht ganz aus. Das steht auf `/methode`.
 - **Darstellung:** Jeder Wert trägt das Label "Schätzung" und einen Link auf `/methode`. Gerundet auf zwei signifikante Stellen. Spanne als "3 bis 7 g CO₂e", bei gleichen gerundeten Werten nur eine Zahl. Bei `lowerBound` steht "Untergrenze" dabei.
@@ -282,13 +282,13 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es n
 | `voluntary` | Freiwillige Beispielangabe | Herkunftsländer der Rohstoffe (Lithium, Kobalt, Nickel, Graphit) für die Karte. Das Schema 3.0.0 hat dafür kein eigenes Feld. |
 
 - **Warum diese Teilung?** Sie zeigt ehrlich, was der Pass zum Start verlangt und was erst folgt.
-- **Sorgfaltspflichten, zwei Termine:** Für Unternehmen gelten sie ab dem 18.08.2027. Ab wann der Bericht dazu im Pass stehen muss, beantwortet die EU-Kommission unterschiedlich: Ihre [Liste der Datenpunkte](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital+Batteries+Passport+-+data+point+by+category.pdf) (Version 4 vom 19.11.2026, Nr. 19) nennt den 18.08.2028, ihre [FAQ](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en) den August 2027. Die Seite nennt beide Angaben mit Link (Stand 27.12.2026).
+- **Sorgfaltspflichten, zwei Termine:** Für Unternehmen gelten sie ab dem 18.08.2027 (Art. 48). Der erste Bericht dazu ist spätestens am 18.08.2028 fällig (Art. 52 Abs. 3). Das steht in einer Änderung (Omnibus IV), die das [Parlament am 24.11.2026](https://data.europarl.europa.eu/distribution/doc/TA-10-2026-0382_en.pdf) und der Rat am 11.12.2026 angenommen haben. Eine Veröffentlichung im Amtsblatt war am 27.12.2026 nicht zu finden, die Änderung ist also noch nicht in Kraft. Dieselbe Änderung hebt die Umsatzgrenze (Art. 47) von 40 auf 200 Mio. Euro an. Die [Liste der Datenpunkte](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital+Batteries+Passport+-+data+point+by+category.pdf) der Kommission (Version 4 vom 19.11.2026, Nr. 19) nennt ebenfalls den 18.08.2028. Ihre ältere [FAQ](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en) nennt noch den August 2027.
 - **Schema:** 3.0.0 ist noch in Arbeit. Paket C legt `EV_3.0.0.json` mit Quelle, Commit und Abrufdatum im Repo ab, geprüfter Stand ist Commit `7eca232b`. So bleiben die Prüfungen stabil und laufen ohne Netz.
 - **Kennzeichnung:** alle Werte `source: "example"`, Banner "Beispieldaten" auf der ganzen Seite. Werte plausibel, aber erkennbar fiktiv (fiktiver Hersteller). Kein echtes Unternehmen.
 - **GTIN und Seriennummer:** GTIN `09506000134352` (GS1-Beispiel-GTIN aus der Digital-Link-Dokumentation), Seriennummer `DEMO0001`. URL: `/01/09506000134352/21/DEMO0001`.
 - **QR-Code:** `public/batterypass-demo-qr.png`, erzeugt beim Bau, auch auf der Methodenseite zum Abscannen von einem zweiten Gerät.
 - **Ansicht:** die beiden Bereiche getrennt und beschriftet, dazu gleiche Karte, gleiche Abschnitte, gleicher Score-Baustein. Dazu ein Vergleichssatz: was der Pass offenlegt, was ein Lebensmittel bei Open Food Facts typischerweise offenlegt.
-- **Rechtlicher Kontext auf der Seite:** Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh, mit Link auf Art. 77 VO (EU) 2023/1542. Termin vor der Veröffentlichung erneut prüfen.
+- **Rechtlicher Kontext auf der Seite:** Pflicht ab 18.02.2027 für EV-, LMT- und Industriebatterien über 2 kWh, mit Link auf Art. 77 VO (EU) 2023/1542.
 
 ## 10. Datenregel in der Oberfläche
 
@@ -330,6 +330,8 @@ Vorlage ist der bewegte Entwurf, den Adrian am 27.12.2026 gewählt hat (Vorbild:
 
 ## 12. Arbeitspakete für Threads
 
+**Stand 27.12.2026:** M0 sowie die Pakete A, B und C sind gemergt. Der Abschnitt bleibt als Beschreibung der Aufteilung stehen.
+
 Vorher auf `main`: M0 (Projektgerüst, `lib/types.ts`, leere Seite auf Vercel). Danach bearbeitet je ein Thread ein Paket auf einem eigenen Branch und liefert einen Pull Request. A und C laufen parallel, zuerst wird A gemergt, dann C. B startet erst danach und baut direkt auf den echten Funktionen auf.
 
 | Paket | Umfang | Liefert |
@@ -363,7 +365,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
   | Barilla Pesto alla Genovese | 8076809513746 | Italien | Parma | 85 | kurzer Weg mit dem Lkw |
   | Nutella (Gegenbeispiel) | 3017620422003 | keine Angabe | keine Angabe | 40 | viele Lücken |
 
-  Angaben aus einem Abruf bei Open Food Facts am 26.12.2026, Score danach von Hand bestimmt und noch nicht mit Code berechnet. Am 27.12.2026 erneut abgerufen und bestätigt.
+  Angaben aus einem Abruf bei Open Food Facts am 26.12.2026, Score danach von Hand bestimmt. Am 27.12.2026 erneut abgerufen und bestätigt. `lib/score/score.test.ts` prüft, dass der Code dieselben Punktzahlen ergibt.
 - Jeder angezeigte Wert trägt die richtige Kennzeichnung (Abschnitt 10)
 - Vitest-Tests für `lib/*` grün
 - Quellen aus Abschnitt 2 gegen Primärquellen geprüft
@@ -382,6 +384,118 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
 
 ## 16. Offene Punkte
 
-- Die beiden GLEC-Faktoren aus Abschnitt 7 im PDF von v3.3 bestätigen (Adrian, M3).
-- Termine für Batteriepass und ESPR kurz vor der Veröffentlichung erneut prüfen (M5). Dabei auch klären, ab wann der Bericht zu den Sorgfaltspflichten im Pass stehen muss (Abschnitt 9).
+- Umrechnung mit 10 t je Container im PDF von GLEC v3.3 bestätigen (S. 182, Adrian, M3).
+- CO₂-Werte je Handelsroute einbauen (Paket G, Abschnitt 17).
+- Prüfen, ob die Änderung zu den Sorgfaltspflichten (Omnibus IV) im Amtsblatt steht, und dann Abschnitt 9 und die Batteriepass-Seite anpassen. Die übrigen Termine sind am 27.12.2026 geprüft.
 - Prüfen, ob die drei Beispielprodukte im Laden erhältlich sind (vor dem Handytest in M5).
+
+## 17. Nächste Stufe: Herkunfts-Check
+
+Entwurf vom 27.12.2026, noch nicht gebaut.
+
+**Warum?** Der Score aus Abschnitt 8 behandelt jede fehlende Herkunft gleich. Eine Stichprobe bei Open Food Facts vom 27.12.2026 zeigt, dass das zu grob ist (je 100 meistgescannte Produkte mit Deutschlandbezug, irgendein Eintrag zur Herkunft vorhanden):
+
+| Gruppe | Herkunft eingetragen | Ist die Angabe Pflicht? |
+|---|---|---|
+| Olivenöl nativ extra | 50 | ja |
+| Honig | 64, viele davon nur "EU" oder "Nicht-EU" | ja |
+| Schokolade | 36 | in der Regel nein |
+| Kaffee | 13 | in der Regel nein |
+
+### Ergebnis je Produkt
+
+| Status | Bedeutung | Was die App vorschlägt |
+|---|---|---|
+| Angegeben | mindestens ein Land bekannt | Karte ansehen |
+| Nur grob angegeben | nur eine Ländergruppe wie "EU" | erklären, ob das für diese Produktart reicht |
+| Pflicht, nicht in der Datenbank | die Regel verlangt die Angabe, der Eintrag fehlt | auf der Packung nachsehen |
+| Freiwillig, nicht in der Datenbank | keine Regel verlangt die Angabe | auf der Packung nachsehen, sonst Hersteller fragen |
+| Nicht eingeordnet | Produktart unbekannt oder keine geprüfte Regel | Lücke ohne Bewertung zeigen |
+
+Die App schreibt nie, ein Hersteller verstoße gegen eine Pflicht. Sie kennt nur den Eintrag in der Datenbank.
+
+### Regeltabelle
+
+- Eine Datei `lib/rules/`, je Regel: Produktgruppe (Kategorien von Open Food Facts), verlangte Angabe, zulässige Form, gültig ab, Rechtsquelle, Prüfdatum.
+- Die Produktgruppe kommt aus `categories_tags`. Passt keine Regel, gilt "Nicht eingeordnet". Es wird nicht geraten.
+- Gemischte und verarbeitete Produkte fallen nicht unter die Regel ihrer Zutat. Honig im Müsli ist kein Honig.
+- **Warum eine Tabelle und keine KI?** Jede Aussage zur Pflicht muss nachprüfbar sein und immer gleich ausfallen.
+
+| Startgruppe | Regel | Prüfstand |
+|---|---|---|
+| Natives Olivenöl und natives Olivenöl extra | Ursprung ist Pflicht. Bei Mischungen aus mehreren Ländern reicht "EU", "Nicht-EU" oder beides. | im Wortlaut geprüft: [Art. 8 VO (EU) 2022/2104](https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj/eng) |
+| Honig | Ursprungsland ist Pflicht. Bei Mischungen alle Länder absteigend mit Anteil in Prozent, seit 14.06.2026. Ältere Bestände dürfen noch mit der alten Angabe verkauft werden. | Pflicht geprüft in [§ 3 HonigV](https://www.gesetze-im-internet.de/honigv_2004/__3.html), Stichtag und Übergang sekundär: [IT-Recht Kanzlei](https://www.it-recht-kanzlei.de/honig-kennzeichnung-mischhonig-online-haendler-2026.html) |
+| Eier, frisches Obst und Gemüse, unverarbeitetes Fleisch | Herkunft ist Pflicht, Einzelheiten je Gruppe | sekundär: [Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/lebensmittel/kennzeichnung-und-inhaltsstoffe/herkunft-von-lebensmitteln-woher-kommen-fleisch-eier-obst-5431), vor dem Bau im Wortlaut prüfen |
+
+Offen ist die Regel zur Hauptzutat (Art. 26 Abs. 3 VO (EU) 1169/2011 mit VO (EU) 2018/775): Wirbt eine Packung mit einer Herkunft, kann ein Hinweis zur Hauptzutat nötig sein. Das lässt sich aus den Daten allein nicht erkennen und bleibt vorerst außen vor.
+
+### Folgen für den Score
+
+Bis Paket D gebaut ist, gilt Abschnitt 8 unverändert. Vorschlag für danach: Der Status steht oben, die Punktzahl bleibt als Detail darunter. So muss niemand eine Zahl deuten, um die Antwort zu bekommen.
+
+### Geplante Methode: CO₂ je Handelsroute
+
+Bis Paket G gebaut ist, gilt Abschnitt 7 unverändert.
+
+**Warum?** GLEC sieht den Durchschnitt von 73,4 g CO₂e/TEU-km nur für unbekannte Routen vor. OpenTrace kennt beide Enden und kann den passenden Wert nehmen.
+
+| Route (GLEC v3.3, Tabelle 18, S. 113, trocken, WTW) | g CO₂e/TEU-km |
+|---|---|
+| Europa und Südamerika | 97,7 |
+| Europa und Afrika | 124,4 |
+| Europa und Nahost/Indien | 69,5 |
+| Asien und Nordeuropa | 42,9 |
+| Asien und Mittelmeer | 51,4 |
+| Europa und Ozeanien | 125,5 |
+| alle anderen, auch Nordamerika | 73,4 (Durchschnitt) |
+
+- Vor dem Bau: Werte im PDF noch einmal gegenlesen und die Umrechnung mit 10 t je Container (S. 182) bestätigen.
+- Zu klären in Paket G: welches Land zu welcher Route gehört, vor allem Nordeuropa oder Mittelmeer. Nordamerika bleibt beim Durchschnitt, bis es eine Regel für Ost- und Westküste gibt.
+- Folge: J. D. Gross steigt überschlagen von 11 auf etwa 14 g, Ethiquable von 17 auf etwa 22 g. Die Werte bleiben Untergrenzen.
+
+### Arbeitspakete
+
+| Paket | Umfang | Prüfung |
+|---|---|---|
+| D Regeln | `lib/rules`, Erkennung der Produktgruppe, Status je Produkt, Tests mit echten Einträgen, neue Felder in `lib/types.ts` (vorher in einem eigenen Pull Request) | 20 echte Packungen je Gruppe stimmen, jede Regel hat eine Quelle im Wortlaut |
+| E Oberfläche | Status oben auf der Ergebnisseite, Erklärung der Pflicht mit Quelle, neue Beispielprodukte, Texte der Startseite | verständlich in 10 Sekunden für jemanden ohne Vorwissen |
+| F Lücken schließen | Link zum Ergänzen bei Open Food Facts, vorbereitete Anfrage an den Hersteller zum Kopieren, Herkunfts-Sammlung (Abschnitt 18) | keine Konten, Daten der Sammlung nur auf dem Gerät |
+| G CO₂ je Handelsroute | `lib/co2`, Faktortabelle, `/methode`, README | jeder Wert mit Fundstelle, Beispielprodukte von Hand nachgerechnet |
+
+G hängt von keinem anderen Paket ab und kann zuerst kommen. D, dann E, dann F. Produktpässe folgen, wenn echte Pässe öffentlich abrufbar sind.
+
+**Bekannte Grenze:** Auf Packungsfotos von 31 Produkten ohne Herkunftseintrag war nur einmal das Herkunftsland einer Zutat zu sehen. Die Fotos zeigen meist nur Ausschnitte. Automatisches Auslesen von Fotos lohnt sich deshalb vorerst nicht.
+
+## 18. Motivation und Geschäftsmodell
+
+Entwurf vom 27.12.2026, noch nicht gebaut. Beides soll den Herkunfts-Check stützen und nicht ersetzen.
+
+### Motivation (Gamification)
+
+**Grundsatz:** Belohnt wird Wissen, das dazukommt, nicht das Kaufen oder häufige Scannen.
+
+| Idee | Nutzen | Einordnung |
+|---|---|---|
+| Herkunfts-Sammlung: eigene Weltkarte, die sich mit jedem gescannten Herkunftsland füllt | nutzt die vorhandene Karte, zeigt den eigenen Einkauf im Überblick | zuerst, in Paket F, gespeichert nur auf dem Gerät |
+| Lücke geschlossen: Die App zeigt beim nächsten Scan, dass eine früher fehlende Angabe jetzt vorhanden ist | macht den eigenen Beitrag sichtbar | zuerst, in Paket F |
+| Gemeinsames Ziel, zum Beispiel "Herkunft für 100 Olivenöle vervollständigen" | lenkt Beiträge dorthin, wo die Angabe Pflicht ist und auf der Packung stehen muss | danach |
+| Punkte und Rangliste | braucht Konten und verleitet zu schnellen, falschen Einträgen | nicht geplant |
+
+Einträge laufen über Open Food Facts mit einem Konto dort. Nur Angaben von der Packung sind erlaubt ([Nutzungsbedingungen](https://world.openfoodfacts.org/terms-of-use)).
+
+### Geschäftsmodell
+
+| Weg | Bewertung |
+|---|---|
+| Freiwillige Mitgliedschaft mit Zusatzfunktionen, etwa Offline-Modus oder Auswertung der eigenen Sammlung | passt am besten, weil Nutzer zahlen und nicht Hersteller. Vorbild ist [Yuka](https://help.yuka.io/l/en/article/zrgtb8f2ka-yuka-financing). Lohnt sich erst mit vielen Nutzern. |
+| Förderung, etwa [Prototype Fund](https://www.prototypefund.de/en/application) | passt zu einem Projekt mit öffentlichem Nutzen. Voraussetzungen vor einer Bewerbung prüfen, darunter eine Open-Source-Lizenz. Das Repo hat bisher keine. |
+| Regeltabelle als Schnittstelle für Verbraucherorganisationen oder Medien | möglich, wenn die Regeln geprüft sind und jemand danach fragt |
+| Werbung und Kauflinks | nicht geplant. [CodeCheck](https://codecheck-app.com/business-model/) finanziert sich so, für eine neutrale Einordnung ist das ein Interessenkonflikt. |
+| Bezahlte Einträge oder Siegel für Hersteller | ausgeschlossen |
+
+**Vor der ersten Einnahme klären:**
+
+- Hosting: Der Hobby-Plan von Vercel erlaubt nur nicht kommerzielle Nutzung.
+- Daten: Open Food Facts erlaubt kommerzielle Nutzung mit Quellenangabe. Abgeleitete Datenbanken müssen unter derselben Lizenz (ODbL) geteilt werden. Eigene Zusatzdaten deshalb getrennt halten und die Lizenz vorher genau prüfen.
+- GLEC Framework: Die Nutzung ist mit Quellenangabe für nicht kommerzielle Zwecke erlaubt. Für die CO₂-Schätzung wäre dann eine Freigabe oder eine andere Quelle nötig.
+- Recht: Impressum, Datenschutzerklärung und Steuer.
