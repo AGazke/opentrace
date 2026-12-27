@@ -1,0 +1,39 @@
+{
+  "retrievedAt": "2026-12-27",
+  "url": "https://world.openfoodfacts.org/product/3017620422003",
+  "license": "Open Food Facts, ODbL 1.0 (database), DbCL 1.0 (contents)",
+  "response": {
+    "code": "3017620422003",
+    "errors": [],
+    "product": {
+      "brands": "Ferrero, Nutella",
+      "code": "3017620422003",
+      "emb_codes_tags": [],
+      "ingredients_text": "sugar, palm oil, HAZELNUTS (13%), skimmed MILK powder (8.7%), low-fat cocoa (7.4%), emulsifiers: lecithins (SOYA), vanillin.",
+      "labels_tags": [
+        "en:vegetarian",
+        "en:no-gluten",
+        "fr:triman"
+      ],
+      "manufacturing_places_tags": [],
+      "origins_tags": [],
+      "packaging_tags": [
+        "en:jar: clear glass (recycle)",
+        "en:lid: plastic (recycle in sorting bin)",
+        "en:pot: clear glass (recycle in glass bin)",
+        "en:seal: aluminium (recycle in sorting bin)"
+      ],
+      "product_name": "Nutella",
+      "product_quantity": 400,
+      "product_quantity_unit": "g",
+      "quantity": "400 g e"
+    },
+    "result": {
+      "id": "product_found",
+      "lc_name": "Product found",
+      "name": "Product found"
+    },
+    "status": "success",
+    "warnings": []
+  }
+}
