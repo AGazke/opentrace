@@ -1,0 +1,349 @@
+{
+  "notice": "EXAMPLE DATA. Fictional battery, manufacturer and values. Not a real product passport.",
+  "mandatory": {
+    "digitalProductPassportId": "https://opentrace-scan.vercel.app/01/09506000134352/21/DEMO0001",
+    "uniqueProductIdentifier": "https://opentrace-scan.vercel.app/01/09506000134352/21/DEMO0001",
+    "granularity": "https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#item",
+    "dppStatus": "https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#active",
+    "lastUpdate": "2026-12-01T09:00:00Z",
+    "contentSpecificationIds": [
+      "https://repository.product-passport.ec.europa.eu/product/batteries/1.0.0"
+    ],
+    "registrantIdentity": "DEMO-REGISTRANT-0000",
+    "manufacturerIdentification": {
+      "manufacturerName": "Beispiel Akku GmbH (fiktiv)"
+    },
+    "manufacturerPostalAddress": "Musterstraße 1, 0000 Musterstadt, Österreich (fiktiv)",
+    "batteryCategory": "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-category#electricVehicleBattery",
+    "batteryIdentification": {
+      "serialNumber": "DEMO0001",
+      "modelIdentifier": "Demo-Akku 60",
+      "batchNumber": "DEMO-CHARGE-01"
+    },
+    "manufacturingPlace": {
+      "manufacturingCountry": "AUT",
+      "manufacturingCity": "Musterstadt"
+    },
+    "manufacturingDate": "2026-03",
+    "batteryWeight": {
+      "value": 400,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#kilogram"
+    },
+    "batteryCapacity": {
+      "value": 150,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour"
+    },
+    "batteryChemistry": [
+      "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#lithiumIonNMC"
+    ],
+    "hazardousSubstances": [
+      "Lithiumhexafluorophosphat",
+      "Nickelverbindungen",
+      "Kobaltverbindungen"
+    ],
+    "extinguishingAgent": {
+      "de-DE": "Beispieltext: Hier nennt der Hersteller das geeignete Löschmittel."
+    },
+    "criticalRawMaterials": [
+      "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#lithium",
+      "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#cobalt",
+      "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#nickelBatteryGrade",
+      "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#graphite",
+      "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#manganese",
+      "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#copper"
+    ],
+    "renewableContentShare": {
+      "value": 3,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "minimalVoltage": {
+      "value": 300,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt",
+      "valueRange": {
+        "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+        "lowerBound": -20,
+        "upperBound": 55,
+        "observedCharacteristic": "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature"
+      }
+    },
+    "nominalVoltage": {
+      "value": 400,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt",
+      "valueRange": {
+        "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+        "lowerBound": -20,
+        "upperBound": 55,
+        "observedCharacteristic": "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature"
+      }
+    },
+    "maximumVoltage": {
+      "value": 450,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt",
+      "valueRange": {
+        "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+        "lowerBound": -20,
+        "upperBound": 55,
+        "observedCharacteristic": "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature"
+      }
+    },
+    "originalPowerCapability": {
+      "value": 150000,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+    },
+    "powerLimit": [
+      {
+        "value": 150000,
+        "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt",
+        "valueRange": {
+          "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+          "lowerBound": 10,
+          "upperBound": 45,
+          "observedCharacteristic": "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature"
+        }
+      },
+      {
+        "value": 60000,
+        "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt",
+        "valueRange": {
+          "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+          "lowerBound": -20,
+          "upperBound": 10,
+          "observedCharacteristic": "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature"
+        }
+      }
+    ],
+    "notInUseTemperatureRange": {
+      "notInUseTemperatureRangeTest": {
+        "de-DE": "Beispieltext: Lagerversuch nach fiktiver Prüfvorschrift"
+      },
+      "valueRange": {
+        "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+        "lowerBound": -30,
+        "upperBound": 60,
+        "observedCharacteristic": "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature"
+      }
+    },
+    "internalCellResistance": {
+      "value": 0.001,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm"
+    },
+    "internalPackResistance": {
+      "value": 0.06,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm"
+    },
+    "separateCollectionSymbol": true,
+    "euDeclarationOfConformity": {
+      "language": "de-DE",
+      "resourceTitle": "EU-Konformitätserklärung (Beispiel)",
+      "url": "https://example.com/demo/konformitaet.pdf",
+      "contentType": "application/pdf"
+    },
+    "wasteBatteryPreventionManagementInfo": {
+      "batterySubstancesImpact": {
+        "de-DE": "Beispieltext: Wirkung der enthaltenen Stoffe auf Umwelt und Gesundheit"
+      },
+      "batteryLabelSymbolMeaning": {
+        "de-DE": "Beispieltext: Bedeutung der Symbole auf der Batterie"
+      },
+      "wasteBatterySafetyInstructions": {
+        "de-DE": "Beispieltext: Sicherheitshinweise für Altbatterien"
+      },
+      "wasteBatteryTreatmentFacilities": {
+        "de-DE": "Beispieltext: Behandlungsanlagen für Altbatterien"
+      },
+      "preparationForRepurposingFacilities": {
+        "de-DE": "Beispieltext: Anlagen für die Umnutzung"
+      },
+      "preparationForReuseFacilities": {
+        "de-DE": "Beispieltext: Anlagen für die Wiederverwendung"
+      },
+      "takeBackCollectionPoints": {
+        "de-DE": "Beispieltext: Rücknahmestellen"
+      },
+      "separateCollectionPoints": {
+        "de-DE": "Beispieltext: Sammelstellen"
+      },
+      "endUserRoleInSeparateCollection": {
+        "de-DE": "Beispieltext: Beitrag der Nutzer zur getrennten Sammlung"
+      },
+      "endUserRoleInWastePrevention": {
+        "de-DE": "Beispieltext: Beitrag der Nutzer zur Abfallvermeidung"
+      }
+    },
+    "detailedComposition": {
+      "de-DE": "Beispieltext: Kathode NMC, Anode Graphit, Elektrolyt mit Lithiumsalz"
+    },
+    "sparePartReplacementDetails": {
+      "language": "de-DE",
+      "resourceTitle": "Ersatzteilliste (Beispiel)",
+      "url": "https://example.com/demo/ersatzteile.pdf",
+      "contentType": "application/pdf"
+    },
+    "dismantlingInformation": {
+      "language": "de-DE",
+      "resourceTitle": "Demontageanleitung (Beispiel)",
+      "url": "https://example.com/demo/demontage.pdf",
+      "contentType": "application/pdf"
+    },
+    "safetyMeasures": {
+      "language": "de-DE",
+      "resourceTitle": "Sicherheitsmaßnahmen (Beispiel)",
+      "url": "https://example.com/demo/sicherheit.pdf",
+      "contentType": "application/pdf"
+    },
+    "complianceTestReportResults": {
+      "language": "de-DE",
+      "resourceTitle": "Prüfbericht (Beispiel)",
+      "url": "https://example.com/demo/pruefbericht.pdf",
+      "contentType": "application/pdf"
+    },
+    "batteryStatus": "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-status#original",
+    "expectedLifetimeCycles": 1500,
+    "cycleLifeReferenceTest": {
+      "de-DE": "Beispieltext: Zyklentest nach fiktiver Prüfvorschrift"
+    },
+    "capacityExhaustionThreshold": {
+      "value": 80,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "initialRoundTripEnergyEfficiency": {
+      "value": 95,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "roundTripEfficiencyAtHalfCycleLife": {
+      "value": 92,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "cycleLifeChargeCRate": {
+      "value": 0.5,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#reciprocalHour"
+    },
+    "ratedCapacity": {
+      "value": 150,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour"
+    },
+    "capacityFade": {
+      "value": 2,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "powerCapability": {
+      "value": 147000,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+    },
+    "powerFade": {
+      "value": 2,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "internalResistance": {
+      "value": 0.0612,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm"
+    },
+    "internalResistanceIncrease": {
+      "value": 2,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "expectedLifetimeCyclesRest": 1500,
+    "expectedLifetimeYears": 15,
+    "stateOfCertifiedEnergy": {
+      "value": 98,
+      "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+    },
+    "stateOfChargeHistogram": [
+      {
+        "binRangeUnit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent",
+        "binValueUnit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#hour",
+        "bin": [
+          {
+            "lowerBound": 0,
+            "upperBound": 20,
+            "binValue": 200
+          },
+          {
+            "lowerBound": 20,
+            "upperBound": 50,
+            "binValue": 1900
+          },
+          {
+            "lowerBound": 50,
+            "upperBound": 80,
+            "binValue": 3000
+          },
+          {
+            "lowerBound": 80,
+            "upperBound": 100,
+            "binValue": 900
+          }
+        ]
+      }
+    ],
+    "environmentalConditionHistogramSet": {
+      "environmentalConditionHistogram": [
+        {
+          "observedCharacteristic": "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature",
+          "binRangeUnit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+          "binValueUnit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#hour",
+          "bin": [
+            {
+              "lowerBound": -20,
+              "upperBound": 0,
+              "binValue": 300
+            },
+            {
+              "lowerBound": 0,
+              "upperBound": 25,
+              "binValue": 4200
+            },
+            {
+              "lowerBound": 25,
+              "upperBound": 45,
+              "binValue": 1500
+            }
+          ]
+        }
+      ]
+    },
+    "negativeEvents": {
+      "de-DE": "Beispieltext: keine Tiefentladung, kein Unfall gemeldet"
+    },
+    "numberOfChargingCycles": [
+      120
+    ],
+    "numberOfDischargingCycles": [
+      120
+    ]
+  },
+  "later": {
+    "carbonFootprint": {
+      "valueKgCo2ePerKwh": 70
+    },
+    "recycledContent": {
+      "cobaltPercent": 10,
+      "lithiumPercent": 4,
+      "nickelPercent": 5
+    },
+    "dueDiligence": {
+      "companiesFrom": "2027-08-18",
+      "reportTitle": "Bericht zu Sorgfaltspflichten in der Lieferkette (Beispiel)"
+    }
+  },
+  "voluntary": {
+    "rawMaterialOrigins": [
+      {
+        "material": "lithium",
+        "country": "CHL"
+      },
+      {
+        "material": "cobalt",
+        "country": "COD"
+      },
+      {
+        "material": "nickel",
+        "country": "IDN"
+      },
+      {
+        "material": "graphite",
+        "country": "CHN"
+      }
+    ]
+  }
+}
