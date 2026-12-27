@@ -14,6 +14,8 @@ export interface MandatoryData {
     manufacturingRegion?: string;
   };
   batteryWeight: { value: number; unit: string };
+  batteryCapacity: { value: number; unit: string }; // Ah in the demo pass
+  nominalVoltage: { value: number; unit: string };
   [field: string]: unknown;
 }
 
@@ -25,7 +27,8 @@ export interface LaterData {
     lithiumPercent: number;
     nickelPercent: number;
   };
-  dueDiligence: { applicableFrom: string; reportTitle: string };
+  /** Start date for companies. The date for the passport entry is unclear, see the page. */
+  dueDiligence: { companiesFrom: string; reportTitle: string };
 }
 
 export type RawMaterial = "lithium" | "cobalt" | "nickel" | "graphite";

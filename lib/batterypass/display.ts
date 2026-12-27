@@ -26,19 +26,22 @@ export const FIELD_LABELS: Record<string, string> = {
   notInUseTemperatureRange: "Temperaturbereich bei Nichtgebrauch",
   internalCellResistance: "Innenwiderstand der Zelle",
   internalPackResistance: "Innenwiderstand des Batteriepacks",
-  expectedLifetimeCyclesRest: "Erwartete verbleibende Ladezyklen",
+  // Neither field means remaining cycles. The Commission's data point list (v4, 2026-11-19)
+  // has the expected lifetime twice: no. 31 public, no. 59 restricted, under reference
+  // conditions. The labels follow the access rights in the schema.
+  expectedLifetimeCyclesRest: "Erwartete Lebensdauer in Ladezyklen",
   cycleLifeReferenceTest: "Referenztest zur Zyklenlebensdauer",
   cycleLifeChargeCRate: "C-Rate beim Zyklentest (Laden)",
   capacityExhaustionThreshold: "Schwelle für erschöpfte Kapazität",
-  initialRoundTripEnergyEfficiency: "Energieeffizienz zu Beginn",
-  roundTripEfficiencyAtHalfCycleLife: "Energieeffizienz zur halben Lebensdauer",
+  initialRoundTripEnergyEfficiency: "Wirkungsgrad zu Beginn (Laden und Entladen)",
+  roundTripEfficiencyAtHalfCycleLife: "Wirkungsgrad zur halben Lebensdauer",
   digitalProductPassportId: "Kennung des Produktpasses",
   uniqueProductIdentifier: "Eindeutige Produktkennung",
   granularity: "Ebene des Passes",
   dppStatus: "Status des Passes",
   lastUpdate: "Letzte Aktualisierung",
   contentSpecificationIds: "Inhaltsspezifikation",
-  registrantIdentity: "Registrierende Stelle",
+  registrantIdentity: "Für die Registrierung verantwortlich",
   batteryStatus: "Status der Batterie",
   detailedComposition: "Genaue Zusammensetzung",
   sparePartReplacementDetails: "Ersatzteile",
@@ -51,8 +54,8 @@ export const FIELD_LABELS: Record<string, string> = {
   powerFade: "Leistungsverlust",
   internalResistance: "Innenwiderstand",
   internalResistanceIncrease: "Anstieg des Innenwiderstands",
-  expectedLifetimeCycles: "Erwartete Lebensdauer in Zyklen",
-  expectedLifetimeYears: "Erwartete Lebensdauer in Jahren",
+  expectedLifetimeCycles: "Erwartete Lebensdauer in Ladezyklen (unter Referenzbedingungen)",
+  expectedLifetimeYears: "Erwartete Lebensdauer in Jahren (unter Referenzbedingungen)",
   stateOfCertifiedEnergy: "Zustand der zertifizierten Energie (SOCE)",
   stateOfChargeHistogram: "Verteilung des Ladezustands",
   environmentalConditionHistogramSet: "Verteilung der Temperatur",
@@ -87,7 +90,7 @@ const UNITS: Record<string, string> = {
 const TERMS: Record<string, string> = {
   active: "aktiv",
   item: "einzelne Batterie",
-  original: "Originalzustand",
+  original: "Original (nicht aufgearbeitet)",
   electricVehicleBattery: "Batterie für Elektrofahrzeuge",
   lithiumIonNMC: "Lithium-Ionen (NMC)",
   lithium: "Lithium",
@@ -139,7 +142,10 @@ export function formatValue(value: unknown): string {
     return `${range(object as unknown as Bounds)} ${unitSymbol(object.unit)}`;
   }
   if ("value" in object && "unit" in object) {
-    const base = `${formatValue(object.value)} ${unitSymbol(object.unit)}`;
+    const inKilowatts = unitSymbol(object.unit) === "W" && Number(object.value) >= 1000;
+    const base = inKilowatts
+      ? `${number.format(Number(object.value) / 1000)} kW`
+      : `${formatValue(object.value)} ${unitSymbol(object.unit)}`;
     return object.valueRange ? `${base} (bei ${formatValue(object.valueRange)})` : base;
   }
   if ("bin" in object) {
@@ -153,4 +159,9 @@ export function formatValue(value: unknown): string {
       .join("; ");
   }
   return Object.values(object).map(formatValue).join("; ");
+}
+
+/** Energy content in kWh. Not a field of the passport: capacity [Ah] x nominal voltage [V]. */
+export function energyKwh(capacityAh: number, nominalVoltage: number): number {
+  return (capacityAh * nominalVoltage) / 1000;
 }

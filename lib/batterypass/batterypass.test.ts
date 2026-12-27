@@ -2,7 +2,7 @@ import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 import schema from "@/data/schema/batterypass-3.0.0/EV_3.0.0.json";
 import { DEMO_LINK, DEMO_PASS, findBatteryPass } from "./demo";
-import { FIELD_LABELS, formatRounded, formatValue, isPublicField } from "./display";
+import { energyKwh, FIELD_LABELS, formatRounded, formatValue, isPublicField } from "./display";
 import { CHECKLIST, scoreBatteryPass } from "./score";
 import { batteryPassToSupplyChain } from "./toSupplyChain";
 
@@ -142,6 +142,17 @@ describe("display", () => {
     expect(formatValue(mandatory.batteryWeight)).toBe("400 kg");
     expect(formatValue(mandatory.nominalVoltage)).toBe("400 V (bei -20 bis 55 °C)");
     expect(formatValue(mandatory.stateOfChargeHistogram)).toContain("0 bis 20 %: 200 h");
+  });
+
+  it("shows large power values in kW and computes the energy content", () => {
+    expect(formatValue(mandatory.powerCapability)).toBe("147 kW");
+    expect(energyKwh(mandatory.batteryCapacity.value, mandatory.nominalVoltage.value)).toBe(60);
+  });
+
+  it("shows the public and the restricted lifetime, never remaining cycles", () => {
+    expect(isPublicField("expectedLifetimeCyclesRest")).toBe(true);
+    expect(isPublicField("expectedLifetimeCycles")).toBe(false);
+    expect(mandatory.expectedLifetimeCyclesRest).toBe(mandatory.expectedLifetimeCycles);
   });
 
   it("rounds to two significant digits", () => {

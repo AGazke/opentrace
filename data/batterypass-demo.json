@@ -242,7 +242,7 @@
       "value": 2,
       "unit": "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
     },
-    "expectedLifetimeCyclesRest": 1380,
+    "expectedLifetimeCyclesRest": 1500,
     "expectedLifetimeYears": 15,
     "stateOfCertifiedEnergy": {
       "value": 98,
@@ -322,7 +322,7 @@
       "nickelPercent": 5
     },
     "dueDiligence": {
-      "applicableFrom": "2027-08-18",
+      "companiesFrom": "2027-08-18",
       "reportTitle": "Bericht zu Sorgfaltspflichten in der Lieferkette (Beispiel)"
     }
   },

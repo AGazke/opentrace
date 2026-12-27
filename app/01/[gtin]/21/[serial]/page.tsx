@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { DEMO_LINK, findBatteryPass } from "@/lib/batterypass/demo";
 import {
+  energyKwh,
   FIELD_LABELS,
   formatDate,
   formatRounded,
@@ -29,6 +30,10 @@ export const metadata: Metadata = {
 };
 
 const REGULATION_URL = "https://eur-lex.europa.eu/eli/reg/2023/1542/oj";
+const DATA_POINTS_URL =
+  "https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital+Batteries+Passport+-+data+point+by+category.pdf";
+const FAQ_URL =
+  "https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en";
 const DATA_MODEL_URL = "https://git.gefeg.com/bp/BatteryPassDataModel";
 
 /** Shown directly. All other mandatory fields are in the expandable lists. */
@@ -91,6 +96,14 @@ export default async function BatteryPassPage({
           </p>
         </header>
 
+        <Section title="Was ist ein Batteriepass?">
+          <p>
+            Ein Batteriepass ist ein digitaler Datensatz zu einer einzelnen Batterie. Ein
+            QR-Code auf der Batterie führt dorthin. Der Pass zeigt zum Beispiel, wer die
+            Batterie hergestellt hat, was sie enthält und wie sie entsorgt wird.
+          </p>
+        </Section>
+
         <Section title="Pflicht ab 18.02.2027">
           {/* TODO(M5): re-check date before launch */}
           <p>
@@ -100,9 +113,18 @@ export default async function BatteryPassPage({
             <ExternalLink href={REGULATION_URL}>
               Artikel 77 der Verordnung (EU) 2023/1542
             </ExternalLink>
-            .
+            . Die Pflicht gilt für Batterien, die ab diesem Tag auf den Markt kommen. Die
+            Beispielbatterie kam schon 2026 auf den Markt und bräuchte noch keinen Pass.
           </p>
-          <DataList rows={rows(HIGHLIGHTS)} />
+          <DataList
+            rows={[
+              ...rows(HIGHLIGHTS),
+              [
+                "Energieinhalt (berechnet: Kapazität mal Nennspannung)",
+                `${formatValue(energyKwh(mandatory.batteryCapacity.value, mandatory.nominalVoltage.value))} kWh`,
+              ],
+            ]}
+          />
           <Expandable title={`Weitere öffentliche Pflichtangaben (${furtherPublic.length})`}>
             <DataList rows={rows(furtherPublic)} />
           </Expandable>
@@ -134,11 +156,20 @@ export default async function BatteryPassPage({
                   `Nickel ${formatValue(later.recycledContent.nickelPercent)} %`,
               ],
               [
-                `Sorgfaltspflichten (ab ${formatDate(later.dueDiligence.applicableFrom)})`,
+                "Sorgfaltspflichten in der Lieferkette",
                 later.dueDiligence.reportTitle,
               ],
             ]}
           />
+          {/* TODO(M5): re-check both dates before launch, the Commission's sources disagree */}
+          <p>
+            Die Sorgfaltspflichten gelten für Unternehmen ab dem{" "}
+            {formatDate(later.dueDiligence.companiesFrom)}. Ab wann der Bericht dazu im Pass
+            stehen muss, beantwortet die EU-Kommission unterschiedlich: Ihre{" "}
+            <ExternalLink href={DATA_POINTS_URL}>Liste der Datenpunkte</ExternalLink> nennt
+            den 18.08.2028, ihre <ExternalLink href={FAQ_URL}>FAQ</ExternalLink> den August
+            2027.
+          </p>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             Der CO₂-Fußabdruck gilt für die Batterie selbst und ist keine
             Transportschätzung von OpenTrace.
@@ -170,7 +201,8 @@ export default async function BatteryPassPage({
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             Methode: Luftlinie mal Emissionsfaktor. Innerhalb eines Kontinents wird ein
             Lkw angenommen, sonst ein Containerschiff. Untergrenze heißt: Der echte
-            Seeweg ist länger als die Luftlinie. Länder sind auf ihren Mittelpunkt
+            Seeweg ist länger als die Luftlinie. Landwege zum und vom Hafen sind nicht
+            eigens berechnet. Länder sind auf ihren Mittelpunkt
             reduziert.
           </p>
         </Section>
