@@ -8,7 +8,7 @@ const familjen = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["lati
 export const metadata: Metadata = {
   title: "OpenTrace",
   description:
-    "Produkt scannen und die Lieferkette sehen: Karte, CO₂-Schätzung des Transports und Transparenz-Score.",
+    "Lebensmittel scannen und sehen, was zur Herkunft angegeben ist, was angegeben sein muss und was fehlt.",
 };
 
 export const viewport: Viewport = { viewportFit: "cover" };

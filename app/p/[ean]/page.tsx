@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { Loading, ProductResult } from "@/components/ProductResult";
 
 export const metadata: Metadata = {
-  title: "Lieferkette | OpenTrace",
-  description: "Stationen, geschätztes CO₂ des Transports und Transparenz-Score eines Produkts.",
+  title: "Herkunfts-Check | OpenTrace",
+  description: "Was zur Herkunft eines Produkts angegeben ist, was angegeben sein muss und was fehlt.",
 };
 
 /**

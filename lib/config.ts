@@ -12,7 +12,7 @@ export const DEFAULT_SALE_LOCATION = {
 /** Example products for the start page and test fixtures (SPEC.md section 14). */
 export const EXAMPLE_PRODUCTS = [
   { ean: "20095291", label: "J. D. Gross Zartbitter" },
-  { ean: "3760091722508", label: "Ethiquable 85 % Madagaskar" },
-  { ean: "8076809513746", label: "Barilla Pesto alla Genovese" },
+  { ean: "8001250220011", label: "De Cecco Olivenöl" }, // only "EU" is stated
+  { ean: "4023300900906", label: "Langnese Wildblütenhonig" }, // origin required, no entry
   { ean: "3017620422003", label: "Nutella" }, // counterexample with many gaps
 ] as const;

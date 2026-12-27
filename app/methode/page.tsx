@@ -14,13 +14,15 @@ import {
   TRUCK_G_PER_TKM,
 } from "@/lib/co2/factors";
 import type { TradeLane } from "@/lib/co2/lanes";
+import { formatIsoDate } from "@/lib/format";
 import { PALETTES, paletteStyle } from "@/lib/journey/palette";
+import { ORIGIN_RULES } from "@/lib/rules";
 import { SCORE_CRITERIA } from "@/lib/score";
 import qrCode from "@/public/batterypass-demo-qr.png";
 
 export const metadata: Metadata = {
   title: "Methode und Quellen | OpenTrace",
-  description: "Wie OpenTrace Stationen findet, CO₂ schätzt und den Transparenz-Score berechnet.",
+  description: "Wie OpenTrace die Herkunft einordnet, Stationen findet, CO₂ schätzt und den Transparenz-Score berechnet.",
 };
 
 const LANE_NAMES: Record<TradeLane, string> = {
@@ -82,6 +84,36 @@ export default function MethodPage() {
             </dl>
           </Section>
 
+          <Section title="Wann die Herkunft Pflicht ist">
+            <p>
+              Ob die Herkunft auf der Packung stehen muss, hängt von der Produktart ab. OpenTrace
+              liest sie aus den Kategorien bei Open Food Facts und vergleicht den Eintrag mit einer
+              Regel. Die Regeln sind im Gesetzestext nachgelesen, keine KI entscheidet mit.
+            </p>
+            <ul className="divide-y-2 divide-ink/15 rounded-2xl bg-white px-4">
+              {ORIGIN_RULES.map(({ rule }) => (
+                <li key={rule.id} className="flex flex-col gap-1 py-3">
+                  <span className="font-semibold">{rule.productGroup}</span>
+                  <span>{rule.requirement}</span>
+                  {rule.sources.map(({ label, url, checkedOn }) => (
+                    <span key={url} className="text-base">
+                      <ExternalLink href={url}>{label}</ExternalLink>, geprüft am{" "}
+                      {formatIsoDate(checkedOn)}
+                    </span>
+                  ))}
+                </li>
+              ))}
+            </ul>
+            <p>
+              Alle anderen Produkte zeigt OpenTrace als „Nicht eingeordnet“. Das gilt auch, wenn Name
+              oder Zutaten nicht zur Kategorie passen, und für Mischprodukte wie Müsli mit Honig.
+            </p>
+            <p>
+              Fehlt eine Pflichtangabe in der Datenbank, kann sie trotzdem auf der Packung stehen.
+              OpenTrace stellt keinen Rechtsverstoß fest und ist keine Rechtsberatung.
+            </p>
+          </Section>
+
           <Section title="Vom Strichcode zur Kette">
             <p>
               Die Nummer unter dem Strichcode führt zum Eintrag bei Open Food Facts, einer offenen
@@ -100,7 +132,8 @@ export default function MethodPage() {
             </p>
             <p>
               Die Farbe einer Ergebnisseite steht für den Kontinent der ersten bekannten Station.
-              Grau heißt: Es gibt keine Angabe.
+              Steht dort nur
+              „EU“, gilt Europa. Grau heißt: Es ist kein Land bekannt.
             </p>
           </Section>
         </div>

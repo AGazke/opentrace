@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "OpenTrace",
     short_name: "OpenTrace",
-    description: "Produkt scannen und die Lieferkette sehen",
+    description: "Produkt scannen und die Herkunft prüfen",
     lang: "de",
     start_url: "/",
     display: "standalone",

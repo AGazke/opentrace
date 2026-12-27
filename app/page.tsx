@@ -13,15 +13,18 @@ import { PALETTES, paletteStyle, type Palette } from "@/lib/journey/palette";
 import jdGross from "@/lib/off/__fixtures__/jd-gross.json";
 import { normalizeProduct } from "@/lib/off/product";
 
-/** What each example shows (SPEC.md section 14) and the colour of its result page. */
+/** What each example shows (SPEC.md section 17) and the colour of its result page. */
 const EXAMPLES: Record<(typeof EXAMPLE_PRODUCTS)[number]["ean"], { text: string; palette: Palette }> = {
   "20095291": {
-    text: "Weit übers Meer, hergestellt in Deutschland",
+    text: "Aus Ecuador übers Meer nach Deutschland",
     palette: PALETTES["South America"],
   },
-  "3760091722508": { text: "Eine Zutat, ein Herkunftsland", palette: PALETTES.Africa },
-  "8076809513746": { text: "Ein kurzer Weg, nur mit dem Lkw", palette: PALETTES.Europe },
-  "3017620422003": { text: "Viele Lücken in den Daten", palette: PALETTES.unknown },
+  "8001250220011": { text: "Als Herkunft steht nur „EU“ da. Reicht das?", palette: PALETTES.Europe },
+  "4023300900906": {
+    text: "Bei Honig ist die Herkunft Pflicht. Kennt die Datenbank sie?",
+    palette: PALETTES.unknown,
+  },
+  "3017620422003": { text: "Viele Zutaten, viele Lücken", palette: PALETTES.unknown },
 };
 
 // The moving text is a real record: Open Food Facts, retrieved on the date in the file.
@@ -73,7 +76,11 @@ export default function Home() {
               </span>
             ))}
           </h1>
-          <div className="flex w-full flex-col items-center gap-5 pt-[clamp(1.375rem,4vh,2.5rem)]">
+          <p className="max-w-[26em] pt-4 text-balance">
+            Scanne ein Lebensmittel und sieh, ob seine Herkunft angegeben ist und ob sie es sein
+            muss.
+          </p>
+          <div className="flex w-full flex-col items-center gap-5 pt-[clamp(1rem,3vh,2rem)]">
             <Scanner demo={DEMO_LINK} />
             <EanForm />
           </div>
@@ -133,8 +140,8 @@ export default function Home() {
       <footer className="bg-ground">
         <div className="wrap flex flex-col gap-4 py-16">
           <p className="max-w-[38em]">
-            OpenTrace zeigt, was ein Produkt über seine Lieferkette verrät und was nicht. Ein
-            Portfolio-Projekt von Adrian Gazke.
+            OpenTrace ist ein Herkunfts-Check für Lebensmittel. Die App sieht nur, was in der
+            Datenbank steht, und ist keine Rechtsberatung. Gebaut von Adrian Gazke.
           </p>
           <p className="max-w-[38em] text-base">
             Produktdaten:{" "}

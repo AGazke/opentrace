@@ -1,13 +1,13 @@
 # OpenTrace
 
-Scan a product with your phone and see its supply chain: stations on a map, an estimate of the transport CO₂, and a transparency score that shows what is disclosed and what is missing.
+Scan a grocery product with your phone and see three things: what is stated about its origin, whether the law requires it, and what is missing. Below that: the supply chain on a map, an estimate of the transport CO₂, and a transparency score.
 
 **Live: [opentrace-scan.vercel.app](https://opentrace-scan.vercel.app)** (interface in German, best on a phone)
 
 <p>
-  <img src="docs/images/result.png" width="24%" alt="Result page of a chocolate bar: 85 of 100 points, 14 g CO₂e as a lower-bound estimate">
+  <img src="docs/images/result.png" width="24%" alt="Result page of a chocolate bar: origin stated, Ecuador">
   <img src="docs/images/map.png" width="24%" alt="Map with the line from Ecuador to Peine, Germany">
-  <img src="docs/images/gaps.png" width="24%" alt="Result page of Nutella: 40 of 100 points, no CO₂ estimate possible">
+  <img src="docs/images/gaps.png" width="24%" alt="Result page of a honey: origin is mandatory but missing in the database, with the legal source">
   <img src="docs/images/battery-passport.png" width="24%" alt="Example battery passport with a banner that marks all values as example data">
 </p>
 
@@ -24,9 +24,9 @@ One rule shapes the whole app: **nothing is invented.** Every value carries a la
 | Example | EAN | Shows | Score |
 |---|---|---|---|
 | [J. D. Gross dark chocolate](https://opentrace-scan.vercel.app/p/20095291) | 20095291 | Ecuador to Peine, by sea | 85 |
-| [Ethiquable 85 % Madagascar](https://opentrace-scan.vercel.app/p/3760091722508) | 3760091722508 | Madagascar to Gers, by sea | 85 |
-| [Barilla Pesto alla Genovese](https://opentrace-scan.vercel.app/p/8076809513746) | 8076809513746 | short way by truck | 85 |
-| [Nutella](https://opentrace-scan.vercel.app/p/3017620422003) | 3017620422003 | counterexample: no origin, no production site, so no line and no CO₂ value | 40 |
+| [De Cecco olive oil](https://opentrace-scan.vercel.app/p/8001250220011) | 8001250220011 | only "EU" is stated, which the rule for virgin olive oil allows | 40 |
+| [Langnese honey](https://opentrace-scan.vercel.app/p/4023300900906) | 4023300900906 | origin is mandatory, but not in the database | 30 |
+| [Nutella](https://opentrace-scan.vercel.app/p/3017620422003) | 3017620422003 | no origin and no checked rule, so the gap is shown without a judgement | 40 |
 | [Battery passport](https://opentrace-scan.vercel.app/01/09506000134352/21/DEMO0001) | QR code on the [method page](https://opentrace-scan.vercel.app/methode) | fictional passport, all values are example data | own checklist |
 
 Scores as of 27 December 2026. They change when the Open Food Facts entry changes.
@@ -46,6 +46,7 @@ Open Food Facts API
 lib/chain            pure TypeScript, runs in the browser
   ├─ lib/off         checks which entries are usable
   ├─ lib/geo         countries, a few known places, distances
+  ├─ lib/rules       is the origin mandatory for this kind of product?
   ├─ lib/co2         distance × emission factor
   └─ lib/score       weighted checklist
   │
@@ -61,6 +62,19 @@ Design decisions:
 - **The chain is built in the browser**, so the user's location never has to reach a server. It is only requested after a tap and rounded to about 10 km.
 - **An own map instead of a map service.** Most places are only known as a country. A street map would suggest precision the data does not have.
 - **No database, no accounts, no API keys, no cookies.**
+
+## Origin check
+
+`lib/rules` compares the origin entry with a table of legal rules. Each rule names its legal source and the date on which the wording was read. So far there are two:
+
+| Product group | Rule | Source |
+|---|---|---|
+| Virgin and extra virgin olive oil | origin is mandatory, a reference to the EU is enough | [Regulation (EU) 2022/2104, Art. 8](https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj) |
+| Honey | country of origin is mandatory, for blends with shares; older stock may still say "EU" or "non-EU" | [Directive (EU) 2024/1438](https://eur-lex.europa.eu/eli/dir/2024/1438/oj) and the German [HonigV](https://www.gesetze-im-internet.de/honigv_2004/BJNR009200004.html) |
+
+The product group comes from the Open Food Facts categories. If name, ingredients or other categories contradict it, no rule applies and the app says so. A table instead of an AI model, because every statement about a duty has to be verifiable and the same every time.
+
+A missing entry never means that a producer breaks the law: the information can still be on the pack. This is not legal advice.
 
 ## CO₂ estimate
 

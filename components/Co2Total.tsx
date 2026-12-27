@@ -5,7 +5,15 @@ import type { SupplyChain } from "@/lib/types";
 import { ProvenanceBadge } from "./ProvenanceBadge";
 
 /** The number for the top of the page. Without a total it names the reasons, never a zero. */
-export function Co2Total({ chain, reasons }: { chain: SupplyChain; reasons: string[] }) {
+export function Co2Total({
+  chain,
+  reasons,
+  compact = false,
+}: {
+  chain: SupplyChain;
+  reasons: string[];
+  compact?: boolean; // smaller number, for pages where another answer comes first
+}) {
   const { co2eTotal, legs, stations } = chain;
   if (!co2eTotal) {
     return (
@@ -29,7 +37,9 @@ export function Co2Total({ chain, reasons }: { chain: SupplyChain; reasons: stri
   return (
     <div className="flex flex-col items-start gap-2">
       <p>
-        <span className="block text-[clamp(3.25rem,9vw,6.5rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+        <span
+          className={`block font-bold tracking-[-0.045em] ${compact ? "title-lg" : "text-[clamp(3.25rem,9vw,6.5rem)] leading-[0.95]"}`}
+        >
           {formatRange(co2eTotal.minG, co2eTotal.maxG)} g
         </span>
         <span className="block pt-1">CO₂e für den Transport{chain.product.quantityG ? ` von ${new Intl.NumberFormat("de-DE").format(chain.product.quantityG)} g Ware` : ""}</span>

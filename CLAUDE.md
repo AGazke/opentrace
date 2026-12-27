@@ -1,6 +1,6 @@
 # OpenTrace (CLAUDE.md)
 
-Herkunfts-Check für Verbraucher: ein Produkt mit dem Handy scannen und sehen, was zur Herkunft angegeben ist, was angegeben sein muss und was fehlt. Dazu die Lieferkette auf einer Karte mit geschätztem CO₂ des Transports. Die Einordnung nach Pflicht ist für natives Olivenöl und Honig in `lib/rules` gebaut, in der Oberfläche aber noch nicht sichtbar (SPEC Abschnitt 17). Gebaut von Adrian Gazke (M.Sc. Technisch orientierte BWL, Schwerpunkt SCM und KI-Agenten) als eigenes Produkt mit öffentlichem Code.
+Herkunfts-Check für Verbraucher: ein Produkt mit dem Handy scannen und sehen, was zur Herkunft angegeben ist, was angegeben sein muss und was fehlt. Dazu die Lieferkette auf einer Karte mit geschätztem CO₂ des Transports. Die Einordnung nach Pflicht gibt es für natives Olivenöl und Honig (Regeln in `lib/rules`, SPEC Abschnitt 17). Gebaut von Adrian Gazke (M.Sc. Technisch orientierte BWL, Schwerpunkt SCM und KI-Agenten) als eigenes Produkt mit öffentlichem Code.
 
 @docs/MISSION.md
 
