@@ -18,9 +18,9 @@ Recherchestand 26.12.2026. Vermerk "sekundär" heißt: vor Übernahme in die REA
 |---|---|---|
 | Batteriepass | Pflicht ab 18.02.2027 nach Art. 77 VO (EU) 2023/1542 für Batterien von Elektrofahrzeugen, leichten Verkehrsmitteln (LMT) und Industriebatterien über 2 kWh. Sorgfaltspflichten in der Lieferkette per VO (EU) 2025/1561 auf 18.08.2027 verschoben. EU-Register für Produktpässe seit 20.07.2026 in Betrieb. Eine Verschiebung des Batteriepasses ist nicht beschlossen, eine Änderung der Verordnung (COM(2025) 981) wird noch verhandelt. Termin kurz vor der Veröffentlichung erneut prüfen. | [VO (EU) 2023/1542](https://eur-lex.europa.eu/eli/reg/2023/1542/oj), [VO (EU) 2025/1561](https://eur-lex.europa.eu/eli/reg/2025/1561/oj), [EU-Kommission](https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en) |
 | ESPR und digitaler Produktpass | Arbeitsplan 2025 bis 2030 (COM(2025) 187, April 2025). Erster produktspezifischer delegierter Rechtsakt (Eisen und Stahl) indikativ Q4 2026, Textilien 2027. Pflicht jeweils frühestens 18 Monate nach Inkrafttreten. Bis Mitte Dezember 2026 keine Verabschiedung gefunden. | sekundär, z. B. [digital-link.com](https://digital-link.com/guides/espr-working-plan-2025-2030/), [renoon](https://www.renoon.com/blog/delegated-acts-for-digital-product-passport-explainer-and-current-status) |
-| Battery-Pass-Datenmodell | Version 3.0.0, Lizenz CC BY, liegt als JSON-Schema vor und folgt den Datenstrukturen des EU-Registers. Laut README noch in Arbeit. CO₂-Fußabdruck, Recyclinganteil und Sorgfaltspflichten sind nicht enthalten, weil sie ab Februar 2027 noch nicht verlangt werden. Vorgänger 1.2.0 wird nicht mehr gepflegt. | [git.gefeg.com/bp/BatteryPassDataModel](https://git.gefeg.com/bp/BatteryPassDataModel), [Änderungsprotokoll 3.0.0](https://git.gefeg.com/bp/BatteryPassDataModel/-/raw/main/AdditionalDocuments/Changelog/changelog_v3.0.0.md) |
+| Battery-Pass-Datenmodell | Version 3.0.0, Lizenz CC BY 4.0, BatteryPass-Ready Consortium, liegt als JSON-Schema vor und folgt den Datenstrukturen des EU-Registers. Laut README noch in Arbeit. CO₂-Fußabdruck, Recyclinganteil und Sorgfaltspflichten sind nicht enthalten, weil sie ab Februar 2027 noch nicht verlangt werden. Vorgänger 1.2.0 wird nicht mehr gepflegt. | [git.gefeg.com/bp/BatteryPassDataModel](https://git.gefeg.com/bp/BatteryPassDataModel), [Änderungsprotokoll 3.0.0](https://git.gefeg.com/bp/BatteryPassDataModel/-/raw/main/AdditionalDocuments/Changelog/changelog_v3.0.0.md) |
 | GS1 Digital Link | URI-Syntax Version 1.7.0. | [GS1](https://ref.gs1.org/standards/digital-link/uri-syntax/) |
-| Open Food Facts API | API v3, aktuell v3.6: `GET /api/v3.6/product/{ean}.json?fields=...`. v2 gilt als veraltet. Eigener User-Agent Pflicht (`App/Version (Kontakt)`). Limit 15 Produktabfragen pro Minute und IP, Suche 10 pro Minute. | [OFF API-Doku](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
+| Open Food Facts API | API v3, aktuell v3.6: `GET /api/v3.6/product/{ean}.json?fields=...`. v2 gilt als veraltet. v3.6 liefert Produktionsort und Betriebscode nur als Listen (`manufacturing_places_tags`, `emb_codes_tags`), geprüft am 27.12.2026. Eigener User-Agent Pflicht (`App/Version (Kontakt)`). Limit 15 Produktabfragen pro Minute und IP, Suche 10 pro Minute. | [OFF API-Doku](https://openfoodfacts.github.io/openfoodfacts-server/api/) |
 | Lizenz Open Food Facts | Datenbank ODbL, Inhalte DbCL, Bilder CC BY-SA. Pflicht: Lizenz nennen, Open Food Facts als Quelle nennen, bei Einzelprodukten auf die Produktseite verlinken. Daten ohne Gewähr. | [OFF Terms of use](https://world.openfoodfacts.org/terms-of-use) |
 | Vercel Hobby-Plan | Nur für private oder nicht kommerzielle Nutzung. Passt für ein Portfolio-Projekt ohne Einnahmen (eigene Einschätzung). | [Vercel Terms](https://vercel.com/legal/terms) |
 | GLEC Framework | Version 3.3 vom Oktober 2026 ersetzt v3.1. Methode für Transportemissionen (Grundlage für ISO 14083). Nutzung mit Quellenangabe für nicht kommerzielle Zwecke erlaubt. Die verwendeten Werte stehen in Abschnitt 7. | [GLEC Framework, Smart Freight Centre](https://smartfreightcentre.org/page/glec) |
@@ -151,12 +151,12 @@ export interface Co2Range {
 
 /** Source text that no rule understands. Shown as is, marked "nicht ausgewertet". */
 export interface UnparsedValue {
-  field: string; // e.g. "emb_codes"
+  field: string; // e.g. "emb_codes_tags"
   value: string; // original text, e.g. an FSC code
 }
 
 export interface Gap {
-  field: string; // e.g. "manufacturing_places"
+  field: string; // e.g. "manufacturing_places_tags"
   label: string; // e.g. "Produktionsort"
   weight: number; // points missing
 }
@@ -199,22 +199,24 @@ export interface OriginClassification {
 | Station | Quelle | Regel |
 |---|---|---|
 | Herkunft (`origin`) | `origins_tags` | eine Station je erkanntem Land |
-| Verarbeitung (`processing`) | `manufacturing_places` | bekannter Ort aus der Ortstabelle, sonst Land aus dem Text, sonst Lücke |
-| Verpacker (`packing`) | `emb_codes` | gültiger Betriebscode (z. B. `DE BY 123 EG`) gibt das Land; nur wenn keine Verarbeitung gefunden wurde |
+| Verarbeitung (`processing`) | `manufacturing_places_tags` | bekannter Ort aus der Ortstabelle, sonst Land aus dem Text, sonst Lücke |
+| Verpacker (`packing`) | `emb_codes_tags` | gültiger Betriebscode (z. B. `DE BY 123 EG`) gibt das Land; nur wenn keine Verarbeitung gefunden wurde |
 | Verkauf (`sale`) | Browser-Standort | auf 0,1° gerundet, `precision: "user"`; ohne Freigabe Niederdorla (geografischer Mittelpunkt Deutschlands, 51,16° N, 10,45° O), `precision: "default"` |
 
 **Orte erkennen, ohne Ortssuche:**
 
-- **Ortstabelle** `lib/geo/places.ts`: nur die Produktionsorte der Beispielprodukte (Peine, Département Gers, Parma) mit Koordinaten und Quelle. Gers ist eine Region und trägt `precision: "region"`.
+- **Ortstabelle** `lib/geo/places.ts`: nur die Orte der Beispielprodukte mit Land, Koordinaten und Quelle: Produktionsorte Peine, Département Gers und Parma, dazu das Anbaugebiet Vallée du Sambirano (Madagaskar). Gers ist eine Region und trägt `precision: "region"`.
 - **Ländernamen** kommen in vielen Sprachen vor, zum Beispiel "alemania" oder "Germania". Die Namensliste erzeugt `Intl.DisplayNames` ohne Zusatzpaket.
 - Ein unbekannter Ort mit erkennbarem Land ("Musterstadt, Deutschland") steht auf dem Mittelpunkt des Landes, `precision: "country"`. Ohne erkennbares Land gibt es keine Station.
-- Nennt `manufacturing_places` mehrere Länder, ist die Verarbeitung nicht eindeutig. Es wird keine Station gebildet, der Text erscheint als nicht ausgewertet.
+- Bei der Herkunft zählt ein bekannter Ort als sein Land. `en:madagascar` und `fr:Vallée du Sambirano` ergeben zusammen eine Station.
+- `manufacturing_places_tags` ist eine Liste ohne feste Reihenfolge, zum Beispiel "Deutschland", "Niedersachsen", "Peine (Landkreis)", "Rausch Schokoladen GmbH". Der genaueste erkannte Eintrag gewinnt, unbekannte Einträge stehen in `unparsed`.
+- Nennt `manufacturing_places_tags` mehrere Länder, ist die Verarbeitung nicht eindeutig. Es wird keine Station gebildet, der Text erscheint als nicht ausgewertet.
 
 **Angaben prüfen, bevor sie zählen** (gilt für Kette und Score):
 
 - Platzhalter wie `en:unknown` und `en:unspecified` sowie leere Werte gelten als fehlend.
 - Ländergruppen wie `en:european-union` sind kein Herkunftsland. Sie erscheinen als nicht ausgewertet.
-- `emb_codes` zählt nur in der Form eines Betriebscodes, also Länderkürzel mit Nummer und EG-Zusatz oder das französische `EMB` mit Nummer. Ein FSC-Code ist kein Betriebscode.
+- `emb_codes_tags` zählt nur in der Form eines Betriebscodes, also Länderkürzel mit Nummer und EG-Zusatz oder das französische `EMB` mit Nummer. Ein FSC-Code ist kein Betriebscode.
 - Texte, die keine Regel versteht, stehen im Original in `unparsed` (Phase 2: KI-Einordnung).
 
 **Verbindungen:**
@@ -233,7 +235,7 @@ Gesamt [g]         = kleinster bis größter Weg × Menge [kg]
 
 - **Warum eine Spanne?** Bei mehreren Herkunftsländern nennt die Quelle keine Anteile. Würde man alle Abschnitte addieren, zählte die Ware mehrfach. Eine Gleichverteilung wäre eine Annahme ohne Datengrundlage. Die Spanne reicht vom günstigsten bis zum ungünstigsten Herkunftsland.
 - **Rechenbeispiel (erfundene Zahlen):** Drei Herkunftsländer mit 10, 20 und 30 g/kg bis zum Werk, danach 5 g/kg bis zum Verkauf, Menge 0,2 kg. Ergebnis: (10 + 5) × 0,2 = 3 g bis (30 + 5) × 0,2 = 7 g. Die Summe aller Abschnitte ergäbe fälschlich 13 g.
-- **Wann gibt es einen Gesamtwert?** Nur wenn die Menge in Gramm bekannt ist, jeder Herkunftseintrag ein erkanntes Land ist und jede Herkunft einen vollständigen Weg bis zum Verkauf hat. Sonst bleibt `co2eTotal` leer, und die App nennt den Grund. Mengen in Milliliter werden im MVP nicht umgerechnet.
+- **Wann gibt es einen Gesamtwert?** Nur wenn die Menge in Gramm bekannt ist, jeder Herkunftseintrag als Land oder bekannter Ort erkannt ist und jede Herkunft einen vollständigen Weg bis zum Verkauf hat. Sonst bleibt `co2eTotal` leer, und die App nennt den Grund. Mengen in Milliliter werden im MVP nicht umgerechnet.
 - **Transportmittel je Abschnitt (Annahme):** beide Punkte auf demselben Kontinent: Lkw. Verschiedene Kontinente: Containerschiff. Luftfracht nur bei ausdrücklicher Angabe in den Daten (bei Open Food Facts nie). Bahn ist im Modell vorgesehen, wird im MVP aber nicht angenommen.
 - **Kein eigener Umwegfaktor:** Die GLEC-Standardwerte enthalten schon Zuschläge von 5 % (Lkw) und 15 % (Containerschiff). Ein zweiter GLEC-Umwegfaktor würde sie doppelt zählen.
 
@@ -254,8 +256,8 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es n
 | Feld (OFF) | Bezeichnung in der App | Punkte | Begründung |
 |---|---|---|---|
 | `origins_tags` (mindestens ein erkanntes Land) | Herkunft der Zutaten | 25 | Kern der Lieferkette |
-| `manufacturing_places` (mindestens ein erkannter Ort oder ein erkanntes Land) | Produktionsort | 20 | zweite Station der Kette |
-| `emb_codes` (nur gültiger Betriebscode) | Betriebscode / Verpacker | 15 | amtlich prüfbarer Standort |
+| `manufacturing_places_tags` (mindestens ein erkannter Ort oder ein erkanntes Land) | Produktionsort | 20 | zweite Station der Kette |
+| `emb_codes_tags` (nur gültiger Betriebscode) | Betriebscode / Verpacker | 15 | amtlich prüfbarer Standort |
 | `brands` | Hersteller / Marke | 10 | Verantwortlicher ist erkennbar |
 | `packaging_tags` | Verpackung | 10 | Material und Entsorgung |
 | `labels_tags` | Labels / Zertifikate | 10 | externe Prüfung (Bio, Fairtrade usw.) |
@@ -274,12 +276,12 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es n
 
 | Teil | Beschriftung in der App | Inhalt |
 |---|---|---|
-| `mandatory` | Pflicht ab 18.02.2027 | Teilmenge des Datenmodells 3.0.0, automatisch gegen dessen JSON-Schema geprüft |
+| `mandatory` | Pflicht ab 18.02.2027 | alle Pflichtfelder aus `EV_3.0.0.json`, automatisch gegen dieses JSON-Schema geprüft. Die Seite zeigt davon eine verständliche Auswahl, der Rest ist aufklappbar. |
 | `later` | Kommt später | CO₂-Fußabdruck, Recyclinganteil, Sorgfaltspflichten. Nicht in 3.0.0 enthalten. Nur für die Sorgfaltspflichten nennt die App ein Datum (18.08.2027). |
-| `voluntary` | Freiwillige Beispielangabe | Herkunftsländer der Rohstoffe (Lithium, Kobalt, Nickel, Graphit) für die Karte. In den Materialangaben von 1.2.0 war kein Feld dafür zu finden, für 3.0.0 prüft das Paket C. |
+| `voluntary` | Freiwillige Beispielangabe | Herkunftsländer der Rohstoffe (Lithium, Kobalt, Nickel, Graphit) für die Karte. Das Schema 3.0.0 hat dafür kein eigenes Feld. |
 
 - **Warum diese Teilung?** Sie zeigt ehrlich, was der Pass zum Start verlangt und was erst folgt.
-- **Schema:** 3.0.0 ist noch in Arbeit. Paket C legt die verwendeten Schemadateien mit Quelle, Commit und Abrufdatum im Repo ab. So bleiben die Prüfungen stabil und laufen ohne Netz.
+- **Schema:** 3.0.0 ist noch in Arbeit. Paket C legt `EV_3.0.0.json` mit Quelle, Commit und Abrufdatum im Repo ab, geprüfter Stand ist Commit `7eca232b`. So bleiben die Prüfungen stabil und laufen ohne Netz.
 - **Kennzeichnung:** alle Werte `source: "example"`, Banner "Beispieldaten" auf der ganzen Seite. Werte plausibel, aber erkennbar fiktiv (fiktiver Hersteller). Kein echtes Unternehmen.
 - **GTIN und Seriennummer:** GTIN `09506000134352` (GS1-Beispiel-GTIN aus der Digital-Link-Dokumentation), Seriennummer `DEMO0001`. URL: `/01/09506000134352/21/DEMO0001`.
 - **QR-Code:** `public/batterypass-demo-qr.png`, erzeugt beim Bau, auch auf der Methodenseite zum Abscannen von einem zweiten Gerät.
@@ -296,7 +298,7 @@ Gewichtete Checkliste, Summe 100 Punkte. Ein Feld zählt als erfüllt, wenn es n
 | Beispieldaten | fiktive Demo-Daten (Batteriepass) |
 | KI-Einordnung | von einem KI-Modell eingeordnet (erst Phase 2) |
 
-Quellen- und Lizenzblock auf jeder Ergebnisseite: Open Food Facts (ODbL, Link zum Produkt), Kartendaten OpenStreetMap-Mitwirkende, Kacheln OpenFreeMap, Faktoren GLEC Framework v3.3, Battery-Pass-Datenmodell 3.0.0 (CC BY).
+Quellen- und Lizenzblock auf jeder Ergebnisseite: Open Food Facts (ODbL, Link zum Produkt), Kartendaten OpenStreetMap-Mitwirkende, Kacheln OpenFreeMap, Faktoren GLEC Framework v3.3, Battery-Pass-Datenmodell 3.0.0 (BatteryPass-Ready Consortium, CC BY 4.0).
 
 Texte: sachlich, keine Gedankenstriche, keine Werbefloskeln.
 
@@ -343,7 +345,7 @@ Regel: Kein Paket ändert `lib/types.ts` im eigenen Branch. Änderungswünsche g
   | Barilla Pesto alla Genovese | 8076809513746 | Italien | Parma | 85 | kurzer Weg mit dem Lkw |
   | Nutella (Gegenbeispiel) | 3017620422003 | keine Angabe | keine Angabe | 40 | viele Lücken |
 
-  Angaben aus einem Abruf bei Open Food Facts am 26.12.2026, Score danach erwartet und noch nicht mit Code berechnet.
+  Angaben aus einem Abruf bei Open Food Facts am 26.12.2026, Score danach von Hand bestimmt und noch nicht mit Code berechnet. Am 27.12.2026 erneut abgerufen und bestätigt.
 - Jeder angezeigte Wert trägt die richtige Kennzeichnung (Abschnitt 10)
 - Vitest-Tests für `lib/*` grün
 - Quellen aus Abschnitt 2 gegen Primärquellen geprüft

@@ -52,12 +52,12 @@ export interface Co2Range {
 
 /** Source text that no rule understands. Shown as is, marked "nicht ausgewertet". */
 export interface UnparsedValue {
-  field: string; // e.g. "emb_codes"
+  field: string; // e.g. "emb_codes_tags"
   value: string; // original text, e.g. an FSC code
 }
 
 export interface Gap {
-  field: string; // e.g. "manufacturing_places"
+  field: string; // e.g. "manufacturing_places_tags"
   label: string; // e.g. "Produktionsort"
   weight: number; // points missing
 }

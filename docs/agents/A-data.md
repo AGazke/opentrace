@@ -17,10 +17,10 @@ Aus einer EAN eine `SupplyChain` (siehe `lib/types.ts`) bauen: Produktdaten von 
 
 ## Vorgaben
 
-- **OFF-Abfrage:** `https://world.openfoodfacts.org/api/v3.6/product/{ean}.json?fields=...` nur mit den Feldern, die Kette und Score brauchen (SPEC Abschnitt 6 und 8, dazu `product_name`, `quantity`, `product_quantity_unit`). Antwortformat von v3 vor dem Bau an einem echten Abruf prüfen. User-Agent `USER_AGENT` aus `lib/config.ts`. Nicht gefunden ergibt 404 mit klarer Fehlermeldung.
+- **OFF-Abfrage:** `https://world.openfoodfacts.org/api/v3.6/product/{ean}.json?fields=...` nur mit den Feldern, die Kette und Score brauchen (SPEC Abschnitt 6 und 8, dazu `product_name`, `quantity`, `product_quantity_unit`). v3.6 liefert `manufacturing_places_tags` und `emb_codes_tags` als Listen, die Felder ohne `_tags` fehlen. Erfolg steht in `status` und `result.id` (`product_found`). User-Agent `USER_AGENT` aus `lib/config.ts`. Nicht gefunden ergibt 404 mit klarer Fehlermeldung.
 - **Cache:** erfolgreiche Antworten mit `Cache-Control: public, max-age=0, s-maxage=86400` für das Vercel-CDN, Fehler mit `no-store`. Nicht auf den Next.js Data Cache verlassen.
 - **Eingaben prüfen:** EAN nur Ziffern, 8 bis 14 Stellen. Sonst 400.
-- **Ortstabelle:** `lib/geo/places.ts` mit Peine, Département Gers und Parma, Koordinaten mit Quelle. Nicht mehr Orte aufnehmen.
+- **Ortstabelle:** `lib/geo/places.ts` mit Peine, Département Gers, Parma und Vallée du Sambirano, Land und Koordinaten mit Quelle. Nicht mehr Orte aufnehmen.
 - **Ländertabelle:** `lib/geo/countries.ts`, ISO alpha-2, Name auf Deutsch, Mittelpunkt `[lon, lat]`, Kontinent. Mapping der OFF-Tags (`en:spain`) auf ISO. Quelle der Mittelpunkte im Dateikopf nennen. Mindestens alle EU-Länder und die häufigen Herkunftsländer für Lebensmittel.
 - **Ländernamen:** Namensliste in mehreren Sprachen mit `Intl.DisplayNames` erzeugen, kein Zusatzpaket.
 - **Datenprüfung:** genau nach SPEC Abschnitt 6, einmal umgesetzt und von Kette und Score gemeinsam genutzt. Platzhalter, Ländergruppen und falsche Codes zählen nicht.
@@ -33,7 +33,8 @@ Aus einer EAN eine `SupplyChain` (siehe `lib/types.ts`) bauen: Produktdaten von 
   - Rechenbeispiel aus SPEC Abschnitt 7 ergibt 3 bis 7 g, nicht 13 g
   - Handrechnung für einen CO₂-Abschnitt
   - kein Gesamtwert bei unbekannter Menge, Menge in Milliliter, nicht erkanntem Herkunftseintrag oder fehlender Verarbeitung
-  - FSC-Code, `en:unspecified` und `en:european-union` geben keine Punkte
+  - `en:madagascar` mit `fr:Vallée du Sambirano` ergibt eine Station und einen Gesamtwert
+  - FSC-Code (`fsc-c021442`), `en:unspecified` und `en:european-union` geben keine Punkte
   - unbekannter Ort mit Land steht auf Länderebene, ohne Land entsteht keine Station
 
 ## Fertig, wenn
